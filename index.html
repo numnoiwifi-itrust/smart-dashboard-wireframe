@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.51</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.52</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#222;font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #aaa;background:#fff;border-radius:4px;padding:9px 12px;color:#222}button:hover{background:#eee}button.on{background:#303030;color:white;border-color:#303030}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:19px}h3{font-size:14px}small,.muted{color:#666;font-size:12px}.shell{max-width:1500px;margin:auto;padding:16px}.toolbar,.top,.actions,.tabs,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.frame{background:white;border:1px solid #777;min-height:550px;display:flex;flex-direction:column}.top{padding:12px;border-bottom:1px solid #aaa;justify-content:space-between}.body{display:flex;flex:1;min-height:450px}.side{width:180px;flex-shrink:0;border-right:1px solid #aaa;padding:9px;display:flex;flex-direction:column;gap:5px;background:#f5f5f5}.side button{text-align:left}.main{flex:1;min-width:0;padding:15px}.tabs{padding:10px 0 12px;border-bottom:1px solid #ddd;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.card{border:1px solid #aaa;border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:#fff;text-align:left}.value{font-size:20px;font-weight:650;word-break:break-word}.placeholder{border:1px dashed #999;background:#f5f5f5;min-height:105px;display:grid;place-items:center;text-align:center;color:#666;padding:10px}.home{display:grid;grid-template-columns:3fr 7fr;gap:10px}.home.three{grid-template-columns:30fr 45fr 25fr}.home.forty{grid-template-columns:4fr 6fr}.stack{display:flex;flex-direction:column;gap:8px}.nav{border-top:1px solid #aaa;padding:8px;justify-content:center}.nav button{flex:1;min-width:75px;padding:8px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:5px;font-size:13px}input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:3px;background:white;color:#222}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc;white-space:nowrap}th{background:#f1f1f1}.foot{padding:8px 0;color:#555;font-size:12px}.mobile .frame{max-width:440px;margin:auto}.mobile .body{display:block}.mobile .side{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.mobile .side button{flex:1;min-width:90px}.mobile .home{grid-template-columns:1fr}.mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile .nav button{min-width:60px}.notice{padding:8px;border:1px solid #aaa;background:#f5f5f5;margin:8px 0}.dialog{position:fixed;inset:0;background:#0005;display:grid;place-items:center;padding:16px}.dialog>div{background:#fff;border:1px solid #777;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}.hide{display:none}@media(max-width:700px){.shell{padding:8px}.body{display:block}.side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.side button{flex:1;min-width:90px}.home,.home.three,.home.forty{grid-template-columns:1fr}.main{padding:10px}.toolbar{align-items:flex-start}.top{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Rev.05 — viewport-based fixed device frames; only inner content scrolls. */
@@ -71,7 +71,7 @@ html{scrollbar-gutter:stable}
 }
 
 
-/* Rev.51 fixed, content-independent frame; dense single-screen Home */
+/* Rev.52 fixed, content-independent frame; dense single-screen Home */
 .shell.home-overview .main{padding:8px;gap:0}
 .shell.home-overview #heading,.shell.home-overview #tabs{display:none}
 .shell.home-overview #content{padding:0;overflow:hidden;scrollbar-gutter:auto}
@@ -121,7 +121,7 @@ html{scrollbar-gutter:stable}
 .demo-bar-track span{display:block;height:100%;background:#888}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7{gap:3px}.shell:not(.mobile):not(.admin) .home7 .wf-panel{padding:3px;gap:3px}.shell:not(.mobile):not(.admin) .home7 .vhero{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .daily{grid-template-columns:repeat(2,minmax(0,1fr))}.shell:not(.mobile):not(.admin) .home7 .card{padding:2px}.shell:not(.mobile):not(.admin) .home7 .shortcuts button{font-size:8px}.shell:not(.mobile):not(.admin) .home7 .map-panel .tripline{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .media-inline{display:none}.top .ratio-group button{font-size:10px;padding:4px}.top-right{gap:4px}.top .top-right>button{padding:4px;font-size:11px}}
 
-/* Rev.51 — interactive horizontal split; only the interior tracks change. */
+/* Rev.52 — interactive horizontal split; only the interior tracks change. */
 .home7.split-home{gap:0;grid-template-rows:minmax(0,1fr);position:relative}
 .split-handle{position:relative;min-width:0;height:100%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:col-resize;outline:none;background:#ededed;border:0;padding:0;z-index:1}
 .split-handle::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#aaa;transform:translateX(-50%)}
@@ -133,7 +133,7 @@ html{scrollbar-gutter:stable}
 .ratio-group .ratio-readout{font-size:11px;white-space:nowrap;color:#444}
 @media(max-width:700px){.ratio-group .ratio-readout{font-size:9px}.split-handle .split-grip{width:8px;height:36px;font-size:10px}}
 
-/* Rev.51 — icon-only cyclic split control and wireframe template selector */
+/* Rev.52 — icon-only cyclic split control and wireframe template selector */
 .top .ratio-group .ratio-cycle{width:48px;height:40px;display:grid;place-items:center;padding:4px;background:#fff;border:1px solid #888;color:#333}
 .top .ratio-group .ratio-cycle:hover{background:#eee}
 .template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:10px 0}
@@ -164,7 +164,7 @@ html{scrollbar-gutter:stable}
 .home7.template-media .media-panel .shortcuts button{font-size:12px;padding:5px}
 @media(max-width:700px){.top .ratio-group .ratio-cycle{width:40px;height:34px}.top .ratio-group .ratio-cycle svg{width:26px;height:20px}}
 
-/* Rev.51 vehicle catalog and quick selection */
+/* Rev.52 vehicle catalog and quick selection */
 .home7 .vehicle-picker{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;overflow:hidden;border:1px dashed #888;border-radius:2px;padding:4px;text-align:center;background:#f5f5f5}
 .vehicle-picker .vehicle-name{font-weight:600;font-size:clamp(10px,1.1vw,16px);overflow-wrap:anywhere}
 .vehicle-picker .vehicle-hint{font-size:10px;color:#555}
@@ -174,7 +174,7 @@ html{scrollbar-gutter:stable}
 #vehicleDialog{z-index:30}
 #vehicleDialog>div{width:min(92vw,540px)}
 
-/* Rev.51 — replaceable media app slot, grayscale prototype */
+/* Rev.52 — replaceable media app slot, grayscale prototype */
 .media-slot-panel{grid-template-rows:minmax(0,1fr)!important}
 .media-slot-panel .media-slot{height:100%}
 .media-slot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;border:1px solid #aaa;background:white;padding:6px;overflow:hidden}
@@ -206,10 +206,10 @@ html{scrollbar-gutter:stable}
 #mediaDialog>div{width:min(92vw,580px);max-width:580px}
 @media(max-width:700px){.media-slot-header button{padding:3px;font-size:10px}.media-controls button{padding:3px;font-size:12px}.media-inline .inline-controls button{padding:3px;font-size:10px}}
 
-/* Rev.51 — expand remaining Home cards */
+/* Rev.52 — expand remaining Home cards */
 .home7 .vstats.service-wide{grid-template-columns:minmax(0,1fr)}
 
-/* Rev.51 physical-size simulator and automotive display housing */
+/* Rev.52 physical-size simulator and automotive display housing */
 .demo-size-controls{margin:0 0 12px;padding:10px;border:1px solid #aaa;background:#fafafa;display:flex;flex-direction:column;gap:8px}
 .demo-size-head,.demo-size-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .demo-size-head{justify-content:space-between}
@@ -246,7 +246,7 @@ html{scrollbar-gutter:stable}
 .shell.mobile .car-display-bezel,.shell.admin .car-display-bezel{width:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
 .shell.mobile .car-display-bezel .frame,.shell.admin .car-display-bezel .frame{border:1px solid #777;border-radius:0;box-shadow:none}
 
-/* Rev.51 battery charts — clean, high-contrast, monochrome, container-responsive */
+/* Rev.52 battery charts — clean, high-contrast, monochrome, container-responsive */
 .bh-page{display:flex;flex-direction:column;gap:10px;min-width:0;color:#222}
 .bh-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
 .bh-topline strong{font-size:16px}
@@ -284,7 +284,7 @@ html{scrollbar-gutter:stable}
 @container (max-width:530px){.bh-overview,.bh-pair{grid-template-columns:1fr}.bh-main-value{font-size:26px}.bh-gauge svg{max-width:105px}}
 .mobile .bh-overview,.mobile .bh-pair{grid-template-columns:1fr}
 
-/* Rev.51 — monochrome real UI, line icons, no decorative effects */
+/* Rev.52 — monochrome real UI, line icons, no decorative effects */
 :root{--ink:#171717;--muted:#555;--line:#aaa;--radius:8px}
 body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-serif}
 .frame{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
@@ -373,7 +373,7 @@ body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-
 .mobile .frame .mono-top-name{max-width:70px}
 .mobile .frame .top{flex-basis:58px}
 
-/* Rev.51 — selected vehicle manufacturer emblem, upper-left of Top Bar */
+/* Rev.52 — selected vehicle manufacturer emblem, upper-left of Top Bar */
 .frame .mono-top-meta{gap:6px;overflow:hidden}
 .brand-logo-slot{display:inline-flex;align-items:center;justify-content:flex-start;min-width:0;width:auto;max-width:58px;height:32px;flex:0 0 auto;overflow:hidden}
 .brand-logo-image{height:28px;width:auto;max-width:58px;object-fit:contain;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;display:block}
@@ -407,7 +407,7 @@ body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-
 .ac-label{font-size:clamp(10px,2cqh,16px);font-weight:600}
 #demoFrame.auto-charge-active>.top,#demoFrame.auto-charge-active>.body,#demoFrame.auto-charge-active>.nav{visibility:hidden}
 
-/* Rev.51 — separate viewport-centred preview from the external demo controls. */
+/* Rev.52 — separate viewport-centred preview from the external demo controls. */
 html{scrollbar-gutter:auto}
 .shell:not(.mobile):not(.admin){width:100%;max-width:none;height:100dvh;min-height:0;padding:8px;display:flex;flex-direction:column;gap:6px}
 .shell>.toolbar{margin:0;min-height:32px;flex:0 0 auto;gap:6px}
@@ -447,7 +447,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .demo-workspace,.shell.admin .demo-workspace{display:block}
 @media(max-width:700px){.shell>.toolbar small{display:none}.shell>.toolbar h1{font-size:12px}.shell:not(.mobile):not(.admin){padding:4px;gap:4px}.shell:not(.mobile):not(.admin) .demo-workspace{grid-template-columns:38px minmax(0,1fr) 38px}.demo-rail{padding:3px 1px}.demo-rail button{width:34px;font-size:9px}.demo-drawer{left:38px;width:min(260px,calc(100% - 38px))}.demo-drawer:has(.demo-calibration[open]){width:min(430px,calc(100% - 38px))}.shell:not(.mobile):not(.admin) .demo-frame-wrap{padding:16px}.shell>.foot{font-size:9px}}
 
-/* Rev.51 — non-blocking notification overlay, independent of screen navigation. */
+/* Rev.52 — non-blocking notification overlay, independent of screen navigation. */
 #demoFrame .auto-notice{position:absolute;top:clamp(5px,1.3cqh,12px);left:50%;transform:translateX(-50%);z-index:65;width:min(86%,490px);border:1px solid #777;border-radius:10px;background:#fff;color:#222;padding:clamp(7px,1.3cqh,12px);box-shadow:0 4px 15px #0003;display:flex;align-items:center;gap:10px;min-width:0}
 #demoFrame .auto-notice[hidden]{display:none!important}
 #demoFrame .auto-notice.urgent{border:2px solid #222}
@@ -463,7 +463,7 @@ html{scrollbar-gutter:auto}
 .demo-drawer #noticeSimulator{border-top:1px solid #ccc;padding-top:10px}
 .demo-drawer #noticeSimulator select{max-width:100%;width:100%}
 
-/* Rev.51 — smartphone portrait hardware preview; keep app and vehicle geometry separate. */
+/* Rev.52 — smartphone portrait hardware preview; keep app and vehicle geometry separate. */
 .shell.mobile{width:100%;max-width:none;height:100dvh;min-height:0;padding:8px;display:flex;flex-direction:column;gap:6px}
 .shell.mobile .demo-workspace{display:flex;min-height:0;min-width:0;flex:1 1 0}
 .shell.mobile .demo-stage{display:flex;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 0;overflow:auto;overscroll-behavior:contain;container-type:size;padding:0;background:#ddd;border:1px solid #bbb;border-radius:8px}
@@ -483,7 +483,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile #autoNotice{width:94%}
 @media(max-width:700px){.shell.mobile{padding:4px;gap:4px}.shell.mobile .demo-frame-wrap{padding:7px}}
 
-/* Rev.51 — independently selectable Android/iPhone hardware, natural vertical mobile scrolling. */
+/* Rev.52 — independently selectable Android/iPhone hardware, natural vertical mobile scrolling. */
 .phone-status{display:none}
 .shell.mobile .demo-frame-wrap{--phone-ratio:2.166666667;--phone-width:min(390px,max(220px,calc(100cqw - 52px)),max(280px,calc((100cqh - 64px)/var(--phone-ratio))))}
 .shell.mobile.phone-android .demo-frame-wrap{--phone-ratio:2.222222222}
@@ -525,7 +525,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile.settings-page .frame .side button{flex:0 0 auto;white-space:nowrap;padding:5px 8px}
 .shell.mobile .frame #autoNotice{top:28px}
 
-/* Rev.51 — device-specific CSS mockups. Pixel ratios and body dimensions:
+/* Rev.52 — device-specific CSS mockups. Pixel ratios and body dimensions:
    Samsung Galaxy S26 Ultra: 1440 x 3120, 78.1 x 163.6 mm.
    iPhone 18 Pro Max: 1320 x 2868, 78.0 x 163.4 mm.
    Frame details are visually approximated from front-view references.
@@ -563,14 +563,14 @@ html{scrollbar-gutter:auto}
 .shell.mobile.phone-android .phone-gesture::after{width:30%;height:3px;background:#555}
 .shell.mobile .frame #autoNotice{top:35px}
 
-/* Rev.51 — hide scroll indicators in both smartphone previews without disabling scrolling. */
+/* Rev.52 — hide scroll indicators in both smartphone previews without disabling scrolling. */
 .shell.mobile .frame,.shell.mobile .frame *{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
 .shell.mobile .frame::-webkit-scrollbar,.shell.mobile .frame *::-webkit-scrollbar{display:none;width:0;height:0}
 .shell.mobile .frame #content,.shell.mobile.home-overview .frame #content,.shell.mobile .frame #content.paged{scrollbar-gutter:auto;overflow-y:auto}
 .shell.mobile .demo-stage{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
 .shell.mobile .demo-stage::-webkit-scrollbar{display:none;width:0;height:0}
 
-/* Rev.51 — iPad Pro 11 (2420×1668) and 13 (2752×2064), shared preview scale. */
+/* Rev.52 — iPad Pro 11 (2420×1668) and 13 (2752×2064), shared preview scale. */
 .shell.tablet .demo-workspace{display:flex;min-height:0;flex:1 1 0}
 .shell.tablet .demo-rail,.shell.tablet .demo-drawer,.shell.tablet .demo-right-gutter,.shell.tablet .demo-resize-corner{display:none!important}
 .shell.tablet .demo-stage{display:flex;flex:1 1 0;width:100%;height:100%;container-type:size;overflow:auto;min-width:0;min-height:0}
@@ -622,7 +622,7 @@ html{scrollbar-gutter:auto}
 .shell.tablet.pad-portrait.settings-page .frame .side{width:100%;flex:0 0 43px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:4px;border-right:0;border-bottom:1px solid #aaa;align-items:center}
 .shell.tablet.pad-portrait.settings-page .frame .side button{white-space:nowrap;flex:0 0 auto;padding:5px 8px}
 
-/* Rev.51 — shared preview workspace; device-specific layout is isolated from the outer stage. */
+/* Rev.52 — shared preview workspace; device-specific layout is isolated from the outer stage. */
 .shell:not(.mobile):not(.admin):not(.tablet),.shell.tablet,.shell.mobile,.shell.admin{width:100%;max-width:none;height:100dvh;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px}
 .shell .demo-workspace{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:minmax(0,1fr);width:100%;min-width:0;min-height:0;flex:1 1 0}
 .shell.mobile .demo-workspace,.shell.tablet .demo-workspace,.shell.admin .demo-workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -649,7 +649,7 @@ html{scrollbar-gutter:auto}
 
 .frame .vehicle-outline .vehicle-art{width:100%;height:100%;max-height:160px;min-height:0;display:block;object-fit:contain}.home7 .vehicle-picker .vehicle-outline{overflow:hidden}.home7 .vehicle-picker .vehicle-hint{font-size:9px}
 
-/* Rev.51 — single vehicle and SOC card */
+/* Rev.52 — single vehicle and SOC card */
 .home7 .vhero.vehicle-combined{border:1px solid #aaa;border-radius:8px;background:white;padding:4px;gap:3px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .home7 .vhero.vehicle-combined>.vehicle-picker,.home7 .vhero.vehicle-combined>.mono-soc{border:0!important;background:transparent;border-radius:0;min-width:0}
 .home7 .vhero.vehicle-combined .vehicle-outline{width:100%;flex:1 1 0;min-height:0;display:grid;place-items:center}
@@ -657,7 +657,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .home7 .vhero.vehicle-combined{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7 .vhero.vehicle-combined{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 
-/* Rev.51: reference-based unified vehicle overview */
+/* Rev.52: reference-based unified vehicle overview */
 .home7 .vehicle{grid-template-rows:minmax(0,3.4fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr)}
 .home7.template-vehicle .vehicle{grid-template-rows:minmax(0,4fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr)}
 .shell .home7 .vhero.vehicle-combined{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.6fr) auto;gap:2px 5px;padding:5px;overflow:hidden;min-height:0}
@@ -678,7 +678,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .home7 .vhero.vehicle-combined{min-height:220px;grid-template-rows:65px 115px auto}
 .supplied-vehicle-image{display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}
 
-/* Rev.51 */
+/* Rev.52 */
 .display-combined{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;align-items:start}
 .display-combined .demo-section{min-width:0;margin:0}
 .display-combined .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
@@ -688,7 +688,7 @@ html{scrollbar-gutter:auto}
 .near-status{font-size:12px;padding:6px 0}.near-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-bottom:1px solid #ccc;padding:8px 0}.near-row small{display:block;font-size:10px;margin-top:3px;color:#555}.near-link{display:inline-block;border:1px solid #999;padding:6px 9px;border-radius:5px;color:#222;text-decoration:none;background:#fff;font-size:12px}.near-row strong{overflow-wrap:anywhere}.map-cta .mono-btn{white-space:normal}
 @media(max-width:700px){.display-combined{grid-template-columns:minmax(0,1fr)}}
 
-/* Rev.51 — template selection applies actual Home structure */
+/* Rev.52 — template selection applies actual Home structure */
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel{grid-template-rows:minmax(0,1fr) auto auto}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel .map-area{grid-row:1}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel .tripline{grid-row:2}
@@ -705,7 +705,7 @@ html{scrollbar-gutter:auto}
 .template-thumb .mini-map-three{grid-template-rows:4fr 1fr}
 .template-thumb.vehicle .mini-panel:first-child{grid-template-rows:4fr 2fr}
 
-/* Rev.51 — horizontal display controls and four template choices, no preview */
+/* Rev.52 — horizontal display controls and four template choices, no preview */
 .shell .display-combined{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;align-items:start}
 .shell .display-combined>.demo-section{width:100%;min-width:0}
 .shell .display-combined>.demo-section>.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
@@ -718,7 +718,7 @@ html{scrollbar-gutter:auto}
 .shell .display-combined .template-choice small{font-size:10px;line-height:1.3}
 @media(max-width:700px){.shell .display-combined>.demo-section>.form{grid-template-columns:repeat(3,minmax(0,1fr))}.shell .display-combined .display-vehicle-row .vehicle-select-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Rev.51 — selectable wireframe thumbnails in one horizontal row */
+/* Rev.52 — selectable wireframe thumbnails in one horizontal row */
 .shell .display-combined .template-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
 .shell .display-combined .template-choice.template-picture{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:5px;padding:5px;min-width:0;min-height:0;border:1px solid #bbb;background:#fff;border-radius:7px}
 .shell .display-combined .template-choice.template-picture.chosen{border:2px solid #222;padding:4px;background:#efefef}
@@ -727,7 +727,7 @@ html{scrollbar-gutter:auto}
 .template-picture-label strong{font-size:clamp(9px,1.1cqw,14px);line-height:1.2}
 .template-picture-label small{font-size:clamp(8px,.9cqw,12px);white-space:nowrap}
 
-/* Rev.51: expanded templates, mobile sizing and charge completion */
+/* Rev.52: expanded templates, mobile sizing and charge completion */
 .shell .display-combined .template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel{grid-template-rows:minmax(0,1fr) auto}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel .map-area{grid-row:1}
@@ -752,7 +752,7 @@ html{scrollbar-gutter:auto}
 .ac-complete-card>.line-icon{width:40px;height:40px}.ac-complete-card strong{font-size:clamp(16px,2.5cqw,30px)}.ac-complete-card p{margin:0;font-size:clamp(12px,1.5cqw,18px);line-height:1.5}.ac-complete-card small{color:#555}
 @media(max-width:700px){.shell.mobile .demo-workspace{grid-template-columns:38px minmax(0,1fr) 38px}}
 
-/* Rev.51 — combined HV overview and SOH history */
+/* Rev.52 — combined HV overview and SOH history */
 .bh-hv-merged{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch;gap:6px}
 .bh-hv-merged .bh-tile{min-width:0;gap:4px;padding:6px}
 .bh-hv-merged .bh-soh-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
@@ -771,7 +771,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .bh-hv-merged .bh-full-chart .bh-line{max-height:190px}
 .shell.mobile .bh-hv-merged .bh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* Rev.51 — keep HV overview above full-width SOH chart, bypass generic pagination */
+/* Rev.52 — keep HV overview above full-width SOH chart, bypass generic pagination */
 .frame .bh-hv-unified{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:100%;box-sizing:border-box}
 .bh-hv-upper,.bh-hv-lower{width:100%;min-width:0}
 .bh-hv-upper .bh-tile{gap:5px}
@@ -792,7 +792,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .bh-hv-lower .bh-full-chart .bh-line{max-height:190px}
 @container(max-width:650px){.bh-hv-upper .bh-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Rev.51: fixed phone viewport, single-screen battery health, GPS weather */
+/* Rev.52: fixed phone viewport, single-screen battery health, GPS weather */
 .shell.mobile .car-display-bezel .frame,.shell.mobile .car-display-bezel.bezel-off .frame{--phone-width:390px;width:390px;height:calc(390px * var(--phone-ratio));min-width:390px;max-width:390px;min-height:0;max-height:none;zoom:var(--phone-ui-scale,1);flex:none;overflow:hidden;container-type:inline-size}
 .shell.mobile .frame .body,.shell.mobile .frame .main,.shell.mobile .frame #content{min-width:0;min-height:0}
 .shell.mobile .frame .form,.shell.mobile .frame .grid,.shell.mobile .frame .demo-section{min-width:0;max-width:100%}
@@ -826,7 +826,7 @@ html{scrollbar-gutter:auto}
 .weather-hero{display:flex;align-items:center;gap:10px;margin:10px 0}
 .weather-hero strong{font-size:30px}.weather-hero svg{width:38px;height:38px}
 
-/* Rev.51 — separate readable weather and PM2.5 sections */
+/* Rev.52 — separate readable weather and PM2.5 sections */
 .frame .mono-top-left{min-width:0;display:flex;align-items:center;gap:10px}
 .frame .mono-top-meta{flex:0 1 auto;min-width:0}
 .frame .environment-strip{display:flex;align-items:stretch;gap:0;min-width:0;flex:0 0 auto}
@@ -864,10 +864,10 @@ html{scrollbar-gutter:auto}
 .shell:not(.mobile):not(.admin) .frame .environment-strip{grid-area:2/1/3/4;justify-content:center;border-top:1px solid #ddd;padding-top:3px}
 }
 
-/* Rev.51 — center fitted Battery Health content in the available screen */
+/* Rev.52 — center fitted Battery Health content in the available screen */
 .shell.battery-page .bh-fit-canvas{position:absolute;top:0;left:0;margin:0;transform-origin:top left}
 
-/* Rev.51: compact one-line weather and PM2.5; measured HYPTEC HT preset */
+/* Rev.52: compact one-line weather and PM2.5; measured HYPTEC HT preset */
 .frame .environment-strip{flex-direction:row;flex-wrap:nowrap;align-items:center;white-space:nowrap}
 .frame .env-top-item{flex-wrap:nowrap;white-space:nowrap;padding:0 7px;gap:4px}
 .frame .env-top-item.weather-top{padding:0 7px!important}
@@ -878,10 +878,101 @@ html{scrollbar-gutter:auto}
 .shell.mobile .frame .env-top-item{padding:0 6px;flex:0 0 auto}
 @container(max-width:1100px){.shell:not(.mobile):not(.admin) .frame .top{flex-basis:70px;grid-template-rows:auto auto}.shell:not(.mobile):not(.admin) .frame .environment-strip{display:flex;flex-wrap:nowrap;justify-content:center}}
 
-/* Rev.51: calibrated outer smartphone dimensions, independent presets */
+/* Rev.52: calibrated outer smartphone dimensions, independent presets */
 .shell.mobile .demo-frame-wrap{--phone-width:var(--phone-user-width,390px)}
 .shell.mobile .phone-size-controls .demo-size-head span{font-size:12px;line-height:1.4}
-</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.51</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="เปิด / ปิดเครื่องมือ Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Demo</span></button><button onclick="fitDemoFrame()" title="ปรับขนาดพอดีพื้นที่แสดงผล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5"/></svg><span>พอดีจอ</span></button><button onclick="openDemoCharging()" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button onclick="openDemoNotice()" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong>Demo Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
+
+/* Rev.52 — distinct monochrome media interfaces */
+.media-glyph{width:20px;height:20px;display:block;flex:none}
+.media-app-choice .media-glyph{width:34px;height:34px;margin:auto}
+.media-slot.media-branded{gap:6px;padding:7px;container-type:inline-size;color:#222;background:#fff}
+.media-brand{display:flex;align-items:center;gap:5px;min-width:0}
+.media-brand .media-glyph{width:23px;height:23px}
+.media-brand strong{font-size:clamp(11px,5.5cqw,17px)}
+.media-action{display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;min-width:25px;min-height:26px;border:1px solid #aaa;background:#fff;border-radius:5px;color:#222}
+.media-action .media-glyph{width:17px;height:17px}
+.media-pattern{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column;gap:6px;overflow:auto;scrollbar-width:none;font-size:clamp(10px,4.6cqw,14px)}
+.media-pattern::-webkit-scrollbar{display:none}
+.media-pattern>*{flex-shrink:0;min-width:0}
+.media-art-svg{width:100%;height:100%;display:block;color:#555}
+.media-player-video{aspect-ratio:16/9;background:#f1f1f1;border:1px solid #888;border-radius:5px;position:relative;overflow:hidden}
+.media-player-video .media-art-svg{object-fit:cover}
+.media-video-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:38px;height:38px;background:#fff;display:grid;place-items:center;padding:0;border:1px solid #444}
+.media-video-overlay .media-glyph{width:24px;height:24px}
+.media-video-duration{position:absolute;right:4px;bottom:4px;border-radius:3px;background:#222;color:white;font-size:10px;padding:2px 4px}
+.media-now-info{display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden}
+.media-now-info strong,.media-now-info small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-now-info strong{font-size:clamp(12px,5.5cqw,18px)}
+.media-now-info small,.media-pattern small{font-size:clamp(9px,3.6cqw,12px);color:#666}
+.media-channel{display:flex;gap:5px;align-items:center;border-bottom:1px solid #bbb;padding-bottom:5px}
+.media-channel-avatar{width:27px;height:27px;display:grid;place-items:center;border:1px solid #999;border-radius:50%;flex:none}
+.media-channel>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.media-channel b{font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.media-queue{display:grid;gap:4px}
+.media-queue-title{display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 0}
+.media-queue-title .media-glyph{width:15px;height:15px}
+.media-queue-row{display:flex;align-items:center;gap:5px;padding:5px;text-align:left;min-width:0;border:1px solid #c5c5c5;border-radius:5px;background:white;color:#222}
+.media-queue-row.current{background:#eaeaea;border-color:#555}
+.media-queue-row .media-glyph{width:13px;height:13px}
+.media-thumb{width:48px;aspect-ratio:16/10;flex:none;display:block;background:#f4f4f4}
+.media-thumb.album-thumb{width:32px;aspect-ratio:1}
+.media-queue-text{display:flex;flex-direction:column;min-width:0;flex:1;gap:2px}
+.media-queue-text b,.media-queue-text small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-queue-text b{font-size:clamp(10px,4.3cqw,13px)}
+.media-duration{white-space:nowrap}
+.media-track-number{font-size:10px;color:#555}
+.media-seek{display:grid;gap:1px;padding:0 1px}
+.media-seek input{width:100%;min-width:0;margin:0;accent-color:#222;height:15px}
+.media-time{display:flex;justify-content:space-between;font-size:10px;font-variant-numeric:tabular-nums;color:#666}
+.media-transport{display:flex;align-items:center;justify-content:center;gap:9px;min-height:36px}
+.media-transport .media-action{border:0;background:transparent}
+.media-main-play,.media-transport .media-main-play{border:1px solid #333;background:#222;color:white;border-radius:50%;width:34px;height:34px;padding:0}
+.media-section-tag{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;letter-spacing:.04em;color:#666}
+.media-section-tag .media-glyph{width:17px;height:17px}
+.media-album-art{aspect-ratio:1;max-height:160px;width:min(100%,160px);align-self:center;background:#f1f1f1;border:1px solid #aaa;border-radius:6px;padding:10px}
+.ytmusic-pattern .media-now-info{text-align:center}
+.spotify-playlist,.spotify-now,.local-now{display:flex;gap:7px;align-items:center;border:1px solid #aaa;border-radius:6px;padding:6px}
+.spotify-cover{width:52px;height:52px;flex:none;background:#eaeaea}
+.spotify-playlist>span:last-child{display:flex;flex-direction:column;min-width:0;gap:4px}
+.spotify-playlist strong{font-size:clamp(14px,7cqw,22px);line-height:1.1}
+.spotify-now .media-now-info,.local-now .media-now-info{flex:1}
+.spotify-now .media-main-play{width:28px;height:28px;flex:none}
+.media-file-art{display:grid;place-items:center;width:40px;height:40px;border:1px solid #aaa;border-radius:5px}
+.media-bt-hero{display:flex;align-items:center;justify-content:center;gap:4px;padding:12px 3px;background:#f4f4f4;border:1px solid #aaa;border-radius:6px}
+.media-bt-hero .media-glyph{width:clamp(19px,12cqw,36px);height:clamp(19px,12cqw,36px)}
+.media-bt-status,.bluetooth-pattern .media-now-info{text-align:center}
+.media-bt-status{display:flex;flex-direction:column;gap:3px}
+.media-inline-brand{display:flex;align-items:center;gap:6px}
+.media-inline-brand>span{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
+.media-inline-brand b,.media-inline-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-inline-brand b{flex:none;font-size:11px}.media-inline-brand small{font-size:10px}
+.media-inline .inline-controls{gap:2px}
+.media-inline .inline-controls .media-action{min-width:22px;min-height:24px;padding:3px}
+.media-inline .inline-controls .media-main-play{width:25px;height:25px}
+.media-inline .media-glyph{width:15px;height:15px}
+.media-page-slot{height:clamp(320px,48cqh,560px);max-width:none}
+.media-page-slot .media-slot{height:100%}
+@container(min-width:460px){
+ .media-full .youtube-pattern{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-content:start;column-gap:10px}
+ .media-full .youtube-pattern .media-player-video{grid-column:1;grid-row:1}
+ .media-full .youtube-pattern .media-seek{grid-column:1;grid-row:2}
+ .media-full .youtube-pattern .media-now-info{grid-column:1;grid-row:3}
+ .media-full .youtube-pattern .media-channel{grid-column:1;grid-row:4;align-self:start}
+ .media-full .youtube-pattern .media-queue{grid-column:2;grid-row:1/5;align-self:start}
+ .media-full .ytmusic-pattern{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;align-content:start;column-gap:10px}
+ .media-full .ytmusic-pattern .media-section-tag{grid-column:1;grid-row:1}
+ .media-full .ytmusic-pattern .media-album-art{grid-column:1;grid-row:2;justify-self:center}
+ .media-full .ytmusic-pattern .media-now-info{grid-column:1;grid-row:3}
+ .media-full .ytmusic-pattern .media-seek{grid-column:1;grid-row:4}
+ .media-full .ytmusic-pattern .media-transport{grid-column:1;grid-row:5;align-self:start}
+ .media-full .ytmusic-pattern .media-queue{grid-column:2;grid-row:1/6;align-self:start}
+ .media-full .spotify-pattern,.media-full .local-pattern,.media-full .bluetooth-pattern{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:8px}
+ .media-full .spotify-pattern .media-queue,.media-full .local-pattern .media-queue,.media-full .bluetooth-pattern .media-queue{grid-column:2;grid-row:1/7;align-self:start}
+ .media-full .spotify-pattern>:not(.media-queue),.media-full .local-pattern>:not(.media-queue),.media-full .bluetooth-pattern>:not(.media-queue){grid-column:1}
+}
+@container(max-width:180px){.media-slot.media-branded{padding:4px}.media-brand .media-glyph{width:18px;height:18px}.media-brand strong{font-size:10px}.media-pattern{gap:4px}.media-thumb{width:30px}.media-queue-row{padding:3px;gap:3px}.media-duration{display:none}.media-transport{gap:3px}.media-inline-brand small{display:none}}
+.shell.mobile .media-page-slot{height:min(450px,55cqh)}
+</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.52</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="เปิด / ปิดเครื่องมือ Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Demo</span></button><button onclick="fitDemoFrame()" title="ปรับขนาดพอดีพื้นที่แสดงผล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5"/></svg><span>พอดีจอ</span></button><button onclick="openDemoCharging()" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button onclick="openDemoNotice()" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong>Demo Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
 <div class="demo-size-head"><strong>จำลองขนาดจอรถ</strong><span id="demoSizeStatus" aria-live="polite"></span><span id="demoOuterStatus"></span></div>
 <div class="demo-size-row"><label>กว้าง (ซม.)<input id="demoWidthCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('width')"></label><label>สูง (ซม.)<input id="demoHeightCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('height')"></label><label><input id="demoLock" type="checkbox" checked onchange="setDemoLock(this.checked)">ล็อกสัดส่วน</label><button id="htRealPreset" onclick="setDemoPreset('ht-real')">HYPTEC HT – Real Size</button><small>จอ 32 × 18 ซม. · กรอบ 34 × 20 ซม. · 16:9</small><button onclick="setDemoPreset('ht')">HT (ค่าเดิมโดยประมาณ)</button><button onclick="setDemoPreset('reference')">1920 × 976</button><button onclick="fitDemoFrame()">พอดีหน้าต่าง</button></div>
 <div class="demo-size-row"><label for="demoSizeSlider">ย่อ / ขยาย</label><input id="demoSizeSlider" type="range" min="480" max="2560" step="1" oninput="resizeDemoWidth(Number(this.value))"><span id="demoPixelLabel"></span><label><input id="demoBezelToggle" type="checkbox" checked onchange="setDemoBezel(this.checked)">กรอบจอรถ</label></div>
@@ -944,7 +1035,7 @@ function templatePanelOrder(id,three){
 }
 function mediaTitle(){return mediaApp?mediaSources[mediaApp].tracks[demo.mediaIndex]:''}
 function toggleMedia(){if(!mediaApp){openMediaPicker();return}demo.playing=!demo.playing;render()}
-function nextMedia(dir){if(!mediaApp){openMediaPicker();return}const n=mediaSources[mediaApp].tracks.length;demo.mediaIndex=(demo.mediaIndex+dir+n)%n;render()}
+function nextMedia(dir){if(!mediaApp){openMediaPicker();return}const n=mediaSources[mediaApp].tracks.length;demo.mediaIndex=(demo.mediaIndex+dir+n)%n;mediaPosition=0;render()}
 function servicePlan(round){
   const base=[['ค่าแรงตรวจเช็ก',650],['ตรวจระบบ HV / BMS',350],['ตรวจเบรก / ยาง / ช่วงล่าง',300],['ตรวจระบบหล่อเย็น',250]];
   if(round%20000===0)base.push(['ไส้กรองแอร์',650]);
@@ -1029,7 +1120,7 @@ function content(){
   case 'ประวัติการต่ออายุ':return panel('Renewal history',table(['ประเภท','วันหมดอายุเดิม','วันหมดอายุใหม่','ค่าใช้จ่ายเดิม'],demo.renewHistory.length?demo.renewHistory.map(x=>[x.kind,x.date,x.renewed,num(x.amount)]):[['ประกันภัย','2025-12-23','2026-12-23','18,500']])+act('บันทึกการต่ออายุ',"go('Renewal','เพิ่มรายการต่ออายุ')"));
   case 'สถานีชาร์จใกล้ฉัน':return nearbyChargePage();
   case 'แผนที่ / ค้นหา':return panel('Navigation — Demo',form([field('dest','ค้นหาสถานที่ / สถานีชาร์จ',demo.search)])+act('ค้นหา','searchMap()')+act('ค้นหาสถานีชาร์จใกล้ฉัน',"go('Navigation','สถานีชาร์จใกล้ฉัน')")+ph('พื้นที่แผนที่ / เส้นทางจำลอง')+(demo.search?table(['จุดหมาย','ระยะทางจำลอง','สถานะ'],[[demo.search,'12 km','พร้อมนำทาง']])+act('จำลองเริ่มนำทาง',"dialog('Navigation','เริ่มเส้นทางตัวอย่าง — ไม่เชื่อม Google Maps จริง')"):table(['รายการล่าสุด','ระยะทาง'],[['ออฟฟิศ','28 km'],['สถานีชาร์จ Demo','5 km']])));
-  case 'เครื่องเล่น':return '<div class="media-page-slot">'+mediaSlot('full')+'</div>'+note('จำลองการเลือกแอปและการควบคุม Media เท่านั้น ยังไม่เล่นวิดีโอหรือเสียงจริง');
+  case 'เครื่องเล่น':return '<div class="media-page-slot">'+mediaSlot('full')+'</div>'+note('ต้นแบบ UI ของแต่ละแอป · รายการและการควบคุมเป็นข้อมูลจำลอง ยังไม่เชื่อมต่อบัญชีหรือเล่นสื่อจริง');
   case 'แอปสื่อ':return panel('Media apps — เลือกแอปสำหรับช่อง Media',mediaChoices(false)+note('เลือกแอปแล้วจะแสดงในช่อง Media เดิม'));
   case 'รายการแอป':return panel('Installed apps — Demo',actions(['Google Maps','Music','Phone / Bluetooth','Settings'].map(x=>[x,`dialog('${x}','จำลองเปิดแอป ${x}')`])));
   case 'ทั่วไป / รถ':return panel('General / Vehicle',form([field('plate','ชื่อ / ทะเบียนรถ',demo.plate),pick('appMode','โหมด',['Dashboard','Launcher'],demo.appMode),pick('autoStart','Auto start',['เปิด','ปิด'],demo.autoStart)])+act('บันทึก',"saveFields(['plate','appMode','autoStart'])")+cards(['ยี่ห้อ: '+demo.brand,'รุ่น: '+demo.vehicle,'สี: '+demo.color])+act('เปลี่ยนยี่ห้อ / รุ่นรถ',"go('Settings','ยี่ห้อ / รุ่นรถ')"));
@@ -1042,10 +1133,10 @@ function content(){
   case '12V Sensor':return panel('BLE battery sensor — Demo',form([pick('sensorModel','รุ่นเซนเซอร์',['Demo BLE Sensor','BM2','BT2000'],demo.sensorModel||'Demo BLE Sensor'),pick('batteryType','Battery type',['Lead-acid','AGM','Lithium'],demo.batteryType),field('ratedCCA','Rated CCA (A)',demo.ratedCCA,'number')])+act('บันทึก',"saveFields(['sensorModel','batteryType','ratedCCA'])")+cards(['สถานะ: '+(demo.sensor?'Connected (demo)':'Disconnected'),'SOH / CCA: ข้อมูลจำลอง'])+act(demo.sensor?'Disconnect':'จำลอง Scan / Connect',"connectDemo('sensor')"));
   case 'บัญชี / Sync':return panel('Account & Sync — Demo',form([field('account','บัญชีจำลอง',demo.account)])+act('บันทึกบัญชี',"saveFields(['account'])")+cards(['รถ: '+demo.vehicle,'สถานะ: '+sync,'Offline queue: 0','License: '+demo.license])+actions([['จำลอง Sync','doSync()'],['จำลอง Backup',"dialog('Backup','สำรองข้อมูลจำลองแล้ว')"],['จำลอง Restore',"dialog('Restore','ข้อมูลตัวอย่างพร้อมใช้')"]]));
   case 'License / Purchase':return panel('License management — Demo',cards(['สถานะ: '+demo.license,'ราคาเสนอ: 299 THB','Trial: 7 days','Device: '+(demo.saved.device||'DEMO-BOX-01')])+actions([['จำลองหมดอายุ',"simulateLicense('expire')"],['จำลองซื้อขาด',"simulateLicense('buy')"],['คืนสิทธิ์',"simulateLicense('restore')"],['ย้ายสิทธิ์',"simulateLicense('transfer')"]])+note('ไม่เรียก Google Play Billing หรือชำระเงินจริง'));
-  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.51','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ ไม่มี Backend; ข้อมูลอื่นเก็บระหว่างเปิดหน้าเว็บ')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
+  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.52','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ ไม่มี Backend; ข้อมูลอื่นเก็บระหว่างเปิดหน้าเว็บ')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
   case 'ภาพรวมระบบ':return panel('Admin overview — Demo',cards(['Users: 1,250','Devices: 1,340','Trials: 320','Paid Licenses: 680','Conversion: 54.4%','Sync Health: 98.5%'])+chartRows([['TH',680],['MY',240],['ID',190],['Other',140]],'users')+actions([['Users',"go('Users')"],['Licenses',"go('Licenses')"],['Sales',"go('Sales')"]]));
   case 'บัญชีลูกค้า':return panel('Customers',table(['ID','Country','Status','Joined'],[['DEMO-001','TH',demo.adminLicense,'2026-12-01'],['DEMO-002','MY','Active','2026-11-20'],['DEMO-003','ID','Expired','2026-11-10']])+form([pick('adminUserChoice','เลือกลูกค้า',['DEMO-001','DEMO-002','DEMO-003'],demo.adminUser)])+act('ดูอุปกรณ์ลูกค้า',"demo.adminUser=input('adminUserChoice');go('Users','รถและอุปกรณ์')"));
-  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.51'],['AION V','Demo Box','Android 13','ELM327','Rev.51']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
+  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.52'],['AION V','Demo Box','Android 13','ELM327','Rev.52']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
   case 'Trial / Active / Expired':return panel('Licenses',table(['ID','Status','Device'],[['DEMO-001',demo.adminLicense,'DEMO-BOX-01'],['DEMO-002','Active','DEMO-BOX-03'],['DEMO-003','Expired','DEMO-BOX-04']])+form([pick('adminLicenseChoice','สถานะ DEMO-001',['Trial','Active','Expired'],demo.adminLicense)])+act('บันทึกสถานะ',"adminSave('adminLicense','adminLicenseChoice')"));
   case 'ย้ายสิทธิ์ / คืนสิทธิ์':return panel('License transfer',cards(['Customer: DEMO-001','Device: '+(demo.saved.adminDevice||'DEMO-BOX-01')])+form([field('newDevice','Device ใหม่',demo.saved.adminDevice||'DEMO-BOX-02')])+act('ยืนยันย้ายสิทธิ์จำลอง',"demo.saved.adminDevice=input('newDevice');render();dialog('สำเร็จ','อัปเดต Device จำลองแล้ว')"));
   case 'Vehicle Profiles':return panel('Vehicle compatibility',table(['Vehicle','Year','SOC / ODO','SOH','Status'],[['AION V','2024','Demo','Demo','Pending validation'],['HYPTEC HT','2025','Demo','Demo','Pending validation'],['MG4','2024','Demo','N/A','Pending validation']])+form([pick('adminProfileChoice','เลือกรุ่น',['AION V','HYPTEC HT','MG4'],demo.adminProfile)])+act('ดู Protocol Library',"demo.adminProfile=input('adminProfileChoice');go('Compatibility','BMS Protocol Library')"));
@@ -1217,17 +1308,80 @@ const mediaStorageKey='smart-dashboard-media-app-v1';
 let mediaApp=null;
 function restoreMedia(){try{const id=localStorage.getItem(mediaStorageKey);if(Object.prototype.hasOwnProperty.call(mediaSources,id))mediaApp=id}catch(e){}}
 function storeMedia(){try{if(mediaApp)localStorage.setItem(mediaStorageKey,mediaApp);else localStorage.removeItem(mediaStorageKey)}catch(e){}}
-function mediaChoices(inPopup){return '<div class="media-app-grid">'+Object.entries(mediaSources).map(([id,app])=>'<button class="media-app-choice '+(id===mediaApp?'selected':'')+'" aria-pressed="'+(id===mediaApp)+'" onclick="selectMediaApp(\''+id+'\','+(inPopup?'true':'false')+')"><span class="app-mark" aria-hidden="true">'+esc(app.mark)+'</span><strong>'+esc(app.name)+'</strong><small>'+esc(app.type)+(id===mediaApp?' · Selected':'')+'</small></button>').join('')+'</div>'}
+const mediaGlyphs={
+ youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 6 3-6 3z" fill="currentColor" stroke="none"/>',
+ ytmusic:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><path d="m10.5 9 5 3-5 3z" fill="currentColor" stroke="none"/>',
+ spotify:'<circle cx="12" cy="12" r="9.5"/><path d="M6 9q6-2 12 1M7 12q5-1.5 10 1M8 15q4-1 8 1"/>',
+ local:'<path d="M3 6h7l2 2h9v12H3zM14 11v5m0-5 4-1v5"/><ellipse cx="12.5" cy="16.5" rx="1.5" ry="1"/><ellipse cx="16.5" cy="15.5" rx="1.5" ry="1"/>',
+ bluetooth:'<path d="M7 6l10 12-5 4V2l5 4L7 18"/>',
+ play:'<path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>',
+ pause:'<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+ prev:'<path d="M6 5v14m13-14L8 12l11 7z" fill="currentColor"/>',
+ next:'<path d="M18 5v14M5 5l11 7-11 7z" fill="currentColor"/>',
+ swap:'<path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4 4m-4-4 4-4"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+ folder:'<path d="M3 6h7l2 2h9v12H3z"/>',
+ music:'<path d="M10 17V5l9-2v12"/><ellipse cx="7.5" cy="17.5" rx="2.5" ry="2"/><ellipse cx="16.5" cy="15.5" rx="2.5" ry="2"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2"/>',
+ speaker:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14"/>',
+ device:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/>',
+ expand:'<path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>',
+ check:'<path d="m5 12 4 4L19 6"/>'
+};
+function mediaGlyph(id){return '<svg class="media-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(mediaGlyphs[id]||mediaGlyphs.music)+'</svg>'}
+const mediaDetails={
+ youtube:{section:'วิดีโอแนะนำ',by:'Smart Dashboard · Demo channel',times:[248,184,312]},
+ ytmusic:{section:'Up next',by:'Demo Artist · YouTube Music',times:[214,196,245]},
+ spotify:{section:'Playlist · Daily Drive',by:'Demo Artist · Daily Drive',times:[207,188,256]},
+ local:{section:'ไฟล์ในอุปกรณ์',by:'Music / Demo · MP3',times:[212,191,224]},
+ bluetooth:{section:'รายการเสียงจำลอง',by:'Bluetooth · Demo source',times:[203,192,230]}
+};
+let mediaPosition=0,mediaFilter='';
+function mediaDuration(){return mediaDetails[mediaApp]?.times[demo.mediaIndex]||180}
+function mediaTime(v){return Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')}
+function mediaSeek(v){mediaPosition=Math.max(0,Math.min(mediaDuration(),Number(v)||0));document.querySelectorAll('.media-elapsed').forEach(e=>e.textContent=mediaTime(mediaPosition));document.querySelectorAll('.media-seek input').forEach(e=>e.value=String(mediaPosition))}
+function mediaTrack(i){if(!mediaApp||!Number.isInteger(i)||i<0||i>=mediaSources[mediaApp].tracks.length)return;demo.mediaIndex=i;mediaPosition=0;demo.playing=true;render()}
+function mediaArtwork(id,i,kind='album'){
+ const art=[
+ '<path d="M0 83 32 38l26 27L85 28l75 55M0 88h160"/><circle cx="117" cy="26" r="13"/>',
+ '<path d="M0 78 38 25l37 53 35-38 50 38M0 85h160"/><path d="M14 95h132M42 102h76"/>',
+ '<path d="M0 90 34 56l20 18 35-46 71 62"/><circle cx="38" cy="22" r="10"/>'
+ ];
+ const patterns=[
+ '<circle cx="80" cy="50" r="35"/><circle cx="80" cy="50" r="25"/><circle cx="80" cy="50" r="9"/><path d="M80 15v17M45 50h17M98 50h17M80 68v17"/>',
+ '<path d="M20 75 62 25l22 40 24-32 33 42z"/><circle cx="115" cy="22" r="10"/><path d="M20 85h121"/>',
+ '<path d="M25 25h110v50H25zM40 50h80M52 36v28M65 30v40M78 40v20M91 34v32M104 42v16"/>'
+ ];
+ return '<svg class="media-art-svg" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="158" height="98" rx="3"/>'+(kind==='video'?art[i%3]:patterns[i%3])+'</svg>'
+}
+function mediaControl(id,action,label,extra=''){return '<button class="media-action '+extra+'" onclick="'+action+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+mediaGlyph(id)+'</button>'}
+function mediaPlayButton(){return mediaControl(demo.playing?'pause':'play','toggleMedia()',demo.playing?'หยุด':'เล่น','media-main-play')}
+function mediaTransport(){return '<div class="media-transport">'+mediaControl('prev','nextMedia(-1)','ก่อนหน้า')+mediaPlayButton()+mediaControl('next','nextMedia(1)','ถัดไป')+'</div>'}
+function mediaProgress(){return '<div class="media-seek"><input type="range" min="0" max="'+mediaDuration()+'" value="'+Math.min(mediaPosition,mediaDuration())+'" oninput="mediaSeek(this.value)" aria-label="ตำแหน่งการเล่นจำลอง"><div class="media-time"><span class="media-elapsed">'+mediaTime(mediaPosition)+'</span><span>'+mediaTime(mediaDuration())+'</span></div></div>'}
+function mediaQueue(kind='list'){
+ const a=mediaSources[mediaApp],d=mediaDetails[mediaApp];
+ return '<div class="media-queue" aria-label="'+esc(d.section)+'"><div class="media-queue-title">'+mediaGlyph(kind==='file'?'folder':'list')+'<strong>'+esc(d.section)+'</strong></div>'+a.tracks.map((t,i)=>'<button class="media-queue-row '+(i===demo.mediaIndex?'current':'')+'" onclick="mediaTrack('+i+')" aria-pressed="'+(i===demo.mediaIndex)+'">'+(kind==='video'?'<span class="media-thumb">'+mediaArtwork(mediaApp,i,'video')+'</span>':kind==='file'?mediaGlyph('music'):kind==='album'?'<span class="media-thumb album-thumb">'+mediaArtwork(mediaApp,i)+'</span>':'<span class="media-track-number">'+String(i+1).padStart(2,'0')+'</span>')+'<span class="media-queue-text"><b>'+esc(t)+'</b><small>'+esc(kind==='file'?'MP3 · ไฟล์จำลอง':kind==='video'?'Demo channel':'Demo Artist')+'</small></span><small class="media-duration">'+mediaTime(d.times[i])+'</small>'+(i===demo.mediaIndex?mediaGlyph(demo.playing?'pause':'check'):'')+'</button>').join('')+'</div>'
+}
+function mediaNowInfo(){return '<div class="media-now-info"><strong>'+esc(mediaTitle())+'</strong><small>'+esc(mediaDetails[mediaApp].by)+'</small></div>'}
+function mediaPattern(){
+ const id=mediaApp,i=demo.mediaIndex;
+ if(id==='youtube')return '<div class="media-pattern youtube-pattern"><div class="media-player-video">'+mediaArtwork(id,i,'video')+'<button class="media-video-overlay" onclick="toggleMedia()" aria-label="'+(demo.playing?'หยุด':'เล่น')+'">'+mediaGlyph(demo.playing?'pause':'play')+'</button><span class="media-video-duration">'+mediaTime(mediaDuration())+'</span></div>'+mediaProgress()+mediaNowInfo()+'<div class="media-channel"><span class="media-channel-avatar">'+mediaGlyph('youtube')+'</span><span><b>Smart Dashboard</b><small>Demo channel</small></span>'+mediaControl('expand',"go('Media','เครื่องเล่น')",'เปิดเครื่องเล่น')+'</div>'+mediaQueue('video')+'</div>';
+ if(id==='ytmusic')return '<div class="media-pattern ytmusic-pattern"><div class="media-section-tag">NOW PLAYING</div><div class="media-album-art">'+mediaArtwork(id,i)+'</div>'+mediaNowInfo()+mediaProgress()+mediaTransport()+mediaQueue('album')+'</div>';
+ if(id==='spotify')return '<div class="media-pattern spotify-pattern"><div class="spotify-playlist"><span class="spotify-cover">'+mediaArtwork(id,0)+'</span><span><small>PLAYLIST</small><strong>Daily Drive</strong><small>3 เพลง · Demo</small></span></div>'+mediaQueue('album')+'<div class="spotify-now"><span class="media-thumb album-thumb">'+mediaArtwork(id,i)+'</span>'+mediaNowInfo()+mediaPlayButton()+'</div>'+mediaProgress()+mediaTransport()+'</div>';
+ if(id==='local')return '<div class="media-pattern local-pattern"><div class="media-section-tag">'+mediaGlyph('folder')+' MUSIC / INTERNAL STORAGE</div>'+mediaQueue('file')+'<div class="local-now"><span class="media-file-art">'+mediaGlyph('music')+'</span>'+mediaNowInfo()+'</div>'+mediaProgress()+mediaTransport()+'</div>';
+ return '<div class="media-pattern bluetooth-pattern"><div class="media-bt-hero">'+mediaGlyph('device')+'<span class="media-bt-link">···</span>'+mediaGlyph('bluetooth')+'<span class="media-bt-link">···</span>'+mediaGlyph('speaker')+'</div><div class="media-bt-status"><b>Bluetooth Audio</b><small>จำลองอุปกรณ์เสียง · ยังไม่เชื่อมต่อจริง</small></div>'+mediaNowInfo()+mediaProgress()+mediaTransport()+mediaQueue('list')+'</div>'
+}
+function mediaChoices(inPopup){return '<div class="media-app-grid">'+Object.entries(mediaSources).map(([id,app])=>'<button class="media-app-choice '+(id===mediaApp?'selected':'')+'" aria-pressed="'+(id===mediaApp)+'" onclick="selectMediaApp(\''+id+'\','+(inPopup?'true':'false')+')"><span class="app-mark" aria-hidden="true">'+mediaGlyph(id)+'</span><strong>'+esc(app.name)+'</strong><small>'+esc(app.type)+(id===mediaApp?' · Selected':'')+'</small></button>').join('')+'</div>'}
 function openMediaPicker(){$('mediaDialogApps').innerHTML=mediaChoices(true);$('mediaDialogActions').innerHTML=(mediaApp?btn('นำแอปออก','clearMediaApp()'):'')+btn('ยกเลิก','closeMediaPicker()');$('mediaDialog').classList.remove('hide')}
 function closeMediaPicker(){$('mediaDialog').classList.add('hide')}
-function selectMediaApp(id,inPopup=false){if(!Object.prototype.hasOwnProperty.call(mediaSources,id))return;mediaApp=id;demo.mediaIndex=0;demo.playing=false;storeMedia();if(inPopup)closeMediaPicker();if(page==='Media'&&sub==='แอปสื่อ')go('Media','เครื่องเล่น');else render()}
-function clearMediaApp(){mediaApp=null;demo.playing=false;demo.mediaIndex=0;storeMedia();closeMediaPicker();render()}
+function selectMediaApp(id,inPopup=false){if(!Object.prototype.hasOwnProperty.call(mediaSources,id))return;mediaApp=id;demo.mediaIndex=0;demo.playing=false;mediaPosition=0;storeMedia();if(inPopup)closeMediaPicker();if(page==='Media'&&sub==='แอปสื่อ')go('Media','เครื่องเล่น');else render()}
+function clearMediaApp(){mediaApp=null;demo.playing=false;demo.mediaIndex=0;mediaPosition=0;storeMedia();closeMediaPicker();render()}
 function mediaSlot(where){
  if(!mediaApp)return '<div class="media-slot"><button class="media-add" onclick="openMediaPicker()" aria-label="เพิ่มแอป Media"><span class="plus" aria-hidden="true">+</span><span class="add-label">เลือกแอป Media</span></button></div>';
  const a=mediaSources[mediaApp];
- return '<div class="media-slot"><div class="media-slot-header"><strong>'+esc(a.name)+'</strong><button onclick="openMediaPicker()" aria-label="เปลี่ยนแอป Media" title="เปลี่ยนแอป Media">⇄</button></div><div class="media-content-preview"><span class="app-mark" aria-hidden="true">'+esc(a.mark)+'</span><strong>'+esc(mediaTitle())+'</strong><small>'+esc(a.type)+' · '+(demo.playing?'Playing (Demo)':'Paused')+'</small></div><div class="media-controls"><button onclick="nextMedia(-1)" aria-label="ก่อนหน้า">|◀</button><button onclick="toggleMedia()" aria-label="'+(demo.playing?'หยุด':'เล่น')+'">'+(demo.playing?'Ⅱ':'▶')+'</button><button onclick="nextMedia(1)" aria-label="ถัดไป">▶|</button></div></div>';
+ return '<div class="media-slot media-branded media-'+mediaApp+' media-'+where+'"><div class="media-slot-header"><span class="media-brand">'+mediaGlyph(mediaApp)+'<strong>'+esc(a.name)+'</strong></span>'+mediaControl('swap','openMediaPicker()','เปลี่ยนแอป Media')+'</div>'+mediaPattern()+'</div>'
 }
-function mediaInline(){if(!mediaApp)return '<button class="inline-add" onclick="openMediaPicker()" aria-label="เพิ่มแอป Media"><b>+</b><span>เลือกแอป Media</span></button>';const a=mediaSources[mediaApp];return '<button class="inline-app" onclick="go(\'Media\')" title="เปิด Media">'+esc(a.name)+' · '+esc(mediaTitle())+'</button><div class="inline-controls"><button onclick="toggleMedia()" aria-label="'+(demo.playing?'หยุด':'เล่น')+'">'+(demo.playing?'Ⅱ':'▶')+'</button><button onclick="openMediaPicker()" aria-label="เปลี่ยนแอป Media" title="เปลี่ยนแอป Media">⇄</button></div>'}
+function mediaInline(){if(!mediaApp)return '<button class="inline-add" onclick="openMediaPicker()" aria-label="เพิ่มแอป Media"><b>+</b><span>เลือกแอป Media</span></button>';const a=mediaSources[mediaApp];return '<button class="inline-app media-inline-brand media-inline-'+mediaApp+'" onclick="go(\'Media\')" title="เปิด Media">'+mediaGlyph(mediaApp)+'<span><b>'+esc(a.name)+'</b><small>'+esc(mediaTitle())+'</small></span></button><div class="inline-controls">'+mediaControl('prev','nextMedia(-1)','ก่อนหน้า')+mediaPlayButton()+mediaControl('next','nextMedia(1)','ถัดไป')+mediaControl('swap','openMediaPicker()','เปลี่ยนแอป Media')+'</div>'}
 restoreMedia();
 
 const demoSizeKey='smart-dashboard-demo-frame-v1',cssPxPerCm=96/2.54;
