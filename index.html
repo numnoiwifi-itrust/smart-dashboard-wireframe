@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.30</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.31</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#222;font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #aaa;background:#fff;border-radius:4px;padding:9px 12px;color:#222}button:hover{background:#eee}button.on{background:#303030;color:white;border-color:#303030}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:19px}h3{font-size:14px}small,.muted{color:#666;font-size:12px}.shell{max-width:1500px;margin:auto;padding:16px}.toolbar,.top,.actions,.tabs,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.frame{background:white;border:1px solid #777;min-height:550px;display:flex;flex-direction:column}.top{padding:12px;border-bottom:1px solid #aaa;justify-content:space-between}.body{display:flex;flex:1;min-height:450px}.side{width:180px;flex-shrink:0;border-right:1px solid #aaa;padding:9px;display:flex;flex-direction:column;gap:5px;background:#f5f5f5}.side button{text-align:left}.main{flex:1;min-width:0;padding:15px}.tabs{padding:10px 0 12px;border-bottom:1px solid #ddd;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.card{border:1px solid #aaa;border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:#fff;text-align:left}.value{font-size:20px;font-weight:650;word-break:break-word}.placeholder{border:1px dashed #999;background:#f5f5f5;min-height:105px;display:grid;place-items:center;text-align:center;color:#666;padding:10px}.home{display:grid;grid-template-columns:3fr 7fr;gap:10px}.home.three{grid-template-columns:30fr 45fr 25fr}.home.forty{grid-template-columns:4fr 6fr}.stack{display:flex;flex-direction:column;gap:8px}.nav{border-top:1px solid #aaa;padding:8px;justify-content:center}.nav button{flex:1;min-width:75px;padding:8px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:5px;font-size:13px}input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:3px;background:white;color:#222}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc;white-space:nowrap}th{background:#f1f1f1}.foot{padding:8px 0;color:#555;font-size:12px}.mobile .frame{max-width:440px;margin:auto}.mobile .body{display:block}.mobile .side{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.mobile .side button{flex:1;min-width:90px}.mobile .home{grid-template-columns:1fr}.mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile .nav button{min-width:60px}.notice{padding:8px;border:1px solid #aaa;background:#f5f5f5;margin:8px 0}.dialog{position:fixed;inset:0;background:#0005;display:grid;place-items:center;padding:16px}.dialog>div{background:#fff;border:1px solid #777;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}.hide{display:none}@media(max-width:700px){.shell{padding:8px}.body{display:block}.side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.side button{flex:1;min-width:90px}.home,.home.three,.home.forty{grid-template-columns:1fr}.main{padding:10px}.toolbar{align-items:flex-start}.top{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Rev.05 — viewport-based fixed device frames; only inner content scrolls. */
@@ -71,7 +71,7 @@ html{scrollbar-gutter:stable}
 }
 
 
-/* Rev.30 fixed, content-independent frame; dense single-screen Home */
+/* Rev.31 fixed, content-independent frame; dense single-screen Home */
 .shell.home-overview .main{padding:8px;gap:0}
 .shell.home-overview #heading,.shell.home-overview #tabs{display:none}
 .shell.home-overview #content{padding:0;overflow:hidden;scrollbar-gutter:auto}
@@ -121,7 +121,7 @@ html{scrollbar-gutter:stable}
 .demo-bar-track span{display:block;height:100%;background:#888}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7{gap:3px}.shell:not(.mobile):not(.admin) .home7 .wf-panel{padding:3px;gap:3px}.shell:not(.mobile):not(.admin) .home7 .vhero{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .daily{grid-template-columns:repeat(2,minmax(0,1fr))}.shell:not(.mobile):not(.admin) .home7 .card{padding:2px}.shell:not(.mobile):not(.admin) .home7 .shortcuts button{font-size:8px}.shell:not(.mobile):not(.admin) .home7 .map-panel .tripline{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .media-inline{display:none}.top .ratio-group button{font-size:10px;padding:4px}.top-right{gap:4px}.top .top-right>button{padding:4px;font-size:11px}}
 
-/* Rev.30 — interactive horizontal split; only the interior tracks change. */
+/* Rev.31 — interactive horizontal split; only the interior tracks change. */
 .home7.split-home{gap:0;grid-template-rows:minmax(0,1fr);position:relative}
 .split-handle{position:relative;min-width:0;height:100%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:col-resize;outline:none;background:#ededed;border:0;padding:0;z-index:1}
 .split-handle::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#aaa;transform:translateX(-50%)}
@@ -133,7 +133,7 @@ html{scrollbar-gutter:stable}
 .ratio-group .ratio-readout{font-size:11px;white-space:nowrap;color:#444}
 @media(max-width:700px){.ratio-group .ratio-readout{font-size:9px}.split-handle .split-grip{width:8px;height:36px;font-size:10px}}
 
-/* Rev.30 — icon-only cyclic split control and wireframe template selector */
+/* Rev.31 — icon-only cyclic split control and wireframe template selector */
 .top .ratio-group .ratio-cycle{width:48px;height:40px;display:grid;place-items:center;padding:4px;background:#fff;border:1px solid #888;color:#333}
 .top .ratio-group .ratio-cycle:hover{background:#eee}
 .template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:10px 0}
@@ -164,7 +164,7 @@ html{scrollbar-gutter:stable}
 .home7.template-media .media-panel .shortcuts button{font-size:12px;padding:5px}
 @media(max-width:700px){.top .ratio-group .ratio-cycle{width:40px;height:34px}.top .ratio-group .ratio-cycle svg{width:26px;height:20px}}
 
-/* Rev.30 vehicle catalog and quick selection */
+/* Rev.31 vehicle catalog and quick selection */
 .home7 .vehicle-picker{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;overflow:hidden;border:1px dashed #888;border-radius:2px;padding:4px;text-align:center;background:#f5f5f5}
 .vehicle-picker .vehicle-name{font-weight:600;font-size:clamp(10px,1.1vw,16px);overflow-wrap:anywhere}
 .vehicle-picker .vehicle-hint{font-size:10px;color:#555}
@@ -174,7 +174,7 @@ html{scrollbar-gutter:stable}
 #vehicleDialog{z-index:30}
 #vehicleDialog>div{width:min(92vw,540px)}
 
-/* Rev.30 — replaceable media app slot, grayscale prototype */
+/* Rev.31 — replaceable media app slot, grayscale prototype */
 .media-slot-panel{grid-template-rows:minmax(0,1fr)!important}
 .media-slot-panel .media-slot{height:100%}
 .media-slot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;border:1px solid #aaa;background:white;padding:6px;overflow:hidden}
@@ -206,10 +206,10 @@ html{scrollbar-gutter:stable}
 #mediaDialog>div{width:min(92vw,580px);max-width:580px}
 @media(max-width:700px){.media-slot-header button{padding:3px;font-size:10px}.media-controls button{padding:3px;font-size:12px}.media-inline .inline-controls button{padding:3px;font-size:10px}}
 
-/* Rev.30 — expand remaining Home cards */
+/* Rev.31 — expand remaining Home cards */
 .home7 .vstats.service-wide{grid-template-columns:minmax(0,1fr)}
 
-/* Rev.30 physical-size simulator and automotive display housing */
+/* Rev.31 physical-size simulator and automotive display housing */
 .demo-size-controls{margin:0 0 12px;padding:10px;border:1px solid #aaa;background:#fafafa;display:flex;flex-direction:column;gap:8px}
 .demo-size-head,.demo-size-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .demo-size-head{justify-content:space-between}
@@ -246,7 +246,7 @@ html{scrollbar-gutter:stable}
 .shell.mobile .car-display-bezel,.shell.admin .car-display-bezel{width:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
 .shell.mobile .car-display-bezel .frame,.shell.admin .car-display-bezel .frame{border:1px solid #777;border-radius:0;box-shadow:none}
 
-/* Rev.30 battery charts — clean, high-contrast, monochrome, container-responsive */
+/* Rev.31 battery charts — clean, high-contrast, monochrome, container-responsive */
 .bh-page{display:flex;flex-direction:column;gap:10px;min-width:0;color:#222}
 .bh-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
 .bh-topline strong{font-size:16px}
@@ -284,7 +284,7 @@ html{scrollbar-gutter:stable}
 @container (max-width:530px){.bh-overview,.bh-pair{grid-template-columns:1fr}.bh-main-value{font-size:26px}.bh-gauge svg{max-width:105px}}
 .mobile .bh-overview,.mobile .bh-pair{grid-template-columns:1fr}
 
-/* Rev.30 — monochrome real UI, line icons, no decorative effects */
+/* Rev.31 — monochrome real UI, line icons, no decorative effects */
 :root{--ink:#171717;--muted:#555;--line:#aaa;--radius:8px}
 body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-serif}
 .frame{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
@@ -373,7 +373,7 @@ body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-
 .mobile .frame .mono-top-name{max-width:70px}
 .mobile .frame .top{flex-basis:58px}
 
-/* Rev.30 — selected vehicle manufacturer emblem, upper-left of Top Bar */
+/* Rev.31 — selected vehicle manufacturer emblem, upper-left of Top Bar */
 .frame .mono-top-meta{gap:6px;overflow:hidden}
 .brand-logo-slot{display:inline-flex;align-items:center;justify-content:flex-start;min-width:0;width:auto;max-width:58px;height:32px;flex:0 0 auto;overflow:hidden}
 .brand-logo-image{height:28px;width:auto;max-width:58px;object-fit:contain;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;display:block}
@@ -407,7 +407,7 @@ body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-
 .ac-label{font-size:clamp(10px,2cqh,16px);font-weight:600}
 #demoFrame.auto-charge-active>.top,#demoFrame.auto-charge-active>.body,#demoFrame.auto-charge-active>.nav{visibility:hidden}
 
-/* Rev.30 — separate viewport-centred preview from the external demo controls. */
+/* Rev.31 — separate viewport-centred preview from the external demo controls. */
 html{scrollbar-gutter:auto}
 .shell:not(.mobile):not(.admin){width:100%;max-width:none;height:100dvh;min-height:0;padding:8px;display:flex;flex-direction:column;gap:6px}
 .shell>.toolbar{margin:0;min-height:32px;flex:0 0 auto;gap:6px}
@@ -447,7 +447,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .demo-workspace,.shell.admin .demo-workspace{display:block}
 @media(max-width:700px){.shell>.toolbar small{display:none}.shell>.toolbar h1{font-size:12px}.shell:not(.mobile):not(.admin){padding:4px;gap:4px}.shell:not(.mobile):not(.admin) .demo-workspace{grid-template-columns:38px minmax(0,1fr) 38px}.demo-rail{padding:3px 1px}.demo-rail button{width:34px;font-size:9px}.demo-drawer{left:38px;width:min(260px,calc(100% - 38px))}.demo-drawer:has(.demo-calibration[open]){width:min(430px,calc(100% - 38px))}.shell:not(.mobile):not(.admin) .demo-frame-wrap{padding:16px}.shell>.foot{font-size:9px}}
 
-/* Rev.30 — non-blocking notification overlay, independent of screen navigation. */
+/* Rev.31 — non-blocking notification overlay, independent of screen navigation. */
 #demoFrame .auto-notice{position:absolute;top:clamp(5px,1.3cqh,12px);left:50%;transform:translateX(-50%);z-index:65;width:min(86%,490px);border:1px solid #777;border-radius:10px;background:#fff;color:#222;padding:clamp(7px,1.3cqh,12px);box-shadow:0 4px 15px #0003;display:flex;align-items:center;gap:10px;min-width:0}
 #demoFrame .auto-notice[hidden]{display:none!important}
 #demoFrame .auto-notice.urgent{border:2px solid #222}
@@ -463,7 +463,7 @@ html{scrollbar-gutter:auto}
 .demo-drawer #noticeSimulator{border-top:1px solid #ccc;padding-top:10px}
 .demo-drawer #noticeSimulator select{max-width:100%;width:100%}
 
-/* Rev.30 — smartphone portrait hardware preview; keep app and vehicle geometry separate. */
+/* Rev.31 — smartphone portrait hardware preview; keep app and vehicle geometry separate. */
 .shell.mobile{width:100%;max-width:none;height:100dvh;min-height:0;padding:8px;display:flex;flex-direction:column;gap:6px}
 .shell.mobile .demo-workspace{display:flex;min-height:0;min-width:0;flex:1 1 0}
 .shell.mobile .demo-stage{display:flex;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 0;overflow:auto;overscroll-behavior:contain;container-type:size;padding:0;background:#ddd;border:1px solid #bbb;border-radius:8px}
@@ -483,7 +483,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile #autoNotice{width:94%}
 @media(max-width:700px){.shell.mobile{padding:4px;gap:4px}.shell.mobile .demo-frame-wrap{padding:7px}}
 
-/* Rev.30 — independently selectable Android/iPhone hardware, natural vertical mobile scrolling. */
+/* Rev.31 — independently selectable Android/iPhone hardware, natural vertical mobile scrolling. */
 .phone-status{display:none}
 .shell.mobile .demo-frame-wrap{--phone-ratio:2.166666667;--phone-width:min(390px,max(220px,calc(100cqw - 52px)),max(280px,calc((100cqh - 64px)/var(--phone-ratio))))}
 .shell.mobile.phone-android .demo-frame-wrap{--phone-ratio:2.222222222}
@@ -525,7 +525,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile.settings-page .frame .side button{flex:0 0 auto;white-space:nowrap;padding:5px 8px}
 .shell.mobile .frame #autoNotice{top:28px}
 
-/* Rev.30 — device-specific CSS mockups. Pixel ratios and body dimensions:
+/* Rev.31 — device-specific CSS mockups. Pixel ratios and body dimensions:
    Samsung Galaxy S26 Ultra: 1440 x 3120, 78.1 x 163.6 mm.
    iPhone 18 Pro Max: 1320 x 2868, 78.0 x 163.4 mm.
    Frame details are visually approximated from front-view references.
@@ -563,14 +563,14 @@ html{scrollbar-gutter:auto}
 .shell.mobile.phone-android .phone-gesture::after{width:30%;height:3px;background:#555}
 .shell.mobile .frame #autoNotice{top:35px}
 
-/* Rev.30 — hide scroll indicators in both smartphone previews without disabling scrolling. */
+/* Rev.31 — hide scroll indicators in both smartphone previews without disabling scrolling. */
 .shell.mobile .frame,.shell.mobile .frame *{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
 .shell.mobile .frame::-webkit-scrollbar,.shell.mobile .frame *::-webkit-scrollbar{display:none;width:0;height:0}
 .shell.mobile .frame #content,.shell.mobile.home-overview .frame #content,.shell.mobile .frame #content.paged{scrollbar-gutter:auto;overflow-y:auto}
 .shell.mobile .demo-stage{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
 .shell.mobile .demo-stage::-webkit-scrollbar{display:none;width:0;height:0}
 
-/* Rev.30 — iPad Pro 11 (2420×1668) and 13 (2752×2064), shared preview scale. */
+/* Rev.31 — iPad Pro 11 (2420×1668) and 13 (2752×2064), shared preview scale. */
 .shell.tablet .demo-workspace{display:flex;min-height:0;flex:1 1 0}
 .shell.tablet .demo-rail,.shell.tablet .demo-drawer,.shell.tablet .demo-right-gutter,.shell.tablet .demo-resize-corner{display:none!important}
 .shell.tablet .demo-stage{display:flex;flex:1 1 0;width:100%;height:100%;container-type:size;overflow:auto;min-width:0;min-height:0}
@@ -622,7 +622,7 @@ html{scrollbar-gutter:auto}
 .shell.tablet.pad-portrait.settings-page .frame .side{width:100%;flex:0 0 43px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:4px;border-right:0;border-bottom:1px solid #aaa;align-items:center}
 .shell.tablet.pad-portrait.settings-page .frame .side button{white-space:nowrap;flex:0 0 auto;padding:5px 8px}
 
-/* Rev.30 — shared preview workspace; device-specific layout is isolated from the outer stage. */
+/* Rev.31 — shared preview workspace; device-specific layout is isolated from the outer stage. */
 .shell:not(.mobile):not(.admin):not(.tablet),.shell.tablet,.shell.mobile,.shell.admin{width:100%;max-width:none;height:100dvh;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px}
 .shell .demo-workspace{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:minmax(0,1fr);width:100%;min-width:0;min-height:0;flex:1 1 0}
 .shell.mobile .demo-workspace,.shell.tablet .demo-workspace,.shell.admin .demo-workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -649,7 +649,7 @@ html{scrollbar-gutter:auto}
 
 .frame .vehicle-outline .vehicle-art{width:100%;height:100%;max-height:160px;min-height:0;display:block;object-fit:contain}.home7 .vehicle-picker .vehicle-outline{overflow:hidden}.home7 .vehicle-picker .vehicle-hint{font-size:9px}
 
-/* Rev.30 — single vehicle and SOC card */
+/* Rev.31 — single vehicle and SOC card */
 .home7 .vhero.vehicle-combined{border:1px solid #aaa;border-radius:8px;background:white;padding:4px;gap:3px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .home7 .vhero.vehicle-combined>.vehicle-picker,.home7 .vhero.vehicle-combined>.mono-soc{border:0!important;background:transparent;border-radius:0;min-width:0}
 .home7 .vhero.vehicle-combined .vehicle-outline{width:100%;flex:1 1 0;min-height:0;display:grid;place-items:center}
@@ -657,7 +657,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .home7 .vhero.vehicle-combined{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7 .vhero.vehicle-combined{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 
-/* Rev.30: reference-based unified vehicle overview */
+/* Rev.31: reference-based unified vehicle overview */
 .home7 .vehicle{grid-template-rows:minmax(0,3.4fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr)}
 .home7.template-vehicle .vehicle{grid-template-rows:minmax(0,4fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr)}
 .shell .home7 .vhero.vehicle-combined{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.6fr) auto;gap:2px 5px;padding:5px;overflow:hidden;min-height:0}
@@ -676,7 +676,7 @@ html{scrollbar-gutter:auto}
 .hero-tpms svg{grid-area:1/2/3/3;height:37px;width:22px}
 .hero-tpms small{display:block;font-size:7px}
 .shell.mobile .home7 .vhero.vehicle-combined{min-height:220px;grid-template-rows:65px 115px auto}
-</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.30</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="เปิด / ปิดเครื่องมือ Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Demo</span></button><button onclick="fitDemoFrame()" title="ปรับขนาดพอดีพื้นที่แสดงผล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5"/></svg><span>พอดีจอ</span></button><button onclick="openDemoCharging()" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button onclick="openDemoNotice()" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong>Demo Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
+</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.31</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="เปิด / ปิดเครื่องมือ Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Demo</span></button><button onclick="fitDemoFrame()" title="ปรับขนาดพอดีพื้นที่แสดงผล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5"/></svg><span>พอดีจอ</span></button><button onclick="openDemoCharging()" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button onclick="openDemoNotice()" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong>Demo Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
 <div class="demo-size-head"><strong>จำลองขนาดจอรถ</strong><span id="demoSizeStatus" aria-live="polite"></span></div>
 <div class="demo-size-row"><label>กว้าง (ซม.)<input id="demoWidthCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('width')"></label><label>สูง (ซม.)<input id="demoHeightCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('height')"></label><label><input id="demoLock" type="checkbox" checked onchange="setDemoLock(this.checked)">ล็อกสัดส่วน</label><button onclick="setDemoPreset('ht')">HT (ประมาณ)</button><button onclick="setDemoPreset('reference')">1920 × 976</button><button onclick="fitDemoFrame()">พอดีหน้าต่าง</button></div>
 <div class="demo-size-row"><label for="demoSizeSlider">ย่อ / ขยาย</label><input id="demoSizeSlider" type="range" min="480" max="2560" step="1" oninput="resizeDemoWidth(Number(this.value))"><span id="demoPixelLabel"></span><label><input id="demoBezelToggle" type="checkbox" checked onchange="setDemoBezel(this.checked)">กรอบจอรถ</label></div>
@@ -707,7 +707,7 @@ if(sub==='แจ้งเตือนทั้งหมด')return noticeHistory
 if(sub==='ตั้งค่าแจ้งเตือน')return noticeSettingsPage();
 if(sub==='บัญชี / Sync')return cards(specs[sub])+note(sync)+btn('จำลอง Sync','doSync()');
 let result=cards(specs[sub]||['พื้นที่ข้อมูล']);if(['SOH ย้อนหลัง','12V ประวัติ / Sensor','Cell / Temperature','TCO / รายงาน','เปรียบเทียบ AC / DC','เปรียบเทียบรถน้ำมัน','การเดินทาง'].includes(sub))result+=ph('พื้นที่กราฟ / ตารางข้อมูล (Wireframe)');if(sub==='แผนที่ / ค้นหา')result+=ph('พื้นที่แผนที่ — ไม่เชื่อม GPS จริง');if(sub==='เครื่องเล่น')result+='<div class="actions">'+['ก่อนหน้า','เล่น / หยุด','ถัดไป'].map(x=>btn(x,`dialog('${x}','จำลองการควบคุม Media')`)).join('')+'</div>';if(page==='Settings'||mode==='admin'||['ประวัติบำรุงรักษา','เช็กระยะ','การรับประกัน','ตั้งค่าราคาชาร์จ'].includes(sub))result+=`<div class="actions" style="margin-top:10px">${btn('จัดการ / ตั้งค่า',"dialog('ต้นแบบ','พื้นที่ตั้งค่าและบันทึกข้อมูลจริงจะพัฒนาในขั้นถัดไป')")}</div>`;return result+note('Wireframe: ข้อมูลและการเชื่อมต่อที่ยังไม่ยืนยันจะแสดง N/A');}
-const demo={odo:85000,brand:'HYPTEC',vehicle:'HYPTEC HT',color:'White',plate:'DEMO-001',appMode:'Dashboard',autoStart:'เปิด',theme:'Dark',themeColor:'Green',language:'ไทย',distanceUnit:'km',tempUnit:'°C',currency:'THB',tariffs:{'Home AC':4.2,'Public AC':6,'DC':7.5},serviceRound:90000,serviceCosts:{},serviceHistory:[{date:'2026-10-11',odo:80000,item:'เช็กระยะ 80,000 km',amount:2600}],renewHistory:[],adapter:'OBDLink LX',obd:false,cloud:false,sensor:false,account:'demo@example.com',license:'Trial',mediaIndex:0,playing:false,chargeRunning:false,chargeEnergy:0,chargeType:'DC',chargeStart:40,search:'',support:'Open',adminProfile:'AION V',adminLicense:'Trial',adminUser:'DEMO-001',reminder:'30',ratedCCA:450,batteryType:'Lead-acid',saved:{},logs:[],tripDistance:120,tripEnergy:18,tripCost:108};
+const demo={ringStyle:'arc',odo:85000,brand:'HYPTEC',vehicle:'HYPTEC HT',color:'White',plate:'DEMO-001',appMode:'Dashboard',autoStart:'เปิด',theme:'Dark',themeColor:'Green',language:'ไทย',distanceUnit:'km',tempUnit:'°C',currency:'THB',tariffs:{'Home AC':4.2,'Public AC':6,'DC':7.5},serviceRound:90000,serviceCosts:{},serviceHistory:[{date:'2026-10-11',odo:80000,item:'เช็กระยะ 80,000 km',amount:2600}],renewHistory:[],adapter:'OBDLink LX',obd:false,cloud:false,sensor:false,account:'demo@example.com',license:'Trial',mediaIndex:0,playing:false,chargeRunning:false,chargeEnergy:0,chargeType:'DC',chargeStart:40,search:'',support:'Open',adminProfile:'AION V',adminLicense:'Trial',adminUser:'DEMO-001',reminder:'30',ratedCCA:450,batteryType:'Lead-acid',saved:{},logs:[],tripDistance:120,tripEnergy:18,tripCost:108};
 function panel(title,body){return '<section class="demo-section"><h3>'+esc(title)+'</h3>'+body+'</section>'}
 function act(label,code){return '<div class="actions">'+btn(label,code)+'</div>'}
 function actions(items){return '<div class="actions">'+items.map(x=>btn(x[0],x[1])).join('')+'</div>'}
@@ -789,10 +789,10 @@ function content(){
   case '12V Sensor':return panel('BLE battery sensor — Demo',form([pick('sensorModel','รุ่นเซนเซอร์',['Demo BLE Sensor','BM2','BT2000'],demo.sensorModel||'Demo BLE Sensor'),pick('batteryType','Battery type',['Lead-acid','AGM','Lithium'],demo.batteryType),field('ratedCCA','Rated CCA (A)',demo.ratedCCA,'number')])+act('บันทึก',"saveFields(['sensorModel','batteryType','ratedCCA'])")+cards(['สถานะ: '+(demo.sensor?'Connected (demo)':'Disconnected'),'SOH / CCA: ข้อมูลจำลอง'])+act(demo.sensor?'Disconnect':'จำลอง Scan / Connect',"connectDemo('sensor')"));
   case 'บัญชี / Sync':return panel('Account & Sync — Demo',form([field('account','บัญชีจำลอง',demo.account)])+act('บันทึกบัญชี',"saveFields(['account'])")+cards(['รถ: '+demo.vehicle,'สถานะ: '+sync,'Offline queue: 0','License: '+demo.license])+actions([['จำลอง Sync','doSync()'],['จำลอง Backup',"dialog('Backup','สำรองข้อมูลจำลองแล้ว')"],['จำลอง Restore',"dialog('Restore','ข้อมูลตัวอย่างพร้อมใช้')"]]));
   case 'License / Purchase':return panel('License management — Demo',cards(['สถานะ: '+demo.license,'ราคาเสนอ: 299 THB','Trial: 7 days','Device: '+(demo.saved.device||'DEMO-BOX-01')])+actions([['จำลองหมดอายุ',"simulateLicense('expire')"],['จำลองซื้อขาด',"simulateLicense('buy')"],['คืนสิทธิ์',"simulateLicense('restore')"],['ย้ายสิทธิ์',"simulateLicense('transfer')"]])+note('ไม่เรียก Google Play Billing หรือชำระเงินจริง'));
-  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.30','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ ไม่มี Backend; ข้อมูลอื่นเก็บระหว่างเปิดหน้าเว็บ')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
+  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.31','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ ไม่มี Backend; ข้อมูลอื่นเก็บระหว่างเปิดหน้าเว็บ')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
   case 'ภาพรวมระบบ':return panel('Admin overview — Demo',cards(['Users: 1,250','Devices: 1,340','Trials: 320','Paid Licenses: 680','Conversion: 54.4%','Sync Health: 98.5%'])+chartRows([['TH',680],['MY',240],['ID',190],['Other',140]],'users')+actions([['Users',"go('Users')"],['Licenses',"go('Licenses')"],['Sales',"go('Sales')"]]));
   case 'บัญชีลูกค้า':return panel('Customers',table(['ID','Country','Status','Joined'],[['DEMO-001','TH',demo.adminLicense,'2026-12-01'],['DEMO-002','MY','Active','2026-11-20'],['DEMO-003','ID','Expired','2026-11-10']])+form([pick('adminUserChoice','เลือกลูกค้า',['DEMO-001','DEMO-002','DEMO-003'],demo.adminUser)])+act('ดูอุปกรณ์ลูกค้า',"demo.adminUser=input('adminUserChoice');go('Users','รถและอุปกรณ์')"));
-  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.30'],['AION V','Demo Box','Android 13','ELM327','Rev.30']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
+  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.31'],['AION V','Demo Box','Android 13','ELM327','Rev.31']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
   case 'Trial / Active / Expired':return panel('Licenses',table(['ID','Status','Device'],[['DEMO-001',demo.adminLicense,'DEMO-BOX-01'],['DEMO-002','Active','DEMO-BOX-03'],['DEMO-003','Expired','DEMO-BOX-04']])+form([pick('adminLicenseChoice','สถานะ DEMO-001',['Trial','Active','Expired'],demo.adminLicense)])+act('บันทึกสถานะ',"adminSave('adminLicense','adminLicenseChoice')"));
   case 'ย้ายสิทธิ์ / คืนสิทธิ์':return panel('License transfer',cards(['Customer: DEMO-001','Device: '+(demo.saved.adminDevice||'DEMO-BOX-01')])+form([field('newDevice','Device ใหม่',demo.saved.adminDevice||'DEMO-BOX-02')])+act('ยืนยันย้ายสิทธิ์จำลอง',"demo.saved.adminDevice=input('newDevice');render();dialog('สำเร็จ','อัปเดต Device จำลองแล้ว')"));
   case 'Vehicle Profiles':return panel('Vehicle compatibility',table(['Vehicle','Year','SOC / ODO','SOH','Status'],[['AION V','2024','Demo','Demo','Pending validation'],['HYPTEC HT','2025','Demo','Demo','Pending validation'],['MG4','2024','Demo','N/A','Pending validation']])+form([pick('adminProfileChoice','เลือกรุ่น',['AION V','HYPTEC HT','MG4'],demo.adminProfile)])+act('ดู Protocol Library',"demo.adminProfile=input('adminProfileChoice');go('Compatibility','BMS Protocol Library')"));
@@ -915,13 +915,13 @@ function vehicleLineArt(){
 
 const vehicleStorageKey='smart-dashboard-vehicle-v1';
 function validVehicle(brand,model){return Object.prototype.hasOwnProperty.call(vehicleCatalog,brand)&&vehicleCatalog[brand].includes(model)}
-function restoreVehicle(){try{const p=JSON.parse(localStorage.getItem(vehicleStorageKey)||'null');if(p&&validVehicle(p.brand,p.model)){demo.brand=p.brand;demo.vehicle=p.model;demo.color=['White','Black','Silver','Blue','Red','Green'].includes(p.color)?p.color:'White';demo.profile=p.model}}catch(e){}}
-function vehicleFields(prefix){return '<div class="vehicle-select-fields"><label>ยี่ห้อ<select id="'+prefix+'Brand" onchange="updateVehicleModels(\''+prefix+'\')">'+Object.keys(vehicleCatalog).map(b=>'<option'+(b===demo.brand?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></label><label>รุ่นรถ<select id="'+prefix+'Model">'+vehicleCatalog[demo.brand].map(m=>'<option'+(m===demo.vehicle?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></label><label>สีรถ<select id="'+prefix+'Color">'+['White','Black','Silver','Blue','Red','Green'].map(c=>'<option'+(c===demo.color?' selected':'')+'>'+c+'</option>').join('')+'</select></label></div>'}
+function restoreVehicle(){try{const p=JSON.parse(localStorage.getItem(vehicleStorageKey)||'null');if(p&&validVehicle(p.brand,p.model)){demo.brand=p.brand;demo.vehicle=p.model;demo.color=['White','Black','Silver','Blue','Red','Green'].includes(p.color)?p.color:'White';demo.profile=p.model;demo.ringStyle=p.ringStyle==='full'?'full':'arc'}}catch(e){}}
+function vehicleFields(prefix){return '<div class="vehicle-select-fields"><label>ยี่ห้อ<select id="'+prefix+'Brand" onchange="updateVehicleModels(\''+prefix+'\')">'+Object.keys(vehicleCatalog).map(b=>'<option'+(b===demo.brand?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></label><label>รุ่นรถ<select id="'+prefix+'Model">'+vehicleCatalog[demo.brand].map(m=>'<option'+(m===demo.vehicle?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></label><label>สีรถ<select id="'+prefix+'Color">'+['White','Black','Silver','Blue','Red','Green'].map(c=>'<option'+(c===demo.color?' selected':'')+'>'+c+'</option>').join('')+'</select></label><label>รูปแบบวงแหวนแบตเตอรี่<select id="'+prefix+'Ring"><option value="arc"'+(demo.ringStyle!=='full'?' selected':'')+'>ไม่เต็มวง (270°)</option><option value="full"'+(demo.ringStyle==='full'?' selected':'')+'>เต็มวง (360°)</option></select></label></div>'}
 function updateVehicleModels(prefix){const brand=$(prefix+'Brand').value;const model=$(prefix+'Model');const old=model.value;if(!Object.prototype.hasOwnProperty.call(vehicleCatalog,brand))return;model.innerHTML=vehicleCatalog[brand].map(m=>'<option'+(m===old?' selected':'')+'>'+esc(m)+'</option>').join('');if(!validVehicle(brand,old))model.value=vehicleCatalog[brand][0]}
 function vehicleHomeButton(){return '<button class="vehicle-picker" onclick="openVehicleDialog()" title="เลือกยี่ห้อและรุ่นรถ"><span class="vehicle-outline">'+vehicleLineArt()+'</span><span class="vehicle-name">'+esc(demo.vehicle)+'</span><span class="vehicle-hint">'+esc(demo.brand)+' · '+esc(demo.color)+'</span></button>'}
 function openVehicleDialog(){$('vehicleDialogFields').innerHTML=vehicleFields('popup');$('vehicleDialog').classList.remove('hide')}
 function closeVehicleDialog(){$('vehicleDialog').classList.add('hide')}
-function saveVehicle(prefix){const brand=input(prefix+'Brand'),model=input(prefix+'Model'),color=input(prefix+'Color');if(!validVehicle(brand,model)||!['White','Black','Silver','Blue','Red','Green'].includes(color))return;const changed=brand!==demo.brand||model!==demo.vehicle;if(changed){demo.obd=false;demo.cloud=false;demo.sensor=false}demo.brand=brand;demo.vehicle=model;demo.color=color;demo.profile=model;try{localStorage.setItem(vehicleStorageKey,JSON.stringify({brand,model,color}))}catch(e){}if(prefix==='popup')closeVehicleDialog();go('Home')}
+function saveVehicle(prefix){const brand=input(prefix+'Brand'),model=input(prefix+'Model'),color=input(prefix+'Color');if(!validVehicle(brand,model)||!['White','Black','Silver','Blue','Red','Green'].includes(color))return;const changed=brand!==demo.brand||model!==demo.vehicle;if(changed){demo.obd=false;demo.cloud=false;demo.sensor=false}demo.brand=brand;demo.vehicle=model;demo.color=color;demo.profile=model;demo.ringStyle=input(prefix+'Ring')==='full'?'full':'arc';try{localStorage.setItem(vehicleStorageKey,JSON.stringify({brand,model,color,ringStyle:demo.ringStyle}))}catch(e){}if(prefix==='popup')closeVehicleDialog();go('Home')}
 restoreVehicle();
 
 const mediaSources={
@@ -1094,7 +1094,7 @@ function vehicleBrandLogo(){
 
 function monoTop(){if(mode==='admin')return '<b>ADMIN / CONTROL PANEL</b>';return '<div class="mono-top-meta">'+vehicleBrandLogo()+'<span class="mono-top-name">'+esc(demo.vehicle)+'</span><span class="brand-logo-separator" aria-hidden="true"></span>'+monoIcon('temp')+'<span>32°C</span><span class="pm-label">| PM2.5 —</span></div><div class="mono-clock">11:01</div><div class="top-right">'+(mode==='car'&&page==='Home'?'<div class="ratio-group">'+splitRatioButtons()+'</div>':'')+'<button id="notificationBell" class="mono-top-icon" aria-label="แจ้งเตือน" title="แจ้งเตือน" onclick="go(\'Notifications\')">'+monoIcon('bell')+'<span id="notificationBadge" hidden></span></button><button class="mono-top-icon" aria-label="ตั้งค่า" title="ตั้งค่า" onclick="go(\'Settings\')">'+monoIcon('settings')+'</button></div>'}
 function monoCard(l,v,act){const tag=act?'button':'div';return '<'+tag+' class="card mono-card" '+(act?'onclick="'+act+'"':'')+'><span class="mono-label">'+monoIcon(cardIcons[l])+'<span>'+esc(l)+'</span></span><span class="value">'+esc(v)+'</span></'+tag+'>'}
-function monoBatteryRing(){const p=Math.max(0,Math.min(100,Math.round(autoChargeSoc)));return '<button class="mono-soc" onclick="go(\'Battery Health\')" aria-label="แบตเตอรี่ '+p+' เปอร์เซ็นต์"><svg viewBox="0 0 100 82" role="img" aria-label="SOC '+p+'%"><path d="M17 74 A40 40 0 1 1 83 74" fill="none" stroke="#ddd" stroke-width="7" pathLength="100"/><path d="M17 74 A40 40 0 1 1 83 74" fill="none" stroke="#222" stroke-width="7" pathLength="100" stroke-dasharray="'+p+' 100" stroke-linecap="butt"/><text x="50" y="54" font-size="25" font-weight="700" fill="#222" text-anchor="middle">'+p+'%</text></svg><small>Remaining range</small><strong>'+Math.round(425*p/78)+' km</strong></button>'}
+function monoBatteryRing(){const p=Math.max(0,Math.min(100,Math.round(autoChargeSoc))),full=demo.ringStyle==='full',d=full?'M50 10 A40 40 0 1 1 50 90 A40 40 0 1 1 50 10':'M21.716 78.284 A40 40 0 1 1 78.284 78.284';return '<button class="mono-soc" onclick="go(\'Battery Health\')" aria-label="แบตเตอรี่ '+p+' เปอร์เซ็นต์"><svg viewBox="0 0 100 100" role="img" aria-label="SOC '+p+'%"><path d="'+d+'" fill="none" stroke="#ddd" stroke-width="7" pathLength="100"/><path d="'+d+'" fill="none" stroke="#222" stroke-width="7" pathLength="100" stroke-dasharray="'+p+' 100"/><text x="50" y="58" font-size="25" font-weight="700" fill="#222" text-anchor="middle">'+p+'%</text></svg><small>Remaining range</small><strong>'+Math.round(425*p/78)+' km</strong></button>'}
 function homeSpeedGauge(){return '<button class="hero-speed" onclick="go(\'Home\',\'ข้อมูลขับขี่\')" aria-label="ความเร็ว 0 km/h"><svg viewBox="0 0 100 85"><path d="M17 74 A40 40 0 1 1 83 74" fill="none" stroke="currentColor" stroke-width="7" pathLength="100" stroke-dasharray="7 1.3"/><text x="50" y="50" font-size="27" fill="currentColor" text-anchor="middle">0</text><text x="50" y="65" font-size="11" fill="currentColor" text-anchor="middle">km/h</text></svg></button>'}
 function homeTireGauge(){return '<button class="hero-tpms" onclick="go(\'Home\',\'ข้อมูลขับขี่\')" aria-label="แรงดันลมยางหน้า 36 36 หลัง 35 35 psi"><span>36<small>psi</small></span><svg viewBox="0 0 32 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="3" width="16" height="58" rx="8"/><path d="M10 19 Q16 13 22 19 L22 40 Q16 46 10 40 Z"/><g fill="currentColor"><rect x="3" y="10" width="5" height="12" rx="1"/><rect x="24" y="10" width="5" height="12" rx="1"/><rect x="3" y="42" width="5" height="12" rx="1"/><rect x="24" y="42" width="5" height="12" rx="1"/></g></svg><span>36<small>psi</small></span><span>35<small>psi</small></span><span>35<small>psi</small></span></button>'}
 function monoMap(){return '<div class="mono-map"><svg class="map-line" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e3e3e3" stroke-width="1.2"><path d="M0 30L400 185M0 85L400 220M0 170L340 0M30 230L400 32M120 0L100 230M250 0L280 230M0 115L400 75"/></g><path d="M0 185L130 125L213 125L280 67L400 67" fill="none" stroke="#aaa" stroke-width="2"/></svg><div class="map-cta">'+monoIcon('pin')+'<strong>Navigation</strong>'+monoButton('map','เปิดแผนที่',"go('Navigation')")+'</div></div>'}
