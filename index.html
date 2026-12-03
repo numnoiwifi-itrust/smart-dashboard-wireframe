@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Interactive Wireframe Rev.13</title><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Interactive Wireframe Rev.14</title><style>
 *{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#222;font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #aaa;background:#fff;border-radius:4px;padding:9px 12px;color:#222}button:hover{background:#eee}button.on{background:#303030;color:white;border-color:#303030}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:19px}h3{font-size:14px}small,.muted{color:#666;font-size:12px}.shell{max-width:1500px;margin:auto;padding:16px}.toolbar,.top,.actions,.tabs,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.frame{background:white;border:1px solid #777;min-height:550px;display:flex;flex-direction:column}.top{padding:12px;border-bottom:1px solid #aaa;justify-content:space-between}.body{display:flex;flex:1;min-height:450px}.side{width:180px;flex-shrink:0;border-right:1px solid #aaa;padding:9px;display:flex;flex-direction:column;gap:5px;background:#f5f5f5}.side button{text-align:left}.main{flex:1;min-width:0;padding:15px}.tabs{padding:10px 0 12px;border-bottom:1px solid #ddd;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.card{border:1px solid #aaa;border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:#fff;text-align:left}.value{font-size:20px;font-weight:650;word-break:break-word}.placeholder{border:1px dashed #999;background:#f5f5f5;min-height:105px;display:grid;place-items:center;text-align:center;color:#666;padding:10px}.home{display:grid;grid-template-columns:3fr 7fr;gap:10px}.home.three{grid-template-columns:30fr 45fr 25fr}.home.forty{grid-template-columns:4fr 6fr}.stack{display:flex;flex-direction:column;gap:8px}.nav{border-top:1px solid #aaa;padding:8px;justify-content:center}.nav button{flex:1;min-width:75px;padding:8px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:5px;font-size:13px}input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:3px;background:white;color:#222}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc;white-space:nowrap}th{background:#f1f1f1}.foot{padding:8px 0;color:#555;font-size:12px}.mobile .frame{max-width:440px;margin:auto}.mobile .body{display:block}.mobile .side{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.mobile .side button{flex:1;min-width:90px}.mobile .home{grid-template-columns:1fr}.mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile .nav button{min-width:60px}.notice{padding:8px;border:1px solid #aaa;background:#f5f5f5;margin:8px 0}.dialog{position:fixed;inset:0;background:#0005;display:grid;place-items:center;padding:16px}.dialog>div{background:#fff;border:1px solid #777;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}.hide{display:none}@media(max-width:700px){.shell{padding:8px}.body{display:block}.side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.side button{flex:1;min-width:90px}.home,.home.three,.home.forty{grid-template-columns:1fr}.main{padding:10px}.toolbar{align-items:flex-start}.top{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Rev.05 — viewport-based fixed device frames; only inner content scrolls. */
@@ -71,7 +71,7 @@ html{scrollbar-gutter:stable}
 }
 
 
-/* Rev.13 fixed, content-independent frame; dense single-screen Home */
+/* Rev.14 fixed, content-independent frame; dense single-screen Home */
 .shell.home-overview .main{padding:8px;gap:0}
 .shell.home-overview #heading,.shell.home-overview #tabs{display:none}
 .shell.home-overview #content{padding:0;overflow:hidden;scrollbar-gutter:auto}
@@ -121,7 +121,7 @@ html{scrollbar-gutter:stable}
 .demo-bar-track span{display:block;height:100%;background:#888}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7{gap:3px}.shell:not(.mobile):not(.admin) .home7 .wf-panel{padding:3px;gap:3px}.shell:not(.mobile):not(.admin) .home7 .vhero{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .daily{grid-template-columns:repeat(2,minmax(0,1fr))}.shell:not(.mobile):not(.admin) .home7 .card{padding:2px}.shell:not(.mobile):not(.admin) .home7 .shortcuts button{font-size:8px}.shell:not(.mobile):not(.admin) .home7 .map-panel .tripline{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .media-inline{display:none}.top .ratio-group button{font-size:10px;padding:4px}.top-right{gap:4px}.top .top-right>button{padding:4px;font-size:11px}}
 
-/* Rev.13 — interactive horizontal split; only the interior tracks change. */
+/* Rev.14 — interactive horizontal split; only the interior tracks change. */
 .home7.split-home{gap:0;grid-template-rows:minmax(0,1fr);position:relative}
 .split-handle{position:relative;min-width:0;height:100%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:col-resize;outline:none;background:#ededed;border:0;padding:0;z-index:1}
 .split-handle::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#aaa;transform:translateX(-50%)}
@@ -133,7 +133,7 @@ html{scrollbar-gutter:stable}
 .ratio-group .ratio-readout{font-size:11px;white-space:nowrap;color:#444}
 @media(max-width:700px){.ratio-group .ratio-readout{font-size:9px}.split-handle .split-grip{width:8px;height:36px;font-size:10px}}
 
-/* Rev.13 — icon-only cyclic split control and wireframe template selector */
+/* Rev.14 — icon-only cyclic split control and wireframe template selector */
 .top .ratio-group .ratio-cycle{width:48px;height:40px;display:grid;place-items:center;padding:4px;background:#fff;border:1px solid #888;color:#333}
 .top .ratio-group .ratio-cycle:hover{background:#eee}
 .template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:10px 0}
@@ -164,7 +164,7 @@ html{scrollbar-gutter:stable}
 .home7.template-media .media-panel .shortcuts button{font-size:12px;padding:5px}
 @media(max-width:700px){.top .ratio-group .ratio-cycle{width:40px;height:34px}.top .ratio-group .ratio-cycle svg{width:26px;height:20px}}
 
-/* Rev.13 vehicle catalog and quick selection */
+/* Rev.14 vehicle catalog and quick selection */
 .home7 .vehicle-picker{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;overflow:hidden;border:1px dashed #888;border-radius:2px;padding:4px;text-align:center;background:#f5f5f5}
 .vehicle-picker .vehicle-name{font-weight:600;font-size:clamp(10px,1.1vw,16px);overflow-wrap:anywhere}
 .vehicle-picker .vehicle-hint{font-size:10px;color:#555}
@@ -174,7 +174,7 @@ html{scrollbar-gutter:stable}
 #vehicleDialog{z-index:30}
 #vehicleDialog>div{width:min(92vw,540px)}
 
-/* Rev.13 — replaceable media app slot, grayscale prototype */
+/* Rev.14 — replaceable media app slot, grayscale prototype */
 .media-slot-panel{grid-template-rows:minmax(0,1fr)!important}
 .media-slot-panel .media-slot{height:100%}
 .media-slot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;border:1px solid #aaa;background:white;padding:6px;overflow:hidden}
@@ -206,10 +206,10 @@ html{scrollbar-gutter:stable}
 #mediaDialog>div{width:min(92vw,580px);max-width:580px}
 @media(max-width:700px){.media-slot-header button{padding:3px;font-size:10px}.media-controls button{padding:3px;font-size:12px}.media-inline .inline-controls button{padding:3px;font-size:10px}}
 
-/* Rev.13 — expand remaining Home cards */
+/* Rev.14 — expand remaining Home cards */
 .home7 .vstats.service-wide{grid-template-columns:minmax(0,1fr)}
 
-/* Rev.13 physical-size simulator and automotive display housing */
+/* Rev.14 physical-size simulator and automotive display housing */
 .demo-size-controls{margin:0 0 12px;padding:10px;border:1px solid #aaa;background:#fafafa;display:flex;flex-direction:column;gap:8px}
 .demo-size-head,.demo-size-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .demo-size-head{justify-content:space-between}
@@ -245,7 +245,45 @@ html{scrollbar-gutter:stable}
 .shell.mobile .demo-frame-wrap,.shell.admin .demo-frame-wrap{width:100%;padding:0}
 .shell.mobile .car-display-bezel,.shell.admin .car-display-bezel{width:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
 .shell.mobile .car-display-bezel .frame,.shell.admin .car-display-bezel .frame{border:1px solid #777;border-radius:0;box-shadow:none}
-</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Wireframe Rev.13</h1><small>Low fidelity • Fixed frame / Internal scroll • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
+
+/* Rev.14 battery charts — clean, high-contrast, monochrome, container-responsive */
+.bh-page{display:flex;flex-direction:column;gap:10px;min-width:0;color:#222}
+.bh-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+.bh-topline strong{font-size:16px}
+.bh-overview,.bh-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bh-tile{border:1px solid #999;border-radius:5px;background:#fff;padding:10px;min-width:0;display:flex;flex-direction:column;gap:7px}
+.bh-tile h3{margin:0;font-size:13px;font-weight:650;line-height:1.3}
+.bh-tile p{font-size:11px;margin:0;color:#555;line-height:1.35}
+.bh-main-value{font-size:clamp(22px,3cqw,36px);font-weight:700;line-height:1.1}
+.bh-main-value small{font-size:12px;font-weight:500}
+.bh-gauge-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;align-items:center}
+.bh-gauge{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px}
+.bh-gauge svg{width:100%;max-width:120px;display:block}
+.bh-gauge-label{font-size:11px;color:#444}
+.bh-line{width:100%;height:auto;max-height:155px;display:block;overflow:visible}
+.bh-full-chart .bh-line{max-height:245px}
+.bh-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:6px}
+.bh-kpi{border:1px solid #ccc;padding:7px;border-radius:3px;min-width:0;background:#fafafa}
+.bh-kpi span{font-size:10px;color:#555;display:block}
+.bh-kpi b{font-size:16px;overflow-wrap:anywhere;display:block;margin-top:3px}
+.bh-chart-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.bh-chart-actions button{font-size:11px;padding:6px 9px}
+.bh-tile button.bh-link{padding:5px 8px;font-size:11px;text-align:left;align-self:flex-start}
+.bh-bar-list{display:grid;gap:8px}
+.bh-bar-row{display:grid;grid-template-columns:minmax(0,75px) minmax(0,1fr) auto;align-items:center;gap:7px;font-size:12px}
+.bh-bar-track{height:13px;border:1px solid #aaa;background:#eee;border-radius:2px;overflow:hidden}
+.bh-bar-track span{height:100%;display:block;background:#555}
+.bh-bar-row:nth-child(even) .bh-bar-track span{background:#999}
+.bh-bar-row b{font-size:12px;white-space:nowrap}
+.bh-range{height:12px;background:#eee;border:1px solid #aaa;border-radius:3px;position:relative;margin-top:4px}
+.bh-range span{position:absolute;top:0;height:100%;background:#555}
+.bh-range-labels{display:flex;justify-content:space-between;font-size:11px;color:#555}
+.bh-page .note{font-size:11px}
+.bh-chart-note{font-size:10px;color:#555}
+@container (max-width:800px){.bh-tile{padding:7px;gap:4px}.bh-gauge svg{max-width:95px}.bh-line{max-height:120px}.bh-overview,.bh-pair{gap:6px}.bh-kpi{padding:5px}}
+@container (max-width:530px){.bh-overview,.bh-pair{grid-template-columns:1fr}.bh-main-value{font-size:26px}.bh-gauge svg{max-width:105px}}
+.mobile .bh-overview,.mobile .bh-pair{grid-template-columns:1fr}
+</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Wireframe Rev.14</h1><small>Low fidelity • Fixed frame / Internal scroll • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
 <div class="demo-size-head"><strong>จำลองขนาดจอรถ</strong><span id="demoSizeStatus" aria-live="polite"></span></div>
 <div class="demo-size-row"><label>กว้าง (ซม.)<input id="demoWidthCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('width')"></label><label>สูง (ซม.)<input id="demoHeightCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('height')"></label><label><input id="demoLock" type="checkbox" checked onchange="setDemoLock(this.checked)">ล็อกสัดส่วน</label><button onclick="setDemoPreset('ht')">HT (ประมาณ)</button><button onclick="setDemoPreset('reference')">1920 × 976</button><button onclick="fitDemoFrame()">พอดีหน้าต่าง</button></div>
 <div class="demo-size-row"><label for="demoSizeSlider">ย่อ / ขยาย</label><input id="demoSizeSlider" type="range" min="480" max="2560" step="1" oninput="resizeDemoWidth(Number(this.value))"><span id="demoPixelLabel"></span><label><input id="demoBezelToggle" type="checkbox" checked onchange="setDemoBezel(this.checked)">กรอบจอรถ</label></div>
@@ -321,12 +359,12 @@ function content(){
   if(page==='Home'&&sub==='ข้อมูลขับขี่')return panel('ข้อมูลการขับขี่ — Demo',cards(['SOC: 78%','ระยะทางคงเหลือ: 425 km','ODO: '+num(demo.odo)+' km','ระยะทางวันนี้: 120 km','ความเร็ว: 0 km/h','อุณหภูมิภายนอก: 32°C','อุณหภูมิในรถ: 24°C','PM2.5: 18 µg/m³','TPMS: 36 / 36 / 35 / 35 psi','ประตู: ปิด','กำลังมอเตอร์: 0 kW','Regeneration: 2.4 kWh','ระยะทางประเมิน: 410 km'])+homeLinks());
   if(page==='Home'&&sub==='การเดินทาง')return panel('Trip history',cards(['วันนี้: 120 km','พลังงานใช้: 18 kWh','ค่าไฟประเมิน: ฿108','ประสิทธิภาพ: 15 kWh/100 km'])+table(['วันที่','ต้นทาง / ปลายทาง','ระยะทาง','พลังงาน'],[['2026-12-03','บ้าน → ออฟฟิศ','60 km','9 kWh'],['2026-12-03','ออฟฟิศ → บ้าน','60 km','9 kWh']])+homeLinks());
   switch(sub){
-  case 'HV ภาพรวม':return panel('High voltage battery — Demo',cards(['SOH: 92%','SOC: 78%','Range: 425 km','Temperature: 32°C','Pack Voltage: 386.5 V','Current: 0 A','Usable capacity: 73.6 kWh','Status: Normal'])+actions([['SOH History',"go('Battery Health','SOH ย้อนหลัง')"],['Cycle Count',"go('Battery Health','Cycle / AC / DC')"],['Cell data',"go('Battery Health','Cell / Temperature')"]]));
-  case 'SOH ย้อนหลัง':return panel('SOH ตามเลขไมล์',chartRows([['40,000 km',97],['60,000 km',95],['85,000 km',92]],'%')+table(['วันที่','ODO','SOH','แหล่งข้อมูล'],[['2026-03-01','40,000','97%','BMS (demo)'],['2026-07-01','60,000','95%','BMS (demo)'],['2026-12-03','85,000','92%','BMS (demo)']])+act('ส่งออกข้อมูลตัวอย่าง CSV',"demoExport('SOH')"));
-  case 'Cycle / AC / DC':return panel('Battery lifetime counters',cards(['BMS Cycle Count: 328','Equivalent Full Cycles: 325','AC Charge Count: 286','DC Charge Count: 142','Charge Energy: 26,240 kWh','Discharge Energy: 26,000 kWh'])+note('จำนวนครั้งชาร์จไม่เท่ากับจำนวนรอบเต็ม; ข้อมูล BMS ทั้งหมดเป็นตัวอย่าง'));
-  case 'Cell / Temperature':return panel('Cell voltage & temperature',cards(['Max: 3.322 V','Min: 3.310 V','Delta: 12 mV','Temp Max: 33°C','Temp Min: 31°C'])+table(['Cell','Voltage','Temperature'],[['01','3.318 V','32°C'],['02','3.322 V','33°C'],['03','3.310 V','31°C'],['04','3.315 V','32°C']])+act('ตรวจสอบตัวอย่าง',"dialog('Cell check','ค่าจำลองอยู่ในช่วงที่กำหนดสำหรับต้นแบบ ไม่ใช่การวินิจฉัยจริง')"));
-  case '12V ภาพรวม':return panel('12V Battery — Demo',cards(['Voltage: 12.6 V','SOH: 85%','SOC: 94%','CCA: 382 A','Rated CCA: '+demo.ratedCCA+' A','Resistance: 5.2 mΩ','Temperature: 29°C','DC-DC: Normal','Sensor: '+(demo.sensor?'Connected (demo)':'Not connected')])+act('ดูประวัติ / เซนเซอร์',"go('Battery Health','12V ประวัติ / Sensor')"));
-  case '12V ประวัติ / Sensor':return panel('12V battery history',table(['เวลา','Voltage','SOH'],[['06:00','12.4 V','85%'],['08:00','14.1 V','85%'],['11:00','12.6 V','85%']])+cards(['ขณะจอด: 12.4 V','แนวโน้ม: คงที่ (demo)','Sensor: '+(demo.sensor?'Connected':'Disconnected'),'ชนิดแบตเตอรี่: '+demo.batteryType])+actions([['ตั้งค่าเซนเซอร์',mode==='car'?"go('Settings','12V Sensor')":"dialog('เซนเซอร์','ตั้งค่าผ่านจอรถ')"],['บันทึกเปลี่ยนแบตเตอรี่',"go('Service','ประวัติบำรุงรักษา')"]]));
+  case 'HV ภาพรวม':return batteryOverview();
+  case 'SOH ย้อนหลัง':return batterySOHPage();
+  case 'Cycle / AC / DC':return batteryCyclePage();
+  case 'Cell / Temperature':return batteryCellPage();
+  case '12V ภาพรวม':return battery12Page();
+  case '12V ประวัติ / Sensor':return battery12History();
   case 'สถานะการชาร์จ':return panel('Charging session simulation',form([pick('ctype','ประเภท',['DC','Home AC','Public AC'],demo.chargeType)])+cards(['สถานะ: '+(demo.chargeRunning?'Charging (demo)':'Not charging'),'SOC: '+(demo.chargeRunning?'55%':'78%'),'กำลังชาร์จ: '+(demo.chargeRunning?'60 kW':'0 kW'),'พลังงาน: '+demo.chargeEnergy+' kWh','เวลาที่ใช้: '+(demo.chargeRunning?'12 min':'—'),'เวลาที่เหลือ: '+(demo.chargeRunning?'25 min (estimate)':'—')])+act(demo.chargeRunning?'จำลองชาร์จเสร็จและบันทึก':'จำลองเริ่มชาร์จ','demoCharge()'));
   case 'ตั้งค่าราคาชาร์จ':return panel('อัตราค่าไฟ (บาท/kWh)',form([field('thome','Home AC',demo.tariffs['Home AC'],'number'),field('tpublic','Public AC',demo.tariffs['Public AC'],'number'),field('tdc','DC',demo.tariffs.DC,'number')])+act('บันทึกอัตราค่าไฟ','tariffSave()'));
   case 'ภาพรวมค่าใช้จ่าย':return panel('Expense overview — Demo',cards(['ค่าไฟที่บันทึก: ฿'+num(sum()),'พลังงานที่ซื้อ: '+num(charges.reduce((a,c)=>a+c.energy,0))+' kWh','ค่าใช้จ่ายอื่น: ฿'+num(expenses.reduce((a,c)=>a+c.amount,0)),'ค่าไฟต่อ km (ตัวอย่าง Trip): ฿'+(demo.tripCost/demo.tripDistance).toFixed(2),'การใช้พลังงาน (Trip): 15 kWh/100 km','ระยะทางต่อหน่วย (Trip): 6.67 km/kWh','ราคาชาร์จเฉลี่ย: ฿'+num(sum()/Math.max(1,charges.reduce((a,c)=>a+c.energy,0)))+'/kWh'])+chartRows([['Oct',2650],['Nov',2880],['Dec',sum()]],'฿')+actions([['บันทึกค่าใช้จ่าย',"go('Expense','บันทึกค่าใช้จ่าย')"],['ประวัติ',"go('Expense','รายการย้อนหลัง')"]])+note('ค่า Trip เป็นชุดจำลองแยกจากยอดที่ซื้อไฟ; ไม่ใช้ยอดชาร์จหารระยะทางโดยไม่ปรับ SOC'));
@@ -353,10 +391,10 @@ function content(){
   case '12V Sensor':return panel('BLE battery sensor — Demo',form([pick('sensorModel','รุ่นเซนเซอร์',['Demo BLE Sensor','BM2','BT2000'],demo.sensorModel||'Demo BLE Sensor'),pick('batteryType','Battery type',['Lead-acid','AGM','Lithium'],demo.batteryType),field('ratedCCA','Rated CCA (A)',demo.ratedCCA,'number')])+act('บันทึก',"saveFields(['sensorModel','batteryType','ratedCCA'])")+cards(['สถานะ: '+(demo.sensor?'Connected (demo)':'Disconnected'),'SOH / CCA: ข้อมูลจำลอง'])+act(demo.sensor?'Disconnect':'จำลอง Scan / Connect',"connectDemo('sensor')"));
   case 'บัญชี / Sync':return panel('Account & Sync — Demo',form([field('account','บัญชีจำลอง',demo.account)])+act('บันทึกบัญชี',"saveFields(['account'])")+cards(['รถ: '+demo.vehicle,'สถานะ: '+sync,'Offline queue: 0','License: '+demo.license])+actions([['จำลอง Sync','doSync()'],['จำลอง Backup',"dialog('Backup','สำรองข้อมูลจำลองแล้ว')"],['จำลอง Restore',"dialog('Restore','ข้อมูลตัวอย่างพร้อมใช้')"]]));
   case 'License / Purchase':return panel('License management — Demo',cards(['สถานะ: '+demo.license,'ราคาเสนอ: 299 THB','Trial: 7 days','Device: '+(demo.saved.device||'DEMO-BOX-01')])+actions([['จำลองหมดอายุ',"simulateLicense('expire')"],['จำลองซื้อขาด',"simulateLicense('buy')"],['คืนสิทธิ์',"simulateLicense('restore')"],['ย้ายสิทธิ์',"simulateLicense('transfer')"]])+note('ไม่เรียก Google Play Billing หรือชำระเงินจริง'));
-  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.13','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ต้นแบบเก็บข้อมูลจำลองไว้ระหว่างเปิดหน้าเว็บ ไม่มี Backend')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
+  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.14','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ต้นแบบเก็บข้อมูลจำลองไว้ระหว่างเปิดหน้าเว็บ ไม่มี Backend')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
   case 'ภาพรวมระบบ':return panel('Admin overview — Demo',cards(['Users: 1,250','Devices: 1,340','Trials: 320','Paid Licenses: 680','Conversion: 54.4%','Sync Health: 98.5%'])+chartRows([['TH',680],['MY',240],['ID',190],['Other',140]],'users')+actions([['Users',"go('Users')"],['Licenses',"go('Licenses')"],['Sales',"go('Sales')"]]));
   case 'บัญชีลูกค้า':return panel('Customers',table(['ID','Country','Status','Joined'],[['DEMO-001','TH',demo.adminLicense,'2026-12-01'],['DEMO-002','MY','Active','2026-11-20'],['DEMO-003','ID','Expired','2026-11-10']])+form([pick('adminUserChoice','เลือกลูกค้า',['DEMO-001','DEMO-002','DEMO-003'],demo.adminUser)])+act('ดูอุปกรณ์ลูกค้า',"demo.adminUser=input('adminUserChoice');go('Users','รถและอุปกรณ์')"));
-  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.13'],['AION V','Demo Box','Android 13','ELM327','Rev.13']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
+  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.14'],['AION V','Demo Box','Android 13','ELM327','Rev.14']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
   case 'Trial / Active / Expired':return panel('Licenses',table(['ID','Status','Device'],[['DEMO-001',demo.adminLicense,'DEMO-BOX-01'],['DEMO-002','Active','DEMO-BOX-03'],['DEMO-003','Expired','DEMO-BOX-04']])+form([pick('adminLicenseChoice','สถานะ DEMO-001',['Trial','Active','Expired'],demo.adminLicense)])+act('บันทึกสถานะ',"adminSave('adminLicense','adminLicenseChoice')"));
   case 'ย้ายสิทธิ์ / คืนสิทธิ์':return panel('License transfer',cards(['Customer: DEMO-001','Device: '+(demo.saved.adminDevice||'DEMO-BOX-01')])+form([field('newDevice','Device ใหม่',demo.saved.adminDevice||'DEMO-BOX-02')])+act('ยืนยันย้ายสิทธิ์จำลอง',"demo.saved.adminDevice=input('newDevice');render();dialog('สำเร็จ','อัปเดต Device จำลองแล้ว')"));
   case 'Vehicle Profiles':return panel('Vehicle compatibility',table(['Vehicle','Year','SOC / ODO','SOH','Status'],[['AION V','2024','Demo','Demo','Pending validation'],['HYPTEC HT','2025','Demo','Demo','Pending validation'],['MG4','2024','Demo','N/A','Pending validation']])+form([pick('adminProfileChoice','เลือกรุ่น',['AION V','HYPTEC HT','MG4'],demo.adminProfile)])+act('ดู Protocol Library',"demo.adminProfile=input('adminProfileChoice');go('Compatibility','BMS Protocol Library')"));
@@ -558,6 +596,40 @@ function bindDemoCorner(){
  grip.addEventListener('keydown',e=>{const d=e.shiftKey?20:5;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();resizeDemoWidth(demoSize.w+(e.key==='ArrowLeft'?-d:d))}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setDemoDimensions(demoSize.w,demoSize.h+(e.key==='ArrowUp'?-d:d),'height')}});
 }
 restoreDemoSize();bindDemoCorner();
+
+const bhSoh=[['40k',97],['60k',95],['85k',92]],bh12v=[['06:00',12.4],['08:00',14.1],['11:00',12.6]];
+let bhSohAxis='odo';
+function bhKpis(items){return '<div class="bh-kpis">'+items.map(([l,v])=>'<div class="bh-kpi"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>'}
+function bhTile(title,body){return '<section class="bh-tile"><h3>'+esc(title)+'</h3>'+body+'</section>'}
+function bhPage(title,body){return '<div class="bh-page"><div class="bh-topline"><strong>'+esc(title)+'</strong><span>ข้อมูลจำลอง · ไม่ใช่ค่าจริงจากรถ</span></div>'+body+'</div>'}
+function bhGauge(label,v){const circumference=2*Math.PI*39;return '<div class="bh-gauge"><svg viewBox="0 0 100 100" role="img" aria-label="'+esc(label+' '+v+'%')+'"><circle cx="50" cy="50" r="39" stroke="#e5e5e5" stroke-width="10" fill="none"/><circle cx="50" cy="50" r="39" stroke="#555" stroke-width="10" fill="none" stroke-dasharray="'+(circumference*v/100).toFixed(2)+' '+circumference.toFixed(2)+'" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="56" fill="#222" text-anchor="middle" font-size="23" font-weight="700">'+v+'%</text></svg><span class="bh-gauge-label">'+esc(label)+'</span></div>'}
+function bhLine(rows,min,max,ticks,unit,description,positions=null){
+ const W=400,H=150,left=39,right=25,top=19,bottom=30,plotW=W-left-right,plotH=H-top-bottom;
+ const X=i=>left+plotW*(positions?positions[i]:i/Math.max(1,rows.length-1));
+ const Y=v=>top+(max-v)/(max-min)*plotH;
+ const grid=ticks.map(t=>'<line x1="'+left+'" y1="'+Y(t)+'" x2="'+(W-right)+'" y2="'+Y(t)+'" stroke="#ddd" stroke-width="1"/><text x="'+(left-5)+'" y="'+(Y(t)+4)+'" font-size="10" text-anchor="end" fill="#666">'+t+esc(unit)+'</text>').join('');
+ const points=rows.map((r,i)=>X(i)+','+Y(r[1])).join(' ');
+ const fill=left+','+(top+plotH)+' '+points+' '+(W-right)+','+(top+plotH);
+ const markers=rows.map(([l,v],i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.6" fill="#444"><title>'+esc(l+': '+v+unit)+'</title></circle><text x="'+X(i)+'" y="'+(Y(v)-8)+'" text-anchor="middle" font-size="11" font-weight="650" fill="#333">'+v+esc(unit)+'</text><text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#555">'+esc(l)+'</text>').join('');
+ return '<svg class="bh-line" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(description)+'">'+grid+'<polygon points="'+fill+'" fill="#ddd" opacity=".5"/><polyline points="'+points+'" stroke="#444" stroke-width="2.5" fill="none" stroke-linejoin="round"/>'+markers+'</svg>';
+}
+function bhSohLine(){return bhSohAxis==='date'?bhLine([['Mar 26',97],['Jul 26',95],['Dec 26',92]],90,100,[90,95,100],'%','SOH 97% ถึง 92% ตามเวลา',[0,122/277,1]):bhLine(bhSoh,90,100,[90,95,100],'%','SOH 97% ถึง 92% ตามเลขไมล์',[0,20/45,1])}
+function bh12Line(){return bhLine(bh12v,11,15,[11,12,13,14,15],'V','แรงดัน 12V ตามเวลา 12.4, 14.1, 12.6 V',[0,2/5,1])}
+function bhBars(rows,max,unit){return '<div class="bh-bar-list">'+rows.map(([l,v])=>'<div class="bh-bar-row"><span>'+esc(l)+'</span><div class="bh-bar-track"><span style="width:'+Math.min(100,Math.max(0,v/max*100))+'%"></span></div><b>'+esc(num(v)+unit)+'</b></div>').join('')+'</div>'}
+function bhLink(label,tab){return '<button class="bh-link" onclick="go(\'Battery Health\',\''+tab+'\')">'+esc(label)+' ›</button>'}
+function bhRange(min,max,lo,hi,unit){return '<div class="bh-range"><span style="left:'+((min-lo)/(hi-lo)*100)+'%;width:'+((max-min)/(hi-lo)*100)+'%"></span></div><div class="bh-range-labels"><span>'+lo+unit+'</span><span>'+hi+unit+'</span></div>'}
+function batteryOverview(){return bhPage('Battery Health · ภาพรวม', '<div class="bh-overview">'+
+ bhTile('แบตเตอรี่หลัก (HV)','<div class="bh-gauge-pair">'+bhGauge('สุขภาพแบตเตอรี่ (SOH)',92)+bhGauge('แบตคงเหลือ (SOC)',78)+'</div>'+bhKpis([['ระยะทางคงเหลือ','425 km'],['อุณหภูมิ','32°C']])+bhLink('ดูรายละเอียด','SOH ย้อนหลัง'))+
+ bhTile('แนวโน้มสุขภาพแบตเตอรี่', '<div class="bh-main-value">92% <small>SOH ล่าสุด</small></div>'+bhSohLine()+'<p>ลดลง 5 จุดเปอร์เซ็นต์ จาก 40,000 ถึง 85,000 km</p>'+bhLink('ประวัติ SOH','SOH ย้อนหลัง'))+
+ bhTile('ประวัติการชาร์จ',bhKpis([['BMS Cycle Count','328 รอบ']])+bhBars([['AC',286],['DC',142]],300,' ครั้ง')+bhLink('รายละเอียดรอบชาร์จ','Cycle / AC / DC'))+
+ bhTile('แบตเตอรี่ 12V','<div class="bh-main-value">12.6 V <small>แรงดันล่าสุด</small></div>'+bh12Line()+bhKpis([['SOH','85%'],['SOC','94%']])+bhLink('ดูแบตเตอรี่ 12V','12V ภาพรวม'))+
+ '</div>'+note('ค่าที่แสดงเป็นข้อมูลจำลอง ไม่ใช่เกณฑ์วินิจฉัยสุขภาพแบตเตอรี่จริง')+bhKpis([['Pack Voltage','386.5 V'],['Current','0 A'],['Usable capacity','73.6 kWh'],['Cell Delta','12 mV'],['Status','Normal (Demo)']])+bhLink('เซลล์ / อุณหภูมิ','Cell / Temperature'))}
+function setBhAxis(axis){if(axis==='odo'||axis==='date'){bhSohAxis=axis;render()}}
+function batterySOHPage(){return bhPage('SOH ย้อนหลัง',bhTile('แนวโน้มสุขภาพแบตเตอรี่','<div class="bh-main-value">92% <small>ค่าล่าสุด</small></div><div class="bh-chart-actions">'+btn('ตามเลขไมล์',"setBhAxis('odo')",bhSohAxis==='odo')+btn('ตามเวลา',"setBhAxis('date')",bhSohAxis==='date')+'</div><div class="bh-full-chart">'+bhSohLine()+'</div><p>แกน Y 90–100% เพื่อให้เห็นแนวโน้มชัดเจน · ข้อมูลตัวอย่าง</p>')+table(['วันที่','ODO','SOH','แหล่งข้อมูล'],[['2026-03-01','40,000','97%','BMS (demo)'],['2026-07-01','60,000','95%','BMS (demo)'],['2026-12-03','85,000','92%','BMS (demo)']])+act('ส่งออกข้อมูลตัวอย่าง CSV',"demoExport('SOH')"))}
+function batteryCyclePage(){return bhPage('Cycle / AC / DC','<div class="bh-pair">'+bhTile('จำนวนรอบแบตเตอรี่',bhKpis([['BMS Cycle Count','328 รอบ'],['Equivalent Full Cycles','325 รอบ']]))+bhTile('จำนวนครั้งชาร์จ AC / DC',bhBars([['AC',286],['DC',142]],300,' ครั้ง')+'<p>รวม 428 ครั้ง · AC 67% / DC 33%</p>')+'</div>'+bhTile('พลังงานสะสมตลอดอายุการใช้งาน',bhBars([['Charge',26240],['Discharge',26000]],30000,' kWh'))+note('จำนวนครั้งชาร์จไม่เท่ากับจำนวนรอบเต็ม; ข้อมูล BMS ทั้งหมดเป็นตัวอย่าง'))}
+function batteryCellPage(){return bhPage('Cell / Temperature','<div class="bh-pair">'+bhTile('แรงดันเซลล์','<div class="bh-main-value">12 mV <small>ความต่างสูงสุด-ต่ำสุด</small></div>'+bhKpis([['Max','3.322 V'],['Min','3.310 V']])+bhRange(3.310,3.322,3.30,3.34,' V')+'<p>ช่วงที่วัดได้ (แกนแสดงตัวอย่าง ไม่ใช่เกณฑ์ปลอดภัย)</p>')+bhTile('อุณหภูมิแบตเตอรี่', '<div class="bh-main-value">32°C <small>ค่าเฉลี่ยตัวอย่าง</small></div>'+bhKpis([['Max','33°C'],['Min','31°C']])+bhRange(31,33,20,45,'°C')+'<p>ช่วงที่วัดได้ 31–33°C</p>')+'</div>'+table(['Cell','Voltage','Temperature'],[['01','3.318 V','32°C'],['02','3.322 V','33°C'],['03','3.310 V','31°C'],['04','3.315 V','32°C']])+act('ตรวจสอบตัวอย่าง',"dialog('Cell check','ข้อมูลจำลอง ไม่ใช่การวินิจฉัยจริง')"))}
+function battery12Page(){return bhPage('แบตเตอรี่ 12V · ภาพรวม','<div class="bh-pair">'+bhTile('สุขภาพแบตเตอรี่ 12V','<div class="bh-gauge-pair">'+bhGauge('SOH',85)+bhGauge('SOC',94)+'</div>'+bhKpis([['แรงดันล่าสุด','12.6 V'],['อุณหภูมิ','29°C']]))+bhTile('แนวโน้มแรงดัน 12V','<div class="bh-main-value">12.6 V</div>'+bh12Line()+'<p>ข้อมูลตัวอย่างตามเวลา ไม่ใช่เกณฑ์วินิจฉัย</p>')+'</div>'+bhTile('ข้อมูลเพิ่มเติม',bhKpis([['CCA','382 A'],['Rated CCA',demo.ratedCCA+' A'],['Resistance','5.2 mΩ'],['DC-DC','Normal (Demo)'],['Sensor',demo.sensor?'Connected (demo)':'Not connected']])+bhLink('ดูประวัติ / เซนเซอร์','12V ประวัติ / Sensor')))}
+function battery12History(){return bhPage('12V ประวัติ / Sensor',bhTile('กราฟแรงดันตามเวลา','<div class="bh-full-chart">'+bh12Line()+'</div>'+bhKpis([['ขณะจอด','12.4 V'],['สูงสุด','14.1 V'],['ล่าสุด','12.6 V']]))+table(['เวลา','Voltage','SOH'],[['06:00','12.4 V','85%'],['08:00','14.1 V','85%'],['11:00','12.6 V','85%']])+bhKpis([['Sensor',demo.sensor?'Connected':'Disconnected'],['ชนิดแบตเตอรี่',demo.batteryType]])+actions([['ตั้งค่าเซนเซอร์',mode==='car'?"go('Settings','12V Sensor')":"dialog('เซนเซอร์','ตั้งค่าผ่านจอรถ')"],['บันทึกเปลี่ยนแบตเตอรี่',"go('Service','ประวัติบำรุงรักษา')"]]))}
 
 render();
 </script></body></html>
