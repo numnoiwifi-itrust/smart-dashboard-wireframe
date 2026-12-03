@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Interactive Wireframe Rev.10</title><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Interactive Wireframe Rev.11</title><style>
 *{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#222;font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #aaa;background:#fff;border-radius:4px;padding:9px 12px;color:#222}button:hover{background:#eee}button.on{background:#303030;color:white;border-color:#303030}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:19px}h2{font-size:19px}h3{font-size:14px}small,.muted{color:#666;font-size:12px}.shell{max-width:1500px;margin:auto;padding:16px}.toolbar,.top,.actions,.tabs,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.frame{background:white;border:1px solid #777;min-height:550px;display:flex;flex-direction:column}.top{padding:12px;border-bottom:1px solid #aaa;justify-content:space-between}.body{display:flex;flex:1;min-height:450px}.side{width:180px;flex-shrink:0;border-right:1px solid #aaa;padding:9px;display:flex;flex-direction:column;gap:5px;background:#f5f5f5}.side button{text-align:left}.main{flex:1;min-width:0;padding:15px}.tabs{padding:10px 0 12px;border-bottom:1px solid #ddd;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.card{border:1px solid #aaa;border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:#fff;text-align:left}.value{font-size:20px;font-weight:650;word-break:break-word}.placeholder{border:1px dashed #999;background:#f5f5f5;min-height:105px;display:grid;place-items:center;text-align:center;color:#666;padding:10px}.home{display:grid;grid-template-columns:3fr 7fr;gap:10px}.home.three{grid-template-columns:30fr 45fr 25fr}.home.forty{grid-template-columns:4fr 6fr}.stack{display:flex;flex-direction:column;gap:8px}.nav{border-top:1px solid #aaa;padding:8px;justify-content:center}.nav button{flex:1;min-width:75px;padding:8px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:5px;font-size:13px}input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:3px;background:white;color:#222}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc;white-space:nowrap}th{background:#f1f1f1}.foot{padding:8px 0;color:#555;font-size:12px}.mobile .frame{max-width:440px;margin:auto}.mobile .body{display:block}.mobile .side{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.mobile .side button{flex:1;min-width:90px}.mobile .home{grid-template-columns:1fr}.mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile .nav button{min-width:60px}.notice{padding:8px;border:1px solid #aaa;background:#f5f5f5;margin:8px 0}.dialog{position:fixed;inset:0;background:#0005;display:grid;place-items:center;padding:16px}.dialog>div{background:#fff;border:1px solid #777;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}.hide{display:none}@media(max-width:700px){.shell{padding:8px}.body{display:block}.side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.side button{flex:1;min-width:90px}.home,.home.three,.home.forty{grid-template-columns:1fr}.main{padding:10px}.toolbar{align-items:flex-start}.top{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Rev.05 — viewport-based fixed device frames; only inner content scrolls. */
@@ -71,7 +71,7 @@ html{scrollbar-gutter:stable}
 }
 
 
-/* Rev.10 fixed, content-independent frame; dense single-screen Home */
+/* Rev.11 fixed, content-independent frame; dense single-screen Home */
 .shell.home-overview .main{padding:8px;gap:0}
 .shell.home-overview #heading,.shell.home-overview #tabs{display:none}
 .shell.home-overview #content{padding:0;overflow:hidden;scrollbar-gutter:auto}
@@ -121,7 +121,7 @@ html{scrollbar-gutter:stable}
 .demo-bar-track span{display:block;height:100%;background:#888}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7{gap:3px}.shell:not(.mobile):not(.admin) .home7 .wf-panel{padding:3px;gap:3px}.shell:not(.mobile):not(.admin) .home7 .vhero{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .daily{grid-template-columns:repeat(3,minmax(0,1fr))}.shell:not(.mobile):not(.admin) .home7 .card{padding:2px}.shell:not(.mobile):not(.admin) .home7 .shortcuts button{font-size:8px}.shell:not(.mobile):not(.admin) .home7 .map-panel .tripline{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .media-inline{display:none}.top .ratio-group button{font-size:10px;padding:4px}.top-right{gap:4px}.top .top-right>button{padding:4px;font-size:11px}}
 
-/* Rev.10 — interactive horizontal split; only the interior tracks change. */
+/* Rev.11 — interactive horizontal split; only the interior tracks change. */
 .home7.split-home{gap:0;grid-template-rows:minmax(0,1fr);position:relative}
 .split-handle{position:relative;min-width:0;height:100%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:col-resize;outline:none;background:#ededed;border:0;padding:0;z-index:1}
 .split-handle::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#aaa;transform:translateX(-50%)}
@@ -133,7 +133,7 @@ html{scrollbar-gutter:stable}
 .ratio-group .ratio-readout{font-size:11px;white-space:nowrap;color:#444}
 @media(max-width:700px){.ratio-group .ratio-readout{font-size:9px}.split-handle .split-grip{width:8px;height:36px;font-size:10px}}
 
-/* Rev.10 — icon-only cyclic split control and wireframe template selector */
+/* Rev.11 — icon-only cyclic split control and wireframe template selector */
 .top .ratio-group .ratio-cycle{width:48px;height:40px;display:grid;place-items:center;padding:4px;background:#fff;border:1px solid #888;color:#333}
 .top .ratio-group .ratio-cycle:hover{background:#eee}
 .template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:10px 0}
@@ -164,7 +164,7 @@ html{scrollbar-gutter:stable}
 .home7.template-media .media-panel .shortcuts button{font-size:12px;padding:5px}
 @media(max-width:700px){.top .ratio-group .ratio-cycle{width:40px;height:34px}.top .ratio-group .ratio-cycle svg{width:26px;height:20px}}
 
-/* Rev.10 vehicle catalog and quick selection */
+/* Rev.11 vehicle catalog and quick selection */
 .home7 .vehicle-picker{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;overflow:hidden;border:1px dashed #888;border-radius:2px;padding:4px;text-align:center;background:#f5f5f5}
 .vehicle-picker .vehicle-name{font-weight:600;font-size:clamp(10px,1.1vw,16px);overflow-wrap:anywhere}
 .vehicle-picker .vehicle-hint{font-size:10px;color:#555}
@@ -173,7 +173,39 @@ html{scrollbar-gutter:stable}
 .vehicle-select-fields select{min-width:0}
 #vehicleDialog{z-index:30}
 #vehicleDialog>div{width:min(92vw,540px)}
-</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Wireframe Rev.10</h1><small>Low fidelity • Fixed frame / Internal scroll • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="frame"><div class="top" id="top"></div><div class="body"><nav class="side" id="side"></nav><main class="main"><h2 id="heading">Home</h2><div class="tabs" id="tabs"></div><div id="content"></div></main></div><nav class="nav" id="nav"></nav></div><div class="foot">Wireframe เท่านั้น — ไม่มีการเชื่อมต่อ OBD, Cloud, GPS, การชำระเงิน หรือแจ้งเตือนจริง • กรอกและบันทึกข้อมูลจำลองได้ระหว่างเปิดหน้านี้</div></div><div class="dialog hide" id="dialog"><div><h3 id="dialogtitle"></h3><p id="dialogtext"></p><button onclick="closeDialog()">ปิด</button></div></div><div class="dialog hide" id="vehicleDialog" role="dialog" aria-modal="true" aria-labelledby="vehicleDialogTitle"><div><h3 id="vehicleDialogTitle">เลือกยี่ห้อ / รุ่นรถ</h3><div id="vehicleDialogFields"></div><div class="actions"><button onclick="saveVehicle('popup')">ใช้รถที่เลือก</button><button onclick="closeVehicleDialog()">ยกเลิก</button></div><small>ข้อมูลรถตัวอย่าง ไม่ยืนยันความเข้ากันได้กับ OBD / BMS</small></div></div><script>
+
+/* Rev.11 — replaceable media app slot, grayscale prototype */
+.media-slot-panel{grid-template-rows:minmax(0,1fr)!important}
+.media-slot-panel .media-slot{height:100%}
+.media-slot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;border:1px solid #aaa;background:white;padding:6px;overflow:hidden}
+.media-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:0;height:100%;flex:1 1 0;border:1px dashed #888;background:#f5f5f5;border-radius:3px;padding:4px;overflow:hidden}
+.media-add .plus{font-size:clamp(24px,4vw,48px);line-height:1;font-weight:300}
+.media-add .add-label{font-size:11px;line-height:1.2;text-align:center}
+.media-slot-header{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.media-slot-header strong{font-size:clamp(10px,1.1vw,15px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.media-slot-header button{padding:4px 7px;font-size:12px;flex:none}
+.media-content-preview{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:5px;justify-content:center;align-items:center;text-align:center;background:#f5f5f5;border:1px dashed #999;padding:5px;overflow:hidden}
+.media-content-preview .app-mark{font-size:clamp(18px,3vw,36px);line-height:1}
+.media-content-preview strong,.media-content-preview small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(10px,1vw,14px)}
+.media-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;flex:none}
+.media-controls button{min-width:0;padding:5px;font-size:16px;line-height:1.1}
+.media-inline{min-width:0}
+.home7 .media-inline{grid-template-columns:minmax(0,1fr) auto;min-height:32px}
+.media-inline .inline-add{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;padding:3px;font-size:13px;border-style:dashed}
+.media-inline .inline-add b{font-size:18px;line-height:1}
+.media-inline .inline-app{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-size:12px}
+.media-inline .inline-controls{display:flex;align-items:center;gap:4px}
+.media-inline .inline-controls button{padding:4px 7px;white-space:nowrap}
+.media-page-slot{height:clamp(190px,30vw,340px);max-width:900px}
+.media-page-slot .media-slot{height:100%}
+.media-app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin:6px 0}
+.media-app-choice{min-width:0;min-height:75px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:8px;background:#fff}
+.media-app-choice.selected{background:#eee;border:2px solid #333;padding:7px}
+.media-app-choice .app-mark{font-size:26px;line-height:1}
+#mediaDialog{z-index:31}
+#mediaDialog>div{width:min(92vw,580px);max-width:580px}
+@media(max-width:700px){.media-slot-header button{padding:3px;font-size:10px}.media-controls button{padding:3px;font-size:12px}.media-inline .inline-controls button{padding:3px;font-size:10px}}
+</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Wireframe Rev.11</h1><small>Low fidelity • Fixed frame / Internal scroll • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="frame"><div class="top" id="top"></div><div class="body"><nav class="side" id="side"></nav><main class="main"><h2 id="heading">Home</h2><div class="tabs" id="tabs"></div><div id="content"></div></main></div><nav class="nav" id="nav"></nav></div><div class="foot">Wireframe เท่านั้น — ไม่มีการเชื่อมต่อ OBD, Cloud, GPS, การชำระเงิน หรือแจ้งเตือนจริง • กรอกและบันทึกข้อมูลจำลองได้ระหว่างเปิดหน้านี้</div></div><div class="dialog hide" id="dialog"><div><h3 id="dialogtitle"></h3><p id="dialogtext"></p><button onclick="closeDialog()">ปิด</button></div></div><div class="dialog hide" id="vehicleDialog" role="dialog" aria-modal="true" aria-labelledby="vehicleDialogTitle"><div><h3 id="vehicleDialogTitle">เลือกยี่ห้อ / รุ่นรถ</h3><div id="vehicleDialogFields"></div><div class="actions"><button onclick="saveVehicle('popup')">ใช้รถที่เลือก</button><button onclick="closeVehicleDialog()">ยกเลิก</button></div><small>ข้อมูลรถตัวอย่าง ไม่ยืนยันความเข้ากันได้กับ OBD / BMS</small></div></div><div class="dialog hide" id="mediaDialog" role="dialog" aria-modal="true" aria-labelledby="mediaDialogTitle"><div><h3 id="mediaDialogTitle">เลือกแอป Media</h3><div id="mediaDialogApps"></div><div class="actions" id="mediaDialogActions"></div><small>รายการแอปและการเล่นเป็นข้อมูลจำลอง ไม่ได้เปิดแอปจริง</small></div></div><script>
 const menu={car:{'Home':['ภาพรวม','ข้อมูลขับขี่','การเดินทาง'],'Battery Health':['HV ภาพรวม','SOH ย้อนหลัง','Cycle / AC / DC','Cell / Temperature','12V ภาพรวม','12V ประวัติ / Sensor'],'Charging':['บันทึกการชาร์จ','ประวัติการชาร์จ','สถานะการชาร์จ','ตั้งค่าราคาชาร์จ'],'Expense':['ภาพรวมค่าใช้จ่าย','บันทึกค่าใช้จ่าย','รายการย้อนหลัง','เปรียบเทียบ AC / DC','เปรียบเทียบรถน้ำมัน','TCO / รายงาน'],'Service':['เช็กระยะ','ประเมินค่าใช้จ่าย','ประวัติบำรุงรักษา','DTC / ข้อผิดพลาด','การรับประกัน'],'Renewal':['รายการต่ออายุ','เพิ่มรายการต่ออายุ','ประวัติการต่ออายุ'],'Navigation':['แผนที่ / ค้นหา'],'Media':['เครื่องเล่น','แอปสื่อ'],'Apps':['รายการแอป'],'Notifications':['แจ้งเตือนทั้งหมด','ตั้งค่าแจ้งเตือน'],'Settings':['ทั่วไป / รถ','ยี่ห้อ / รุ่นรถ','การแสดงผล','เลือก Template','ภาษา / หน่วย','OBD / BMS','Vehicle Cloud','12V Sensor','บัญชี / Sync','License / Purchase','Privacy / About']},mobile:{'Home':['ภาพรวม','ข้อมูลขับขี่'],'Battery Health':['HV ภาพรวม','SOH ย้อนหลัง','Cycle / AC / DC','Cell / Temperature','12V ภาพรวม','12V ประวัติ / Sensor'],'Charging':['บันทึกการชาร์จ','ประวัติการชาร์จ','สถานะการชาร์จ','ตั้งค่าราคาชาร์จ'],'Expense':['ภาพรวมค่าใช้จ่าย','บันทึกค่าใช้จ่าย','รายการย้อนหลัง','เปรียบเทียบ AC / DC','เปรียบเทียบรถน้ำมัน','TCO / รายงาน'],'Service':['เช็กระยะ','ประเมินค่าใช้จ่าย','ประวัติบำรุงรักษา','DTC / ข้อผิดพลาด','การรับประกัน'],'Renewal':['รายการต่ออายุ','เพิ่มรายการต่ออายุ','ประวัติการต่ออายุ'],'Notifications':['แจ้งเตือนทั้งหมด','ตั้งค่าแจ้งเตือน'],'Settings':['ทั่วไป / รถ','ยี่ห้อ / รุ่นรถ','ภาษา / หน่วย','บัญชี / Sync','License / Purchase','Privacy / About']},admin:{'Overview':['ภาพรวมระบบ'],'Users':['บัญชีลูกค้า','รถและอุปกรณ์'],'Licenses':['Trial / Active / Expired','ย้ายสิทธิ์ / คืนสิทธิ์'],'Compatibility':['Vehicle Profiles','OBD / Sensor','BMS Protocol Library'],'Sales':['ยอดขาย / ประเทศ','ช่องทางจำหน่าย'],'Support':['ปัญหาการใช้งาน','สถานะ Sync'],'Settings':['Privacy / About']}};
 const specs={
 'ข้อมูลขับขี่':['SOC','ระยะทางคงเหลือ','ODO','ระยะทางวันนี้','ความเร็ว','อุณหภูมิใน/นอกรถ','PM2.5','TPMS 4 ล้อ','สถานะประตู','กำลังมอเตอร์','Regenerative Braking','ระยะทางประมาณจากการขับจริง'], 'การเดินทาง':['Trip วันนี้','ประวัติ Trip','ระยะทาง','เวลาเดินทาง','พลังงานที่ใช้','ค่าไฟประมาณ'],
@@ -210,13 +242,13 @@ function home7(){
   const tripLink=mode==='mobile'?"go('Home','ข้อมูลขับขี่')":"go('Home','การเดินทาง')";
   const vehicle='<section class="wf-panel vehicle"><div class="vhero">'+vehicleHomeButton()+card('SOC / RANGE','78% · 425 km',"go('Battery Health')")+'</div><div class="vstats">'+card('HV SOH','92%',"go('Battery Health')")+card('BAT TEMP','32°C',"go('Battery Health','Cell / Temperature')")+card('12V','12.6 V',"go('Battery Health','12V ภาพรวม')")+card('ODO',num(demo.odo)+' km',"go('Home','ข้อมูลขับขี่')")+'</div><div class="daily">'+card('TODAY',demo.tripDistance+' km',tripLink)+card('ENERGY','฿'+demo.tripCost,"go('Expense')")+card('COST/KM','฿'+(demo.tripCost/demo.tripDistance).toFixed(2),"go('Expense')")+'</div><div class="vstats" style="grid-template-rows:1fr">'+card('NEXT SERVICE','5,000 km',"go('Service')")+card('RENEWAL','ภาษี / ประกัน',"go('Renewal')")+'</div><div class="shortcuts">'+btn('ข้อมูลขับขี่',"go('Home','ข้อมูลขับขี่')")+btn(mode==='mobile'?'แจ้งเตือน':'การเดินทาง',mode==='mobile'?"go('Notifications')":tripLink)+'</div></section>';
   if(mode==='mobile')return '<div class="home7">'+vehicle+'<div class="mobile-sync"><span>'+esc(sync)+' · ข้อมูลจำลอง</span>'+btn('Sync','doSync()')+'</div></div>';
-  const map='<section class="wf-panel map-panel"><div class="map-area"><div><div>MAP / NAVIGATION</div>'+btn('เปิด Navigation',"go('Navigation')")+'</div></div><div class="tripline">'+card('TRIP ENERGY','18 kWh',tripLink)+card('EFFICIENCY','15 kWh/100 km',tripLink)+card('SPEED','0 km/h',"go('Home','ข้อมูลขับขี่')")+'</div>'+(layout!=='30:45:25'?'<div class="media-inline"><span>MEDIA · '+esc(mediaTitle())+'</span>'+btn('เปิด Media',"go('Media')")+'</div>':'<div class="panel-label">การเดินทาง · ข้อมูลจำลอง</div>')+'</section>';
-  const media=layout==='30:45:25'?'<section class="wf-panel media-panel"><div class="panel-label">MEDIA</div>'+ph(mediaTitle())+'<div class="shortcuts">'+btn(demo.playing?'หยุด':'เล่น','toggleMedia()')+btn('เปิด Media',"go('Media')")+'</div></section>':'';
+  const map='<section class="wf-panel map-panel"><div class="map-area"><div><div>MAP / NAVIGATION</div>'+btn('เปิด Navigation',"go('Navigation')")+'</div></div><div class="tripline">'+card('TRIP ENERGY','18 kWh',tripLink)+card('EFFICIENCY','15 kWh/100 km',tripLink)+card('SPEED','0 km/h',"go('Home','ข้อมูลขับขี่')")+'</div>'+(layout!=='30:45:25'?'<div class="media-inline">'+mediaInline()+'</div>':'<div class="panel-label">การเดินทาง · ข้อมูลจำลอง</div>')+'</section>';
+  const media=layout==='30:45:25'?'<section class="wf-panel media-panel media-slot-panel">'+mediaSlot('home')+'</section>':'';
   return '<div id="splitHome" class="home7 split-home template-'+activeTemplate+' '+(layout==='30:45:25'?'three':layout==='40:60'?'forty':'')+'" style="grid-template-columns:'+splitTracks(splitParts)+'">'+vehicle+splitHandle(0)+map+(media?splitHandle(1)+media:'')+'</div>';
 }
-function mediaTitle(){return ['Demo Track 01','Demo Track 02','Demo Track 03'][demo.mediaIndex]}
-function toggleMedia(){demo.playing=!demo.playing;render()}
-function nextMedia(dir){demo.mediaIndex=(demo.mediaIndex+dir+3)%3;render()}
+function mediaTitle(){return mediaApp?mediaSources[mediaApp].tracks[demo.mediaIndex]:''}
+function toggleMedia(){if(!mediaApp){openMediaPicker();return}demo.playing=!demo.playing;render()}
+function nextMedia(dir){if(!mediaApp){openMediaPicker();return}const n=mediaSources[mediaApp].tracks.length;demo.mediaIndex=(demo.mediaIndex+dir+n)%n;render()}
 function servicePlan(round){
   const base=[['ค่าแรงตรวจเช็ก',650],['ตรวจระบบ HV / BMS',350],['ตรวจเบรก / ยาง / ช่วงล่าง',300],['ตรวจระบบหล่อเย็น',250]];
   if(round%20000===0)base.push(['ไส้กรองแอร์',650]);
@@ -262,8 +294,8 @@ function content(){
   case 'การรับประกัน':return panel('Warranty records',cards(['ประกันรถ: ตัวอย่างถึง 2029-12-31','ประกัน HV: ตัวอย่างถึง 2032-12-31','ระยะทาง: ตามเงื่อนไขผู้ผลิต'])+form([field('warrantyNote','บันทึกเงื่อนไข / เอกสาร',demo.warrantyNote||'ข้อมูลจำลองเท่านั้น')])+act('บันทึกหมายเหตุ',"saveFields(['warrantyNote'])"));
   case 'ประวัติการต่ออายุ':return panel('Renewal history',table(['ประเภท','วันหมดอายุเดิม','วันหมดอายุใหม่','ค่าใช้จ่ายเดิม'],demo.renewHistory.length?demo.renewHistory.map(x=>[x.kind,x.date,x.renewed,num(x.amount)]):[['ประกันภัย','2025-12-23','2026-12-23','18,500']])+act('บันทึกการต่ออายุ',"go('Renewal','เพิ่มรายการต่ออายุ')"));
   case 'แผนที่ / ค้นหา':return panel('Navigation — Demo',form([field('dest','ค้นหาสถานที่ / สถานีชาร์จ',demo.search)])+act('ค้นหา','searchMap()')+ph('พื้นที่แผนที่ / เส้นทางจำลอง')+(demo.search?table(['จุดหมาย','ระยะทางจำลอง','สถานะ'],[[demo.search,'12 km','พร้อมนำทาง']])+act('จำลองเริ่มนำทาง',"dialog('Navigation','เริ่มเส้นทางตัวอย่าง — ไม่เชื่อม Google Maps จริง')"):table(['รายการล่าสุด','ระยะทาง'],[['ออฟฟิศ','28 km'],['สถานีชาร์จ Demo','5 km']])));
-  case 'เครื่องเล่น':return panel('Media player — Demo',cards(['เพลง: '+mediaTitle(),'สถานะ: '+(demo.playing?'Playing':'Paused'),'แหล่ง: Demo Player'])+actions([['ก่อนหน้า','nextMedia(-1)'],[demo.playing?'หยุด':'เล่น','toggleMedia()'],['ถัดไป','nextMedia(1)']]));
-  case 'แอปสื่อ':return panel('Media apps',actions(['Music','Spotify','YouTube Music'].map(x=>[x,`dialog('${x}','จำลองเปิดแอป ${x}')`])));
+  case 'เครื่องเล่น':return '<div class="media-page-slot">'+mediaSlot('full')+'</div>'+note('จำลองการเลือกแอปและการควบคุม Media เท่านั้น ยังไม่เล่นวิดีโอหรือเสียงจริง');
+  case 'แอปสื่อ':return panel('Media apps — เลือกแอปสำหรับช่อง Media',mediaChoices(false)+note('เลือกแอปแล้วจะแสดงในช่อง Media เดิม'));
   case 'รายการแอป':return panel('Installed apps — Demo',actions(['Google Maps','Music','Phone / Bluetooth','Settings'].map(x=>[x,`dialog('${x}','จำลองเปิดแอป ${x}')`])));
   case 'ทั่วไป / รถ':return panel('General / Vehicle',form([field('plate','ชื่อ / ทะเบียนรถ',demo.plate),pick('appMode','โหมด',['Dashboard','Launcher'],demo.appMode),pick('autoStart','Auto start',['เปิด','ปิด'],demo.autoStart)])+act('บันทึก',"saveFields(['plate','appMode','autoStart'])")+cards(['ยี่ห้อ: '+demo.brand,'รุ่น: '+demo.vehicle,'สี: '+demo.color])+act('เปลี่ยนยี่ห้อ / รุ่นรถ',"go('Settings','ยี่ห้อ / รุ่นรถ')"));
   case 'ยี่ห้อ / รุ่นรถ':return panel('Vehicle selection',vehicleFields('setting')+act('บันทึกและใช้งานรถที่เลือก',"saveVehicle('setting')")+note('รายการรุ่นรถเป็นตัวอย่างเพื่อทดสอบ Wireframe ไม่ใช่รายการรับรองการเชื่อมต่อ OBD / BMS'));
@@ -275,10 +307,10 @@ function content(){
   case '12V Sensor':return panel('BLE battery sensor — Demo',form([pick('sensorModel','รุ่นเซนเซอร์',['Demo BLE Sensor','BM2','BT2000'],demo.sensorModel||'Demo BLE Sensor'),pick('batteryType','Battery type',['Lead-acid','AGM','Lithium'],demo.batteryType),field('ratedCCA','Rated CCA (A)',demo.ratedCCA,'number')])+act('บันทึก',"saveFields(['sensorModel','batteryType','ratedCCA'])")+cards(['สถานะ: '+(demo.sensor?'Connected (demo)':'Disconnected'),'SOH / CCA: ข้อมูลจำลอง'])+act(demo.sensor?'Disconnect':'จำลอง Scan / Connect',"connectDemo('sensor')"));
   case 'บัญชี / Sync':return panel('Account & Sync — Demo',form([field('account','บัญชีจำลอง',demo.account)])+act('บันทึกบัญชี',"saveFields(['account'])")+cards(['รถ: '+demo.vehicle,'สถานะ: '+sync,'Offline queue: 0','License: '+demo.license])+actions([['จำลอง Sync','doSync()'],['จำลอง Backup',"dialog('Backup','สำรองข้อมูลจำลองแล้ว')"],['จำลอง Restore',"dialog('Restore','ข้อมูลตัวอย่างพร้อมใช้')"]]));
   case 'License / Purchase':return panel('License management — Demo',cards(['สถานะ: '+demo.license,'ราคาเสนอ: 299 THB','Trial: 7 days','Device: '+(demo.saved.device||'DEMO-BOX-01')])+actions([['จำลองหมดอายุ',"simulateLicense('expire')"],['จำลองซื้อขาด',"simulateLicense('buy')"],['คืนสิทธิ์',"simulateLicense('restore')"],['ย้ายสิทธิ์',"simulateLicense('transfer')"]])+note('ไม่เรียก Google Play Billing หรือชำระเงินจริง'));
-  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.10','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ต้นแบบเก็บข้อมูลจำลองไว้ระหว่างเปิดหน้าเว็บ ไม่มี Backend')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
+  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.11','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ต้นแบบเก็บข้อมูลจำลองไว้ระหว่างเปิดหน้าเว็บ ไม่มี Backend')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
   case 'ภาพรวมระบบ':return panel('Admin overview — Demo',cards(['Users: 1,250','Devices: 1,340','Trials: 320','Paid Licenses: 680','Conversion: 54.4%','Sync Health: 98.5%'])+chartRows([['TH',680],['MY',240],['ID',190],['Other',140]],'users')+actions([['Users',"go('Users')"],['Licenses',"go('Licenses')"],['Sales',"go('Sales')"]]));
   case 'บัญชีลูกค้า':return panel('Customers',table(['ID','Country','Status','Joined'],[['DEMO-001','TH',demo.adminLicense,'2026-12-01'],['DEMO-002','MY','Active','2026-11-20'],['DEMO-003','ID','Expired','2026-11-10']])+form([pick('adminUserChoice','เลือกลูกค้า',['DEMO-001','DEMO-002','DEMO-003'],demo.adminUser)])+act('ดูอุปกรณ์ลูกค้า',"demo.adminUser=input('adminUserChoice');go('Users','รถและอุปกรณ์')"));
-  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.10'],['AION V','Demo Box','Android 13','ELM327','Rev.10']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
+  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.11'],['AION V','Demo Box','Android 13','ELM327','Rev.11']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
   case 'Trial / Active / Expired':return panel('Licenses',table(['ID','Status','Device'],[['DEMO-001',demo.adminLicense,'DEMO-BOX-01'],['DEMO-002','Active','DEMO-BOX-03'],['DEMO-003','Expired','DEMO-BOX-04']])+form([pick('adminLicenseChoice','สถานะ DEMO-001',['Trial','Active','Expired'],demo.adminLicense)])+act('บันทึกสถานะ',"adminSave('adminLicense','adminLicenseChoice')"));
   case 'ย้ายสิทธิ์ / คืนสิทธิ์':return panel('License transfer',cards(['Customer: DEMO-001','Device: '+(demo.saved.adminDevice||'DEMO-BOX-01')])+form([field('newDevice','Device ใหม่',demo.saved.adminDevice||'DEMO-BOX-02')])+act('ยืนยันย้ายสิทธิ์จำลอง',"demo.saved.adminDevice=input('newDevice');render();dialog('สำเร็จ','อัปเดต Device จำลองแล้ว')"));
   case 'Vehicle Profiles':return panel('Vehicle compatibility',table(['Vehicle','Year','SOC / ODO','SOH','Status'],[['AION V','2024','Demo','Demo','Pending validation'],['HYPTEC HT','2025','Demo','Demo','Pending validation'],['MG4','2024','Demo','N/A','Pending validation']])+form([pick('adminProfileChoice','เลือกรุ่น',['AION V','HYPTEC HT','MG4'],demo.adminProfile)])+act('ดู Protocol Library',"demo.adminProfile=input('adminProfileChoice');go('Compatibility','BMS Protocol Library')"));
@@ -410,6 +442,30 @@ function openVehicleDialog(){$('vehicleDialogFields').innerHTML=vehicleFields('p
 function closeVehicleDialog(){$('vehicleDialog').classList.add('hide')}
 function saveVehicle(prefix){const brand=input(prefix+'Brand'),model=input(prefix+'Model'),color=input(prefix+'Color');if(!validVehicle(brand,model)||!['White','Black','Silver','Blue','Red','Green'].includes(color))return;const changed=brand!==demo.brand||model!==demo.vehicle;if(changed){demo.obd=false;demo.cloud=false;demo.sensor=false}demo.brand=brand;demo.vehicle=model;demo.color=color;demo.profile=model;try{localStorage.setItem(vehicleStorageKey,JSON.stringify({brand,model,color}))}catch(e){}if(prefix==='popup')closeVehicleDialog();go('Home')}
 restoreVehicle();
+
+const mediaSources={
+ youtube:{name:'YouTube',mark:'▶',tracks:['Demo Video 01','Demo Video 02','Demo Video 03'],type:'Video'},
+ local:{name:'Local Music',mark:'♫',tracks:['Local Track 01','Local Track 02','Local Track 03'],type:'Music files'},
+ ytmusic:{name:'YouTube Music',mark:'♪',tracks:['Demo Music 01','Demo Music 02','Demo Music 03'],type:'Music'},
+ spotify:{name:'Spotify',mark:'≋',tracks:['Demo Playlist 01','Demo Playlist 02','Demo Playlist 03'],type:'Music'},
+ bluetooth:{name:'Bluetooth Audio',mark:'♬',tracks:['Bluetooth Track 01','Bluetooth Track 02','Bluetooth Track 03'],type:'Audio'}
+};
+const mediaStorageKey='smart-dashboard-media-app-v1';
+let mediaApp=null;
+function restoreMedia(){try{const id=localStorage.getItem(mediaStorageKey);if(Object.prototype.hasOwnProperty.call(mediaSources,id))mediaApp=id}catch(e){}}
+function storeMedia(){try{if(mediaApp)localStorage.setItem(mediaStorageKey,mediaApp);else localStorage.removeItem(mediaStorageKey)}catch(e){}}
+function mediaChoices(inPopup){return '<div class="media-app-grid">'+Object.entries(mediaSources).map(([id,app])=>'<button class="media-app-choice '+(id===mediaApp?'selected':'')+'" aria-pressed="'+(id===mediaApp)+'" onclick="selectMediaApp(\''+id+'\','+(inPopup?'true':'false')+')"><span class="app-mark" aria-hidden="true">'+esc(app.mark)+'</span><strong>'+esc(app.name)+'</strong><small>'+esc(app.type)+(id===mediaApp?' · Selected':'')+'</small></button>').join('')+'</div>'}
+function openMediaPicker(){$('mediaDialogApps').innerHTML=mediaChoices(true);$('mediaDialogActions').innerHTML=(mediaApp?btn('นำแอปออก','clearMediaApp()'):'')+btn('ยกเลิก','closeMediaPicker()');$('mediaDialog').classList.remove('hide')}
+function closeMediaPicker(){$('mediaDialog').classList.add('hide')}
+function selectMediaApp(id,inPopup=false){if(!Object.prototype.hasOwnProperty.call(mediaSources,id))return;mediaApp=id;demo.mediaIndex=0;demo.playing=false;storeMedia();if(inPopup)closeMediaPicker();if(page==='Media'&&sub==='แอปสื่อ')go('Media','เครื่องเล่น');else render()}
+function clearMediaApp(){mediaApp=null;demo.playing=false;demo.mediaIndex=0;storeMedia();closeMediaPicker();render()}
+function mediaSlot(where){
+ if(!mediaApp)return '<div class="media-slot"><button class="media-add" onclick="openMediaPicker()" aria-label="เพิ่มแอป Media"><span class="plus" aria-hidden="true">+</span><span class="add-label">เลือกแอป Media</span></button></div>';
+ const a=mediaSources[mediaApp];
+ return '<div class="media-slot"><div class="media-slot-header"><strong>'+esc(a.name)+'</strong><button onclick="openMediaPicker()" aria-label="เปลี่ยนแอป Media" title="เปลี่ยนแอป Media">⇄</button></div><div class="media-content-preview"><span class="app-mark" aria-hidden="true">'+esc(a.mark)+'</span><strong>'+esc(mediaTitle())+'</strong><small>'+esc(a.type)+' · '+(demo.playing?'Playing (Demo)':'Paused')+'</small></div><div class="media-controls"><button onclick="nextMedia(-1)" aria-label="ก่อนหน้า">|◀</button><button onclick="toggleMedia()" aria-label="'+(demo.playing?'หยุด':'เล่น')+'">'+(demo.playing?'Ⅱ':'▶')+'</button><button onclick="nextMedia(1)" aria-label="ถัดไป">▶|</button></div></div>';
+}
+function mediaInline(){if(!mediaApp)return '<button class="inline-add" onclick="openMediaPicker()" aria-label="เพิ่มแอป Media"><b>+</b><span>เลือกแอป Media</span></button>';const a=mediaSources[mediaApp];return '<button class="inline-app" onclick="go(\'Media\')" title="เปิด Media">'+esc(a.name)+' · '+esc(mediaTitle())+'</button><div class="inline-controls"><button onclick="toggleMedia()" aria-label="'+(demo.playing?'หยุด':'เล่น')+'">'+(demo.playing?'Ⅱ':'▶')+'</button><button onclick="openMediaPicker()" aria-label="เปลี่ยนแอป Media" title="เปลี่ยนแอป Media">⇄</button></div>'}
+restoreMedia();
 
 render();
 </script></body></html>
