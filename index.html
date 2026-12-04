@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.83</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.84</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#222;font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #aaa;background:#fff;border-radius:4px;padding:9px 12px;color:#222}button:hover{background:#eee}button.on{background:#303030;color:white;border-color:#303030}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:calc(19px * var(--dashboard-text-scale,1))}h2{font-size:calc(19px * var(--dashboard-text-scale,1))}h3{font-size:calc(14px * var(--dashboard-text-scale,1))}small,.muted{color:#666;font-size:calc(12px * var(--dashboard-text-scale,1))}.shell{max-width:1500px;margin:auto;padding:16px}.toolbar,.top,.actions,.tabs,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.frame{background:white;border:1px solid #777;min-height:550px;display:flex;flex-direction:column}.top{padding:12px;border-bottom:1px solid #aaa;justify-content:space-between}.body{display:flex;flex:1;min-height:450px}.side{width:180px;flex-shrink:0;border-right:1px solid #aaa;padding:9px;display:flex;flex-direction:column;gap:5px;background:#f5f5f5}.side button{text-align:left}.main{flex:1;min-width:0;padding:15px}.tabs{padding:10px 0 12px;border-bottom:1px solid #ddd;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.card{border:1px solid #aaa;border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:#fff;text-align:left}.value{font-size:calc(20px * var(--dashboard-text-scale,1));font-weight:650;word-break:break-word}.placeholder{border:1px dashed #999;background:#f5f5f5;min-height:105px;display:grid;place-items:center;text-align:center;color:#666;padding:10px}.home{display:grid;grid-template-columns:3fr 7fr;gap:10px}.home.three{grid-template-columns:30fr 45fr 25fr}.home.forty{grid-template-columns:4fr 6fr}.stack{display:flex;flex-direction:column;gap:8px}.nav{border-top:1px solid #aaa;padding:8px;justify-content:center}.nav button{flex:1;min-width:75px;padding:8px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:5px;font-size:calc(13px * var(--dashboard-text-scale,1))}input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:3px;background:white;color:#222}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:calc(13px * var(--dashboard-text-scale,1))}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc;white-space:nowrap}th{background:#f1f1f1}.foot{padding:8px 0;color:#555;font-size:calc(12px * var(--dashboard-text-scale,1))}.mobile .frame{max-width:440px;margin:auto}.mobile .body{display:block}.mobile .side{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.mobile .side button{flex:1;min-width:90px}.mobile .home{grid-template-columns:1fr}.mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile .nav button{min-width:60px}.notice{padding:8px;border:1px solid #aaa;background:#f5f5f5;margin:8px 0}.dialog{position:fixed;inset:0;background:#0005;display:grid;place-items:center;padding:16px}.dialog>div{background:#fff;border:1px solid #777;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}.hide{display:none}@media(max-width:700px){.shell{padding:8px}.body{display:block}.side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.side button{flex:1;min-width:90px}.home,.home.three,.home.forty{grid-template-columns:1fr}.main{padding:10px}.toolbar{align-items:flex-start}.top{font-size:calc(12px * var(--dashboard-text-scale,1))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Rev.05 — viewport-based fixed device frames; only inner content scrolls. */
@@ -71,7 +71,7 @@ html{scrollbar-gutter:stable}
 }
 
 
-/* Rev.83 fixed, content-independent frame; dense single-screen Home */
+/* Rev.84 fixed, content-independent frame; dense single-screen Home */
 .shell.home-overview .main{padding:8px;gap:0}
 .shell.home-overview #heading,.shell.home-overview #tabs{display:none}
 .shell.home-overview #content{padding:0;overflow:hidden;scrollbar-gutter:auto}
@@ -121,7 +121,7 @@ html{scrollbar-gutter:stable}
 .demo-bar-track span{display:block;height:100%;background:#888}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7{gap:3px}.shell:not(.mobile):not(.admin) .home7 .wf-panel{padding:3px;gap:3px}.shell:not(.mobile):not(.admin) .home7 .vhero{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .daily{grid-template-columns:repeat(2,minmax(0,1fr))}.shell:not(.mobile):not(.admin) .home7 .card{padding:2px}.shell:not(.mobile):not(.admin) .home7 .shortcuts button{font-size:calc(8px * var(--dashboard-text-scale,1))}.shell:not(.mobile):not(.admin) .home7 .map-panel .tripline{grid-template-columns:1fr}.shell:not(.mobile):not(.admin) .home7 .media-inline{display:none}.top .ratio-group button{font-size:calc(10px * var(--dashboard-text-scale,1));padding:4px}.top-right{gap:4px}.top .top-right>button{padding:4px;font-size:calc(11px * var(--dashboard-text-scale,1))}}
 
-/* Rev.83 — interactive horizontal split; only the interior tracks change. */
+/* Rev.84 — interactive horizontal split; only the interior tracks change. */
 .home7.split-home{gap:0;grid-template-rows:minmax(0,1fr);position:relative}
 .split-handle{position:relative;min-width:0;height:100%;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:col-resize;outline:none;background:#ededed;border:0;padding:0;z-index:1}
 .split-handle::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:#aaa;transform:translateX(-50%)}
@@ -133,7 +133,7 @@ html{scrollbar-gutter:stable}
 .ratio-group .ratio-readout{font-size:calc(11px * var(--dashboard-text-scale,1));white-space:nowrap;color:#444}
 @media(max-width:700px){.ratio-group .ratio-readout{font-size:calc(9px * var(--dashboard-text-scale,1))}.split-handle .split-grip{width:8px;height:36px;font-size:calc(10px * var(--dashboard-text-scale,1))}}
 
-/* Rev.83 — icon-only cyclic split control and wireframe template selector */
+/* Rev.84 — icon-only cyclic split control and wireframe template selector */
 .top .ratio-group .ratio-cycle{width:48px;height:40px;display:grid;place-items:center;padding:4px;background:#fff;border:1px solid #888;color:#333}
 .top .ratio-group .ratio-cycle:hover{background:#eee}
 .template-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:10px 0}
@@ -164,7 +164,7 @@ html{scrollbar-gutter:stable}
 .home7.template-media .media-panel .shortcuts button{font-size:calc(12px * var(--dashboard-text-scale,1));padding:5px}
 @media(max-width:700px){.top .ratio-group .ratio-cycle{width:40px;height:34px}.top .ratio-group .ratio-cycle svg{width:26px;height:20px}}
 
-/* Rev.83 vehicle catalog and quick selection */
+/* Rev.84 vehicle catalog and quick selection */
 .home7 .vehicle-picker{width:100%;height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;overflow:hidden;border:1px dashed #888;border-radius:2px;padding:4px;text-align:center;background:#f5f5f5}
 .vehicle-picker .vehicle-name{font-weight:600;font-size:calc(clamp(10px,1.1vw,16px) * var(--dashboard-text-scale,1));overflow-wrap:anywhere}
 .vehicle-picker .vehicle-hint{font-size:calc(10px * var(--dashboard-text-scale,1));color:#555}
@@ -174,7 +174,7 @@ html{scrollbar-gutter:stable}
 #vehicleDialog{z-index:30}
 #vehicleDialog>div{width:100%;max-width:540px;min-width:0}
 
-/* Rev.83 — replaceable media app slot, grayscale prototype */
+/* Rev.84 — replaceable media app slot, grayscale prototype */
 .media-slot-panel{grid-template-rows:minmax(0,1fr)!important}
 .media-slot-panel .media-slot{height:100%}
 .media-slot{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;border:1px solid #aaa;background:white;padding:6px;overflow:hidden}
@@ -206,10 +206,10 @@ html{scrollbar-gutter:stable}
 #mediaDialog>div{width:min(92vw,580px);max-width:580px}
 @media(max-width:700px){.media-slot-header button{padding:3px;font-size:calc(10px * var(--dashboard-text-scale,1))}.media-controls button{padding:3px;font-size:calc(12px * var(--dashboard-text-scale,1))}.media-inline .inline-controls button{padding:3px;font-size:calc(10px * var(--dashboard-text-scale,1))}}
 
-/* Rev.83 — expand remaining Home cards */
+/* Rev.84 — expand remaining Home cards */
 .home7 .vstats.service-wide{grid-template-columns:minmax(0,1fr)}
 
-/* Rev.83 physical-size simulator and automotive display housing */
+/* Rev.84 physical-size simulator and automotive display housing */
 .demo-size-controls{margin:0 0 12px;padding:10px;border:1px solid #aaa;background:#fafafa;display:flex;flex-direction:column;gap:8px}
 .demo-size-head,.demo-size-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .demo-size-head{justify-content:space-between}
@@ -246,7 +246,7 @@ html{scrollbar-gutter:stable}
 .shell.mobile .car-display-bezel,.shell.admin .car-display-bezel{width:100%;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
 .shell.mobile .car-display-bezel .frame,.shell.admin .car-display-bezel .frame{border:1px solid #777;border-radius:0;box-shadow:none}
 
-/* Rev.83 battery charts — clean, high-contrast, monochrome, container-responsive */
+/* Rev.84 battery charts — clean, high-contrast, monochrome, container-responsive */
 .bh-page{display:flex;flex-direction:column;gap:10px;min-width:0;color:#222}
 .bh-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:calc(12px * var(--dashboard-text-scale,1))}
 .bh-topline strong{font-size:calc(16px * var(--dashboard-text-scale,1))}
@@ -284,7 +284,7 @@ html{scrollbar-gutter:stable}
 @container (max-width:530px){.bh-overview,.bh-pair{grid-template-columns:1fr}.bh-main-value{font-size:calc(26px * var(--dashboard-text-scale,1))}.bh-gauge svg{max-width:105px}}
 .mobile .bh-overview,.mobile .bh-pair{grid-template-columns:1fr}
 
-/* Rev.83 — monochrome real UI, line icons, no decorative effects */
+/* Rev.84 — monochrome real UI, line icons, no decorative effects */
 :root{--ink:#171717;--muted:#555;--line:#aaa;--radius:8px}
 body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-serif}
 .frame{color:var(--ink);font-size:calc(13px * var(--dashboard-text-scale,1));font-variant-numeric:tabular-nums}
@@ -373,7 +373,7 @@ body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-
 .mobile .frame .mono-top-name{max-width:70px}
 .mobile .frame .top{flex-basis:58px}
 
-/* Rev.83 — selected vehicle manufacturer emblem, upper-left of Top Bar */
+/* Rev.84 — selected vehicle manufacturer emblem, upper-left of Top Bar */
 .frame .mono-top-meta{gap:6px;overflow:hidden}
 .brand-logo-slot{display:inline-flex;align-items:center;justify-content:flex-start;min-width:0;width:auto;max-width:58px;height:32px;flex:0 0 auto;overflow:hidden}
 .brand-logo-image{height:28px;width:auto;max-width:58px;object-fit:contain;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;display:block}
@@ -407,7 +407,7 @@ body,button,input,select{font-family:'Noto Sans Thai',system-ui,'Segoe UI',sans-
 .ac-label{font-size:calc(clamp(10px,2cqh,16px) * var(--dashboard-text-scale,1));font-weight:600}
 #demoFrame.auto-charge-active>.top,#demoFrame.auto-charge-active>.body,#demoFrame.auto-charge-active>.nav{visibility:hidden}
 
-/* Rev.83 — separate viewport-centred preview from the external demo controls. */
+/* Rev.84 — separate viewport-centred preview from the external demo controls. */
 html{scrollbar-gutter:auto}
 .shell:not(.mobile):not(.admin){width:100%;max-width:none;height:100dvh;min-height:0;padding:8px;display:flex;flex-direction:column;gap:6px}
 .shell>.toolbar{margin:0;min-height:32px;flex:0 0 auto;gap:6px}
@@ -447,7 +447,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .demo-workspace,.shell.admin .demo-workspace{display:block}
 @media(max-width:700px){.shell>.toolbar small{display:none}.shell>.toolbar h1{font-size:calc(12px * var(--dashboard-text-scale,1))}.shell:not(.mobile):not(.admin){padding:4px;gap:4px}.shell:not(.mobile):not(.admin) .demo-workspace{grid-template-columns:38px minmax(0,1fr) 38px}.demo-rail{padding:3px 1px}.demo-rail button{width:34px;font-size:calc(9px * var(--dashboard-text-scale,1))}.demo-drawer{left:38px;width:min(260px,calc(100% - 38px))}.demo-drawer:has(.demo-calibration[open]){width:min(430px,calc(100% - 38px))}.shell:not(.mobile):not(.admin) .demo-frame-wrap{padding:16px}.shell>.foot{font-size:calc(9px * var(--dashboard-text-scale,1))}}
 
-/* Rev.83 — non-blocking notification overlay, independent of screen navigation. */
+/* Rev.84 — non-blocking notification overlay, independent of screen navigation. */
 #demoFrame .auto-notice{position:absolute;top:clamp(5px,1.3cqh,12px);left:50%;transform:translateX(-50%);z-index:65;width:min(86%,490px);border:1px solid #777;border-radius:10px;background:#fff;color:#222;padding:clamp(7px,1.3cqh,12px);box-shadow:0 4px 15px #0003;display:flex;align-items:center;gap:10px;min-width:0}
 #demoFrame .auto-notice[hidden]{display:none!important}
 #demoFrame .auto-notice.urgent{border:2px solid #222}
@@ -463,7 +463,7 @@ html{scrollbar-gutter:auto}
 .demo-drawer #noticeSimulator{border-top:1px solid #ccc;padding-top:10px}
 .demo-drawer #noticeSimulator select{max-width:100%;width:100%}
 
-/* Rev.83 — smartphone portrait hardware preview; keep app and vehicle geometry separate. */
+/* Rev.84 — smartphone portrait hardware preview; keep app and vehicle geometry separate. */
 .shell.mobile{width:100%;max-width:none;height:100dvh;min-height:0;padding:8px;display:flex;flex-direction:column;gap:6px}
 .shell.mobile .demo-workspace{display:flex;min-height:0;min-width:0;flex:1 1 0}
 .shell.mobile .demo-stage{display:flex;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 0;overflow:auto;overscroll-behavior:contain;container-type:size;padding:0;background:#ddd;border:1px solid #bbb;border-radius:8px}
@@ -483,7 +483,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile #autoNotice{width:94%}
 @media(max-width:700px){.shell.mobile{padding:4px;gap:4px}.shell.mobile .demo-frame-wrap{padding:7px}}
 
-/* Rev.83 — independently selectable Android/iPhone hardware, natural vertical mobile scrolling. */
+/* Rev.84 — independently selectable Android/iPhone hardware, natural vertical mobile scrolling. */
 .phone-status{display:none}
 .shell.mobile .demo-frame-wrap{--phone-ratio:2.166666667;--phone-width:min(390px,max(220px,calc(100cqw - 52px)),max(280px,calc((100cqh - 64px)/var(--phone-ratio))))}
 .shell.mobile.phone-android .demo-frame-wrap{--phone-ratio:2.222222222}
@@ -525,7 +525,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile.settings-page .frame .side button{flex:0 0 auto;white-space:nowrap;padding:5px 8px}
 .shell.mobile .frame #autoNotice{top:28px}
 
-/* Rev.83 — device-specific CSS mockups. Pixel ratios and body dimensions:
+/* Rev.84 — device-specific CSS mockups. Pixel ratios and body dimensions:
    Samsung Galaxy S26 Ultra: 1440 x 3120, 78.1 x 163.6 mm.
    iPhone 18 Pro Max: 1320 x 2868, 78.0 x 163.4 mm.
    Frame details are visually approximated from front-view references.
@@ -563,14 +563,14 @@ html{scrollbar-gutter:auto}
 .shell.mobile.phone-android .phone-gesture::after{width:30%;height:3px;background:#555}
 .shell.mobile .frame #autoNotice{top:35px}
 
-/* Rev.83 — hide scroll indicators in both smartphone previews without disabling scrolling. */
+/* Rev.84 — hide scroll indicators in both smartphone previews without disabling scrolling. */
 .shell.mobile .frame,.shell.mobile .frame *{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
 .shell.mobile .frame::-webkit-scrollbar,.shell.mobile .frame *::-webkit-scrollbar{display:none;width:0;height:0}
 .shell.mobile .frame #content,.shell.mobile.home-overview .frame #content,.shell.mobile .frame #content.paged{scrollbar-gutter:auto;overflow-y:auto}
 .shell.mobile .demo-stage{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
 .shell.mobile .demo-stage::-webkit-scrollbar{display:none;width:0;height:0}
 
-/* Rev.83 — iPad Pro 11 (2420×1668) and 13 (2752×2064), shared preview scale. */
+/* Rev.84 — iPad Pro 11 (2420×1668) and 13 (2752×2064), shared preview scale. */
 .shell.tablet .demo-workspace{display:flex;min-height:0;flex:1 1 0}
 .shell.tablet .demo-rail,.shell.tablet .demo-drawer,.shell.tablet .demo-right-gutter,.shell.tablet .demo-resize-corner{display:none!important}
 .shell.tablet .demo-stage{display:flex;flex:1 1 0;width:100%;height:100%;container-type:size;overflow:auto;min-width:0;min-height:0}
@@ -622,7 +622,7 @@ html{scrollbar-gutter:auto}
 .shell.tablet.pad-portrait.settings-page .frame .side{width:100%;flex:0 0 43px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:4px;border-right:0;border-bottom:1px solid #aaa;align-items:center}
 .shell.tablet.pad-portrait.settings-page .frame .side button{white-space:nowrap;flex:0 0 auto;padding:5px 8px}
 
-/* Rev.83 — shared preview workspace; device-specific layout is isolated from the outer stage. */
+/* Rev.84 — shared preview workspace; device-specific layout is isolated from the outer stage. */
 .shell:not(.mobile):not(.admin):not(.tablet),.shell.tablet,.shell.mobile,.shell.admin{width:100%;max-width:none;height:100dvh;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px}
 .shell .demo-workspace{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;grid-template-rows:minmax(0,1fr);width:100%;min-width:0;min-height:0;flex:1 1 0}
 .shell.mobile .demo-workspace,.shell.tablet .demo-workspace,.shell.admin .demo-workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
@@ -649,7 +649,7 @@ html{scrollbar-gutter:auto}
 
 .frame .vehicle-outline .vehicle-art{width:100%;height:100%;max-height:160px;min-height:0;display:block;object-fit:contain}.home7 .vehicle-picker .vehicle-outline{overflow:hidden}.home7 .vehicle-picker .vehicle-hint{font-size:calc(9px * var(--dashboard-text-scale,1))}
 
-/* Rev.83 — single vehicle and SOC card */
+/* Rev.84 — single vehicle and SOC card */
 .home7 .vhero.vehicle-combined{border:1px solid #aaa;border-radius:8px;background:white;padding:4px;gap:3px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .home7 .vhero.vehicle-combined>.vehicle-picker,.home7 .vhero.vehicle-combined>.mono-soc{border:0!important;background:transparent;border-radius:0;min-width:0}
 .home7 .vhero.vehicle-combined .vehicle-outline{width:100%;flex:1 1 0;min-height:0;display:grid;place-items:center}
@@ -657,7 +657,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .home7 .vhero.vehicle-combined{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 @media(max-width:700px){.shell:not(.mobile):not(.admin) .home7 .vhero.vehicle-combined{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}}
 
-/* Rev.83: reference-based unified vehicle overview */
+/* Rev.84: reference-based unified vehicle overview */
 .home7 .vehicle{grid-template-rows:minmax(0,3.4fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr)}
 .home7.template-vehicle .vehicle{grid-template-rows:minmax(0,4fr) minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.7fr)}
 .shell .home7 .vhero.vehicle-combined{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.6fr) auto;gap:2px 5px;padding:5px;overflow:hidden;min-height:0}
@@ -678,7 +678,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .home7 .vhero.vehicle-combined{min-height:220px;grid-template-rows:65px 115px auto}
 .supplied-vehicle-image{display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply}
 
-/* Rev.83 */
+/* Rev.84 */
 .display-combined{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px;align-items:start}
 .display-combined .demo-section{min-width:0;margin:0}
 .display-combined .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
@@ -688,7 +688,7 @@ html{scrollbar-gutter:auto}
 .near-status{font-size:calc(12px * var(--dashboard-text-scale,1));padding:6px 0}.near-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-bottom:1px solid #ccc;padding:8px 0}.near-row small{display:block;font-size:calc(10px * var(--dashboard-text-scale,1));margin-top:3px;color:#555}.near-link{display:inline-block;border:1px solid #999;padding:6px 9px;border-radius:5px;color:#222;text-decoration:none;background:#fff;font-size:calc(12px * var(--dashboard-text-scale,1))}.near-row strong{overflow-wrap:anywhere}.map-cta .mono-btn{white-space:normal}
 @media(max-width:700px){.display-combined{grid-template-columns:minmax(0,1fr)}}
 
-/* Rev.83 — template selection applies actual Home structure */
+/* Rev.84 — template selection applies actual Home structure */
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel{grid-template-rows:minmax(0,1fr) auto auto}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel .map-area{grid-row:1}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel .tripline{grid-row:2}
@@ -705,7 +705,7 @@ html{scrollbar-gutter:auto}
 .template-thumb .mini-map-three{grid-template-rows:4fr 1fr}
 .template-thumb.vehicle .mini-panel:first-child{grid-template-rows:4fr 2fr}
 
-/* Rev.83 — horizontal display controls and four template choices, no preview */
+/* Rev.84 — horizontal display controls and four template choices, no preview */
 .shell .display-combined{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;align-items:start}
 .shell .display-combined>.demo-section{width:100%;min-width:0}
 .shell .display-combined>.demo-section>.form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
@@ -718,7 +718,7 @@ html{scrollbar-gutter:auto}
 .shell .display-combined .template-choice small{font-size:calc(10px * var(--dashboard-text-scale,1));line-height:1.3}
 @media(max-width:700px){.shell .display-combined>.demo-section>.form{grid-template-columns:repeat(3,minmax(0,1fr))}.shell .display-combined .display-vehicle-row .vehicle-select-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Rev.83 — selectable wireframe thumbnails in one horizontal row */
+/* Rev.84 — selectable wireframe thumbnails in one horizontal row */
 .shell .display-combined .template-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
 .shell .display-combined .template-choice.template-picture{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:5px;padding:5px;min-width:0;min-height:0;border:1px solid #bbb;background:#fff;border-radius:7px}
 .shell .display-combined .template-choice.template-picture.chosen{border:2px solid #222;padding:4px;background:#efefef}
@@ -727,7 +727,7 @@ html{scrollbar-gutter:auto}
 .template-picture-label strong{font-size:calc(clamp(9px,1.1cqw,14px) * var(--dashboard-text-scale,1));line-height:1.2}
 .template-picture-label small{font-size:calc(clamp(8px,.9cqw,12px) * var(--dashboard-text-scale,1));white-space:nowrap}
 
-/* Rev.83: expanded templates, mobile sizing and charge completion */
+/* Rev.84: expanded templates, mobile sizing and charge completion */
 .shell .display-combined .template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel{grid-template-rows:minmax(0,1fr) auto}
 .shell:not(.mobile):not(.admin) .home7.split-home .map-panel .map-area{grid-row:1}
@@ -752,7 +752,7 @@ html{scrollbar-gutter:auto}
 .ac-complete-card>.line-icon{width:40px;height:40px}.ac-complete-card strong{font-size:calc(clamp(16px,2.5cqw,30px) * var(--dashboard-text-scale,1))}.ac-complete-card p{margin:0;font-size:calc(clamp(12px,1.5cqw,18px) * var(--dashboard-text-scale,1));line-height:1.5}.ac-complete-card small{color:#555}
 @media(max-width:700px){.shell.mobile .demo-workspace{grid-template-columns:38px minmax(0,1fr) 38px}}
 
-/* Rev.83 — combined HV overview and SOH history */
+/* Rev.84 — combined HV overview and SOH history */
 .bh-hv-merged{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch;gap:6px}
 .bh-hv-merged .bh-tile{min-width:0;gap:4px;padding:6px}
 .bh-hv-merged .bh-soh-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
@@ -771,7 +771,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .bh-hv-merged .bh-full-chart .bh-line{max-height:190px}
 .shell.mobile .bh-hv-merged .bh-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* Rev.83 — keep HV overview above full-width SOH chart, bypass generic pagination */
+/* Rev.84 — keep HV overview above full-width SOH chart, bypass generic pagination */
 .frame .bh-hv-unified{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:100%;box-sizing:border-box}
 .bh-hv-upper,.bh-hv-lower{width:100%;min-width:0}
 .bh-hv-upper .bh-tile{gap:5px}
@@ -792,7 +792,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .bh-hv-lower .bh-full-chart .bh-line{max-height:190px}
 @container(max-width:650px){.bh-hv-upper .bh-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Rev.83: fixed phone viewport, single-screen battery health, GPS weather */
+/* Rev.84: fixed phone viewport, single-screen battery health, GPS weather */
 .shell.mobile .car-display-bezel .frame,.shell.mobile .car-display-bezel.bezel-off .frame{--phone-width:390px;width:390px;height:calc(390px * var(--phone-ratio));min-width:390px;max-width:390px;min-height:0;max-height:none;zoom:var(--phone-ui-scale,1);flex:none;overflow:hidden;container-type:inline-size}
 .shell.mobile .frame .body,.shell.mobile .frame .main,.shell.mobile .frame #content{min-width:0;min-height:0}
 .shell.mobile .frame .form,.shell.mobile .frame .grid,.shell.mobile .frame .demo-section{min-width:0;max-width:100%}
@@ -826,7 +826,7 @@ html{scrollbar-gutter:auto}
 .weather-hero{display:flex;align-items:center;gap:10px;margin:10px 0}
 .weather-hero strong{font-size:calc(30px * var(--dashboard-text-scale,1))}.weather-hero svg{width:38px;height:38px}
 
-/* Rev.83 — separate readable weather and PM2.5 sections */
+/* Rev.84 — separate readable weather and PM2.5 sections */
 .frame .mono-top-left{min-width:0;display:flex;align-items:center;gap:10px}
 .frame .mono-top-meta{flex:0 1 auto;min-width:0}
 .frame .environment-strip{display:flex;align-items:stretch;gap:0;min-width:0;flex:0 0 auto}
@@ -864,10 +864,10 @@ html{scrollbar-gutter:auto}
 .shell:not(.mobile):not(.admin) .frame .environment-strip{grid-area:2/1/3/4;justify-content:center;border-top:1px solid #ddd;padding-top:3px}
 }
 
-/* Rev.83 — center fitted Battery Health content in the available screen */
+/* Rev.84 — center fitted Battery Health content in the available screen */
 .shell.battery-page .bh-fit-canvas{position:absolute;top:0;left:0;margin:0;transform-origin:top left}
 
-/* Rev.83: compact one-line weather and PM2.5; measured HYPTEC HT preset */
+/* Rev.84: compact one-line weather and PM2.5; measured HYPTEC HT preset */
 .frame .environment-strip{flex-direction:row;flex-wrap:nowrap;align-items:center;white-space:nowrap}
 .frame .env-top-item{flex-wrap:nowrap;white-space:nowrap;padding:0 7px;gap:4px}
 .frame .env-top-item.weather-top{padding:0 7px!important}
@@ -878,11 +878,11 @@ html{scrollbar-gutter:auto}
 .shell.mobile .frame .env-top-item{padding:0 6px;flex:0 0 auto}
 @container(max-width:1100px){.shell:not(.mobile):not(.admin) .frame .top{flex-basis:70px;grid-template-rows:auto auto}.shell:not(.mobile):not(.admin) .frame .environment-strip{display:flex;flex-wrap:nowrap;justify-content:center}}
 
-/* Rev.83: calibrated outer smartphone dimensions, independent presets */
+/* Rev.84: calibrated outer smartphone dimensions, independent presets */
 .shell.mobile .demo-frame-wrap{--phone-width:var(--phone-user-width,390px)}
 .shell.mobile .phone-size-controls .demo-size-head span{font-size:calc(12px * var(--dashboard-text-scale,1));line-height:1.4}
 
-/* Rev.83 — distinct monochrome media interfaces */
+/* Rev.84 — distinct monochrome media interfaces */
 .media-glyph{width:20px;height:20px;display:block;flex:none}
 .media-app-choice .media-glyph{width:34px;height:34px;margin:auto}
 .media-slot.media-branded{gap:6px;padding:7px;container-type:inline-size;color:#222;background:#fff}
@@ -973,7 +973,7 @@ html{scrollbar-gutter:auto}
 @container(max-width:180px){.media-slot.media-branded{padding:4px}.media-brand .media-glyph{width:18px;height:18px}.media-brand strong{font-size:calc(10px * var(--dashboard-text-scale,1))}.media-pattern{gap:4px}.media-thumb{width:30px}.media-queue-row{padding:3px;gap:3px}.media-duration{display:none}.media-transport{gap:3px}.media-inline-brand small{display:none}}
 .shell.mobile .media-page-slot{height:min(450px,55cqh)}
 
-/* Rev.83 — isolate the logical phone viewport from the physical bezel.
+/* Rev.84 — isolate the logical phone viewport from the physical bezel.
    Absolute centering and a single uniform transform avoid CSS zoom/grid
    intrinsic-size overflow. The physical buttons remain outside the bezel. */
 .shell.mobile .car-display-bezel,.shell.mobile .car-display-bezel.bezel-off{display:block;position:relative;min-width:0;min-height:0;flex:none}
@@ -992,7 +992,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile .frame .home7 .mobile-sync button{flex:none}
 .shell.mobile.battery-page .frame #content{padding:0;overflow:hidden!important}
 
-/* Rev.83 — actual physical screen is a dedicated clipped viewport; no grid alignment or percentage transform */
+/* Rev.84 — actual physical screen is a dedicated clipped viewport; no grid alignment or percentage transform */
 .phone-viewport{display:contents}
 .shell.mobile #demoBezel{display:block!important;position:relative!important;width:var(--phone-body-w-px)!important;height:var(--phone-body-h-px)!important;padding:0!important;box-sizing:border-box}
 .shell.mobile #phoneViewport{display:block;position:absolute;left:var(--phone-screen-left);top:var(--phone-screen-top);width:var(--phone-screen-w-px);height:var(--phone-screen-h-px);overflow:hidden;contain:layout paint;isolation:isolate;background:#fff;border-radius:calc(var(--phone-screen-w-px)*.071);box-sizing:border-box}
@@ -1002,7 +1002,7 @@ html{scrollbar-gutter:auto}
 .shell.mobile #demoFrame #content{overflow-x:hidden}
 .tire-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tire-card{display:grid;gap:5px;min-width:0;border:1px solid #999;border-radius:8px;padding:9px;background:white}.tire-card b{font-size:calc(20px * var(--dashboard-text-scale,1))}.tire-card small{overflow-wrap:anywhere}.shell.mobile .tire-pair{grid-template-columns:minmax(0,1fr)}
 
-/* Rev.83: display settings and eight template previews on a single screen */
+/* Rev.84: display settings and eight template previews on a single screen */
 .shell.display-page #content{position:relative;overflow:hidden!important;padding:0!important;scrollbar-gutter:auto}
 .shell.display-page #screenPager{display:none!important}
 .shell .display-combined{position:absolute;top:0;left:0;transform-origin:top left;gap:5px}
@@ -1018,7 +1018,7 @@ html{scrollbar-gutter:auto}
 .shell .display-combined .template-choice svg{display:block;width:100%;height:auto;max-height:112px}
 @container(max-width:900px){.shell .display-combined>.demo-section>.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* Rev.83 — all detail and selection overlays stay inside the device frame. */
+/* Rev.84 — all detail and selection overlays stay inside the device frame. */
 #demoFrame{position:relative;isolation:isolate}
 .route-popup-bar[hidden]{display:none!important}
 .route-popup-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #aaa;padding:0 0 5px;flex:none;min-width:0}
@@ -1112,7 +1112,7 @@ html{scrollbar-gutter:auto}
 .insurer-logo [hidden]{display:none!important}
 .insurer-logo-fallback{font-size:calc(14px * var(--dashboard-text-scale,1));font-weight:650;color:#666}
 .shell.mobile .insurer-logo{width:50px;height:50px;flex-basis:50px}
-/* Rev.83 — car preview fullscreen; preserve saved demo dimensions. */
+/* Rev.84 — car preview fullscreen; preserve saved demo dimensions. */
 .shell.car-fullscreen-fallback .demo-stage{container-type:normal;overflow:visible}
 #demoFrame.car-fullscreen-active{width:100vw!important;height:100vh!important;height:100dvh!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff}
 #demoFrame.car-fullscreen-fallback{position:fixed!important;inset:0!important;z-index:2147483647}
@@ -1121,7 +1121,7 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame.car-fullscreen-active:has(.auto-charge-screen:not([hidden])) .car-fullscreen-overlay-exit{display:grid;position:absolute;top:6px;right:8px;z-index:2147483647;background:white}
 .car-fullscreen-overlay-exit{display:none}
 
-/* Rev.83: compact single-screen automotive Settings and AI account controls */
+/* Rev.84: compact single-screen automotive Settings and AI account controls */
 .shell.settings-fit #content{position:relative;overflow:hidden!important;padding:0!important;scrollbar-gutter:auto}
 .shell.settings-fit #screenPager{display:none!important}
 .settings-fit-canvas{position:absolute;top:0;left:0;transform-origin:top left;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start;align-items:start}
@@ -1160,7 +1160,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .app-account-actions{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
 .app-account-actions button{padding:6px 8px}
 
-/* Rev.83 — car real-screen header: exactly two rows at every preview/fullscreen width. */
+/* Rev.84 — car real-screen header: exactly two rows at every preview/fullscreen width. */
 .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top{
  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
  grid-template-rows:minmax(36px,auto) minmax(22px,auto);
@@ -1176,7 +1176,7 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame>.car-fullscreen-overlay-exit{display:none}
 #demoFrame.car-fullscreen-active:has(.auto-charge-screen:not([hidden]))>.car-fullscreen-overlay-exit{display:grid;position:absolute;top:6px;right:8px;z-index:2147483647;background:white}
 
-/* Rev.83 — weather and PM2.5 immediately left of car header controls. */
+/* Rev.84 — weather and PM2.5 immediately left of car header controls. */
 .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top{
  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto;
  min-height:54px;gap:0 8px;padding:4px 10px
@@ -1197,7 +1197,7 @@ body.car-fullscreen-lock{overflow:hidden}
  .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top .car-top-actions>.environment-strip{grid-area:2/1/3/4;justify-self:end;align-self:center;padding:3px 0 0}
 }
 
-/* Rev.83 — Android launcher, embedded offline brand artwork. */
+/* Rev.84 — Android launcher, embedded offline brand artwork. */
 .android-launcher-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1cqw,14px);width:100%;padding:6px 4px;align-items:start}
 .frame .android-launcher-tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:5px 2px;background:transparent;border:1px solid transparent;border-radius:10px;cursor:pointer}
 .frame .android-launcher-tile:hover,.frame .android-launcher-tile:focus-visible{background:#f4f4f4;border-color:#ccc}
@@ -1208,7 +1208,7 @@ body.car-fullscreen-lock{overflow:hidden}
 @container(max-width:650px){.android-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container(max-width:390px){.android-launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* Rev.83 — fit all fifteen Android apps on one screen, bypass pagination. */
+/* Rev.84 — fit all fifteen Android apps on one screen, bypass pagination. */
 .shell.apps-page #demoFrame #content{position:relative;overflow:hidden!important;scrollbar-gutter:auto;padding:0}
 .apps-fit-canvas{position:absolute;top:0;left:0;transform-origin:top left}
 .apps-fit-canvas .android-launcher-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(3px,.8cqw,10px);padding:3px}
@@ -1222,7 +1222,7 @@ body.car-fullscreen-lock{overflow:hidden}
 #languageCoverage{display:block;line-height:1.3}
 
 
-/* Rev.83 — single-line car header and six display controls in one row. */
+/* Rev.84 — single-line car header and six display controls in one row. */
 .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top{
  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto;min-height:54px;
  flex:0 0 auto;column-gap:28px;row-gap:0;align-items:center;align-content:center;direction:ltr
@@ -1266,7 +1266,7 @@ body.car-fullscreen-lock{overflow:hidden}
 #displayFitCanvas>.demo-section>.form label{min-width:0}
 #displayFitCanvas>.demo-section>.form select{min-width:0;max-width:100%}
 
-/* Rev.83 — dedicated appearance settings, light/dark/auto and optional accent. */
+/* Rev.84 — dedicated appearance settings, light/dark/auto and optional accent. */
 .appearance-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:5px 0}
 .frame .appearance-choice{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px;background:#fff;border:1px solid #aaa}
 .frame .appearance-choice.chosen,.frame .appearance-accent.chosen{outline:2px solid #333;outline-offset:-2px}
@@ -1283,7 +1283,7 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame .nav .mono-nav.on,#demoFrame .side button.on{background:var(--appearance-accent,#222);border-color:var(--appearance-accent,#222);color:white}
 @container(max-width:500px){.appearance-accent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Rev.83 — appearance skin independent of mode and accent; preserve layout and data. */
+/* Rev.84 — appearance skin independent of mode and accent; preserve layout and data. */
 #demoFrame[data-skin="minimal"]{--radius:4px;--line:#c5c5c5}
 #demoFrame[data-skin="minimal"] :is(.wf-panel,.mono-card,.vehicle-combined,.demo-section,.bh-tile,.mono-soc){border-radius:4px;box-shadow:none;border-color:#c5c5c5}
 #demoFrame[data-skin="minimal"] .nav .mono-nav{border-radius:4px}
@@ -1297,7 +1297,7 @@ body.car-fullscreen-lock{overflow:hidden}
  .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top .mono-top-name{max-width:50px}
 }
 
-/* Rev.83 — larger vehicle brand and model, car top bar only. */
+/* Rev.84 — larger vehicle brand and model, car top bar only. */
 .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top .mono-top-meta{gap:9px}
 .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top .brand-logo-slot{height:42px;max-width:76px}
 .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top .brand-logo-image{height:36px;max-width:76px}
@@ -1321,7 +1321,7 @@ body.car-fullscreen-lock{overflow:hidden}
  .shell:not(.mobile):not(.tablet):not(.admin) #demoFrame>#top .brand-logo-slot.hyptec-symbol .brand-logo-image{height:28px;max-width:none}
 }
 
-/* Rev.83 — expense chart selector, shared monthly data. */
+/* Rev.84 — expense chart selector, shared monthly data. */
 .expense-chart-widget{min-width:0;margin:7px 0}
 .expense-chart-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .expense-chart-options{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
@@ -1341,7 +1341,17 @@ body.car-fullscreen-lock{overflow:hidden}
 .expense-pie-row i{width:10px;height:10px;border:1px solid #777}
 .expense-pie-row b,.expense-pie-row span:last-child{white-space:nowrap}
 @container(max-width:450px){.expense-pie-legend{font-size:calc(10px * var(--dashboard-text-scale,1))}.expense-pie-layout{gap:8px}.expense-chart-options button{padding:3px 5px}}
-</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.83</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="เปิด / ปิดเครื่องมือ Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Demo</span></button><button onclick="fitDemoFrame()" title="ปรับขนาดพอดีพื้นที่แสดงผล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5"/></svg><span>พอดีจอ</span></button><button onclick="openDemoCharging()" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button onclick="openDemoNotice()" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong>Demo Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
+
+/* Rev.84 — expense history follows the battery SOH date range; missing entries are not zeros. */
+.expense-period-row{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:4px 0}
+.expense-history-horizontal{display:grid;gap:4px;max-height:clamp(86px,15cqw,170px);overflow-y:auto;padding:2px 4px 2px 0;overscroll-behavior:contain}
+.expense-history-horizontal .demo-bar{grid-template-columns:minmax(62px,92px) minmax(0,1fr) minmax(55px,88px)}
+.expense-no-record{background:transparent;border-style:dashed}
+.expense-column-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding-top:14px;margin-top:-14px}
+.expense-column-scroll .expense-columns{min-width:max(100%,calc(var(--count)*60px));height:100%;gap:6px}
+.expense-column-label{font-size:10px;white-space:nowrap}
+.expense-pie-legend{max-height:150px;overflow:auto}
+</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.84</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="เปิด / ปิดเครื่องมือ Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Demo</span></button><button onclick="fitDemoFrame()" title="ปรับขนาดพอดีพื้นที่แสดงผล"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M4 4l5 5m11-5-5 5m5 11-5-5M4 20l5-5"/></svg><span>พอดีจอ</span></button><button onclick="openDemoCharging()" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button onclick="openDemoNotice()" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong>Demo Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
 <div class="demo-size-head"><strong>จำลองขนาดจอรถ</strong><span id="demoSizeStatus" aria-live="polite"></span><span id="demoOuterStatus"></span></div>
 <div class="demo-size-row"><label>กว้าง (ซม.)<input id="demoWidthCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('width')"></label><label>สูง (ซม.)<input id="demoHeightCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('height')"></label><label><input id="demoLock" type="checkbox" checked onchange="setDemoLock(this.checked)">ล็อกสัดส่วน</label><button id="htRealPreset" onclick="setDemoPreset('ht-real')">HYPTEC HT – Real Size</button><small>จอ 32 × 18 ซม. · กรอบ 34 × 20 ซม. · 16:9</small><button onclick="setDemoPreset('ht')">HT (ค่าเดิมโดยประมาณ)</button><button onclick="setDemoPreset('reference')">1920 × 976</button><button onclick="fitDemoFrame()">พอดีหน้าต่าง</button></div>
 <div class="demo-size-row"><label for="demoSizeSlider">ย่อ / ขยาย</label><input id="demoSizeSlider" type="range" min="480" max="2560" step="1" oninput="resizeDemoWidth(Number(this.value))"><span id="demoPixelLabel"></span><label><input id="demoBezelToggle" type="checkbox" checked onchange="setDemoBezel(this.checked)">กรอบจอรถ</label></div>
@@ -1494,24 +1504,41 @@ function actions(items){return '<div class="actions">'+items.map(x=>btn(x[0],x[1
 function pick(id,label,values,current){return '<label>'+esc(label)+'<select id="'+esc(id)+'">'+values.map(x=>'<option'+(String(x)===String(current)?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'}
 function form(items){return '<div class="form">'+items.join('')+'</div>'}
 function saveFields(keys){for(const k of keys){if($(k))demo[k]=input(k)}if(keys.includes('language'))setDashboardLanguage(demo.language);render();dialog('บันทึกแล้ว (จำลอง)','ค่าที่ตั้งไว้จะใช้ร่วมกันในต้นแบบนี้')}
-const expenseChartStorage='smart-dashboard-expense-chart-v1';
+const expenseChartStorage='smart-dashboard-expense-chart-v1',expensePeriodStorage='smart-dashboard-expense-period-v1';
 const expenseChartTypes={horizontal:'กราฟแนวนอน',vertical:'กราฟแนวตั้ง',pie:'กราฟวงกลม'};
-let expenseChartType='horizontal';
-try{const v=localStorage.getItem(expenseChartStorage);if(Object.hasOwn(expenseChartTypes,v))expenseChartType=v}catch(e){}
-function expenseChartPicker(rows,unit){
- return '<div class="expense-chart-widget"><div class="expense-chart-head"><strong>ค่าใช้จ่ายรายเดือน</strong><div class="expense-chart-options" role="group" aria-label="รูปแบบกราฟ">'+Object.entries(expenseChartTypes).map(([v,l])=>'<button type="button" data-expense-chart="'+v+'" class="'+(v===expenseChartType?'on':'')+'" aria-pressed="'+(v===expenseChartType)+'" onclick="setExpenseChartType(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div id="expenseChartBody">'+expenseChartMarkup(rows,unit)+'</div></div>'
+const expensePeriods={month:'รายเดือน',quarter:'รายไตรมาส',year:'รายปี'};
+let expenseChartType='horizontal',expensePeriod='quarter';
+try{const v=localStorage.getItem(expenseChartStorage),p=localStorage.getItem(expensePeriodStorage);if(Object.hasOwn(expenseChartTypes,v))expenseChartType=v;if(Object.hasOwn(expensePeriods,p))expensePeriod=p}catch(e){}
+function expenseHistoryRange(){return {start:bhSohRecords[0].date,end:bhSohRecords.at(-1).date}}
+function expensePeriodKey(date){const y=date.slice(0,4),m=Number(date.slice(5,7));return expensePeriod==='year'?y:expensePeriod==='quarter'?y+' Q'+Math.ceil(m/3):date.slice(0,7)}
+function expenseHistoryData(){
+ const {start,end}=expenseHistoryRange(),within=r=>typeof r.date==='string'&&r.date>=start&&r.date<=end;
+ const charging=charges.filter(within),other=expenses.filter(within);
+ const buckets=new Map(),d=new Date(start.slice(0,7)+'-01T00:00:00Z');
+ while(d.toISOString().slice(0,7)<=end.slice(0,7)){const month=d.toISOString().slice(0,10),key=expensePeriodKey(month);if(!buckets.has(key))buckets.set(key,{label:key,value:0,count:0});d.setUTCMonth(d.getUTCMonth()+1)}
+ for(const r of [...charging.map(x=>({date:x.date,cost:x.cost})),...other.map(x=>({date:x.date,cost:x.amount}))]){const item=buckets.get(expensePeriodKey(r.date)),n=Number(r.cost);if(item&&Number.isFinite(n)&&n>=0){item.value+=n;item.count++}}
+ return {start,end,charging,other,rows:[...buckets.values()].map(x=>({...x,value:x.count?x.value:null}))}
+}
+function expenseOverviewPage(){
+ const d=expenseHistoryData(),cost=d.charging.reduce((a,c)=>a+Number(c.cost||0),0),energy=d.charging.reduce((a,c)=>a+Number(c.energy||0),0),other=d.other.reduce((a,c)=>a+Number(c.amount||0),0);
+ return panel('Expense overview — Demo',cards(['ค่าไฟที่บันทึก: ฿'+num(cost),'พลังงานที่ซื้อ: '+num(energy)+' kWh','ค่าใช้จ่ายอื่น: ฿'+num(other),'ค่าไฟต่อ km (ตัวอย่าง Trip): ฿'+(demo.tripCost/demo.tripDistance).toFixed(2),'การใช้พลังงาน (Trip): 15 kWh/100 km','ระยะทางต่อหน่วย (Trip): 6.67 km/kWh','ราคาชาร์จเฉลี่ย: '+(energy?'฿'+num(cost/energy)+'/kWh':'—')])+expenseChartPicker(d,'฿')+actions([['บันทึกค่าใช้จ่าย',"go('Expense','บันทึกค่าใช้จ่าย')"],['ประวัติ',"go('Expense','รายการย้อนหลัง')"]])+note('ค่า Trip เป็นชุดจำลองแยกจากยอดที่ซื้อไฟ; ไม่ใช้ยอดชาร์จหารระยะทางโดยไม่ปรับ SOC'))
+}
+function expenseChartPicker(data,unit){
+ const missing=data.rows.filter(x=>x.value===null).length;
+ return '<div class="expense-chart-widget"><div class="expense-chart-head"><strong>ประวัติค่าใช้จ่าย · SOH timeline</strong><div class="expense-chart-options" role="group" aria-label="รูปแบบกราฟ">'+Object.entries(expenseChartTypes).map(([v,l])=>'<button type="button" data-expense-chart="'+v+'" class="'+(v===expenseChartType?'on':'')+'" aria-pressed="'+(v===expenseChartType)+'" onclick="setExpenseChartType(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div class="expense-period-row"><small>'+esc(data.start+' – '+data.end)+'</small><div class="expense-chart-options" role="group" aria-label="ช่วงเวลา">'+Object.entries(expensePeriods).map(([v,l])=>'<button type="button" class="'+(v===expensePeriod?'on':'')+'" aria-pressed="'+(v===expensePeriod)+'" onclick="setExpensePeriod(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div id="expenseChartBody">'+expenseChartMarkup(data.rows,unit)+'</div><small>— ไม่มีรายการบันทึก · '+missing+'/'+data.rows.length+' · '+esc('รวมเฉพาะค่าใช้จ่ายที่บันทึกในช่วงเวลาเดียวกับ SOH')+'</small></div>'
 }
 function setExpenseChartType(v){if(!Object.hasOwn(expenseChartTypes,v))return;expenseChartType=v;try{localStorage.setItem(expenseChartStorage,v)}catch(e){}render()}
-function expenseChartMarkup(rows,unit){
- if(expenseChartType==='horizontal')return chartRows(rows,unit);
- const values=rows.map(([label,value])=>({label,value:Math.max(0,Number(value)||0)})),max=Math.max(1,...values.map(x=>x.value));
+function setExpensePeriod(v){if(!Object.hasOwn(expensePeriods,v))return;expensePeriod=v;try{localStorage.setItem(expensePeriodStorage,v)}catch(e){}render()}
+function expenseChartMarkup(values,unit){
+ const max=Math.max(1,...values.map(x=>x.value??0)),fmt=x=>x.value===null?'—':num(x.value)+' '+unit;
+ if(expenseChartType==='horizontal')return '<div class="expense-history-horizontal">'+values.map(x=>'<div class="demo-bar"><span>'+esc(x.label)+'</span><div class="demo-bar-track '+(x.value===null?'expense-no-record':'')+'"><span style="width:'+100*(x.value??0)/max+'%"></span></div><span>'+esc(fmt(x))+'</span></div>').join('')+'</div>';
  if(expenseChartType==='vertical'){
  const ceiling=Math.max(1,Math.ceil(max/Math.pow(10,Math.floor(Math.log10(max))))*Math.pow(10,Math.floor(Math.log10(max))));
- return '<div class="expense-vertical"><div class="expense-axis">'+[1,.75,.5,.25,0].map(t=>'<span>'+esc(num(ceiling*t))+'</span>').join('')+'</div><div class="expense-columns" style="--count:'+Math.max(1,values.length)+'">'+values.map(x=>'<div class="expense-column"><div class="expense-column-track"><div class="expense-column-fill" style="height:'+100*x.value/ceiling+'%"><span>'+esc(num(x.value)+' '+unit)+'</span></div></div><span class="expense-column-label">'+esc(x.label)+'</span></div>').join('')+'</div></div>'
+ return '<div class="expense-vertical"><div class="expense-axis">'+[1,.75,.5,.25,0].map(t=>'<span>'+esc(num(ceiling*t))+'</span>').join('')+'</div><div class="expense-column-scroll"><div class="expense-columns" style="--count:'+Math.max(1,values.length)+'">'+values.map(x=>'<div class="expense-column"><div class="expense-column-track"><div class="expense-column-fill '+(x.value===null?'expense-missing-column':'')+'" style="height:'+100*(x.value??0)/ceiling+'%"><span>'+esc(fmt(x))+'</span></div></div><span class="expense-column-label">'+esc(x.label)+'</span></div>').join('')+'</div></div></div>'
  }
- const total=values.reduce((a,x)=>a+x.value,0),palette=['#555','#999','#d4d4d4','#777','#bcbcbc','#333'];let angle=0;
- const stops=values.map((x,i)=>{const start=angle;angle+=total?x.value/total*360:0;return palette[i%palette.length]+' '+start+'deg '+angle+'deg'}).join(',');
- return '<div class="expense-pie-layout"><div class="expense-pie" role="img" aria-label="Monthly expense share" style="background:'+(total?'conic-gradient('+stops+')':'#ddd')+'"></div><div class="expense-pie-legend"><strong>รวม: '+esc(num(total)+' '+unit)+'</strong>'+values.map((x,i)=>'<div class="expense-pie-row"><i style="background:'+palette[i%palette.length]+'"></i><span>'+esc(x.label)+'</span><b>'+esc(num(x.value)+' '+unit)+'</b><span>'+ (total?(100*x.value/total).toFixed(1):'0.0')+'%</span></div>').join('')+'</div></div>'
+ const known=values.filter(x=>x.value!==null),total=known.reduce((a,x)=>a+x.value,0),palette=['#555','#999','#d4d4d4','#777','#bcbcbc','#333'];let angle=0;
+ const stops=known.map((x,i)=>{const start=angle;angle+=total?x.value/total*360:0;return palette[i%palette.length]+' '+start+'deg '+angle+'deg'}).join(',');
+ return '<div class="expense-pie-layout"><div class="expense-pie" role="img" aria-label="Expense share" style="background:'+(total?'conic-gradient('+stops+')':'#ddd')+'"></div><div class="expense-pie-legend"><strong>รวม: '+esc(num(total)+' '+unit)+'</strong>'+known.map((x,i)=>'<div class="expense-pie-row"><i style="background:'+palette[i%palette.length]+'"></i><span>'+esc(x.label)+'</span><b>'+esc(fmt(x))+'</b><span>'+ (total?(100*x.value/total).toFixed(1):'0.0')+'%</span></div>').join('')+(!known.length?'<small>ไม่มีรายการบันทึก</small>':'')+'</div></div>'
 }
 function chartRows(rows,unit=''){const max=Math.max(1,...rows.map(x=>Number(x[1])));return '<div class="demo-chart">'+rows.map(([label,value])=>'<div class="demo-bar"><span>'+esc(label)+'</span><div class="demo-bar-track"><span style="width:'+Math.max(0,Math.min(100,Number(value)/max*100))+'%"></span></div><span>'+esc(num(value)+' '+unit)+'</span></div>').join('')+'</div>'}
 function homeLinks(){return '<div class="home-subnav">'+(menu[mode].Home||[]).map(x=>btn(x,`go('Home','${x}')`,x===sub)).join('')+'</div>'}
@@ -1610,7 +1637,7 @@ function content(){
   case '12V ประวัติ / Sensor':return battery12History();
   case 'สถานะการชาร์จ':return autoChargeStatusPage();
   case 'ตั้งค่าราคาชาร์จ':return panel('อัตราค่าไฟ (บาท/kWh)',form([field('thome','Home AC',demo.tariffs['Home AC'],'number'),field('tpublic','Public AC',demo.tariffs['Public AC'],'number'),field('tdc','DC',demo.tariffs.DC,'number')])+act('บันทึกอัตราค่าไฟ','tariffSave()'));
-  case 'ภาพรวมค่าใช้จ่าย':return panel('Expense overview — Demo',cards(['ค่าไฟที่บันทึก: ฿'+num(sum()),'พลังงานที่ซื้อ: '+num(charges.reduce((a,c)=>a+c.energy,0))+' kWh','ค่าใช้จ่ายอื่น: ฿'+num(expenses.reduce((a,c)=>a+c.amount,0)),'ค่าไฟต่อ km (ตัวอย่าง Trip): ฿'+(demo.tripCost/demo.tripDistance).toFixed(2),'การใช้พลังงาน (Trip): 15 kWh/100 km','ระยะทางต่อหน่วย (Trip): 6.67 km/kWh','ราคาชาร์จเฉลี่ย: ฿'+num(sum()/Math.max(1,charges.reduce((a,c)=>a+c.energy,0)))+'/kWh'])+expenseChartPicker([['Oct',2650],['Nov',2880],['Dec',sum()]],'฿')+actions([['บันทึกค่าใช้จ่าย',"go('Expense','บันทึกค่าใช้จ่าย')"],['ประวัติ',"go('Expense','รายการย้อนหลัง')"]])+note('ค่า Trip เป็นชุดจำลองแยกจากยอดที่ซื้อไฟ; ไม่ใช้ยอดชาร์จหารระยะทางโดยไม่ปรับ SOC'));
+  case 'ภาพรวมค่าใช้จ่าย':return expenseOverviewPage();
   case 'เปรียบเทียบ AC / DC':{const rows=['Home AC','Public AC','DC'].map(k=>{const a=charges.filter(c=>c.type===k),e=a.reduce((v,c)=>v+c.energy,0),c=a.reduce((v,x)=>v+x.cost,0);return [k,a.length,num(e),num(c),e?num(c/e):'—']});return panel('AC / DC charging comparison',table(['ประเภท','ครั้ง','kWh','บาท','บาท/kWh'],rows)+chartRows(rows.map(x=>[x[0],Number(x[3].replaceAll(',',''))]),'฿')+act('เพิ่มรายการชาร์จ',"go('Charging')"))}
   case 'เปรียบเทียบรถน้ำมัน':{const f=demo.saved.fuel??36,e=demo.saved.fueleff??12,ev=demo.tripCost/demo.tripDistance;return panel('EV vs ICE',form([field('fuel','ราคาน้ำมัน/ลิตร',f,'number'),field('fueleff','อัตราสิ้นเปลือง km/L',e,'number')])+act('คำนวณ','fuelCompare()')+cards(['EV: ฿'+ev.toFixed(2)+'/km','ICE: ฿'+(f/e).toFixed(2)+'/km','ประหยัดต่อ 120 km: ฿'+num((f/e-ev)*120)]))}
   case 'TCO / รายงาน':return panel('ค่าใช้จ่ายที่บันทึก (ไม่รวมค่าเสื่อม)',table(['หมวด','ยอด (บาท)'],[['ค่าไฟ',num(sum())],...['ประกันภัย','ภาษีรถยนต์','พ.ร.บ.','บำรุงรักษา','ยาง / อะไหล่','อื่นๆ'].map(k=>[k,num(expenses.filter(x=>x.kind===k).reduce((a,x)=>a+x.amount,0))])])+cards(['รวม: ฿'+num(sum()+expenses.reduce((a,x)=>a+x.amount,0))])+act('ส่งออก CSV ตัวอย่าง',"demoExport('Expense')"));
@@ -1635,10 +1662,10 @@ function content(){
   case 'Devices':return panel('OBD connection — Read only',form([pick('adapter','Adapter',['OBDLink LX','OBDLink MX+','Vgate vLinker MC+','Generic ELM327'],demo.adapter),pick('profile','Vehicle profile',[demo.vehicle],demo.vehicle),pick('reconnect','Auto reconnect',['เปิด','ปิด'],demo.reconnect||'เปิด')])+act('บันทึกตัวเลือก',"saveFields(['adapter','profile','reconnect'])")+cards(['สถานะ: '+(demo.obd?'Connected (demo)':'Disconnected'),'Access: Read only','Sleep protection: Enabled'])+act(demo.obd?'ยกเลิกการเชื่อมต่อ':'จำลองค้นหาและเชื่อมต่อ OBD',"connectDemo('obd')"))+panel('BLE battery sensor — Demo',form([pick('sensorModel','รุ่นเซนเซอร์',['Demo BLE Sensor','BM2','BT2000'],demo.sensorModel||'Demo BLE Sensor'),pick('batteryType','Battery type',['Lead-acid','AGM','Lithium'],demo.batteryType),field('ratedCCA','Rated CCA (A)',demo.ratedCCA,'number')])+act('บันทึก',"saveFields(['sensorModel','batteryType','ratedCCA'])")+cards(['สถานะ: '+(demo.sensor?'Connected (demo)':'Disconnected'),'SOH / CCA: ข้อมูลจำลอง'])+act(demo.sensor?'Disconnect':'จำลอง Scan / Connect',"connectDemo('sensor')"));
   case 'Account & Cloud':return '<div class="settings-account">'+appAccountPanel()+panel('Vehicle Cloud — Demo',form([pick('cloudBrand','ผู้ผลิต',['GAC','BYD','MG'],demo.cloudBrand||'GAC'),field('cloudAccount','บัญชีจำลอง',demo.cloudAccount||'demo@example.com')])+act('บันทึกบัญชี',"saveFields(['cloudBrand','cloudAccount'])")+cards(['สถานะ: '+(demo.cloud?'Connected (demo)':'Disconnected')])+act(demo.cloud?'ยกเลิกการเชื่อมต่อ':'จำลองเชื่อมบัญชีรถ',"connectDemo('cloud')")+note('ห้ามกรอกบัญชีหรือรหัสผ่านจริง'))+aiAccountPanel()+'</div>';
   case 'License / Purchase':return panel('License management — Demo',cards(['สถานะ: '+demo.license,'ราคาเสนอ: 299 THB','Trial: 7 days','Device: '+(demo.saved.device||'DEMO-BOX-01')])+actions([['จำลองหมดอายุ',"simulateLicense('expire')"],['จำลองซื้อขาด',"simulateLicense('buy')"],['คืนสิทธิ์',"simulateLicense('restore')"],['ย้ายสิทธิ์',"simulateLicense('transfer')"]])+note('ไม่เรียก Google Play Billing หรือชำระเงินจริง'));
-  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.83','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ ไม่มี Backend; ข้อมูลอื่นเก็บระหว่างเปิดหน้าเว็บ')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
+  case 'Privacy / About':return panel('Privacy / About',cards(['Version: Rev.84','Data: Demo only','Sync: Simulated','Permissions: Read only'])+actions([['ดูข้อมูลที่จัดเก็บ',"dialog('ข้อมูล','ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ ไม่มี Backend; ข้อมูลอื่นเก็บระหว่างเปิดหน้าเว็บ')"],['ส่งออกข้อมูลจำลอง',"demoExport('Expense')"]])+note('ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ'));
   case 'ภาพรวมระบบ':return panel('Admin overview — Demo',cards(['Users: 1,250','Devices: 1,340','Trials: 320','Paid Licenses: 680','Conversion: 54.4%','Sync Health: 98.5%'])+chartRows([['TH',680],['MY',240],['ID',190],['Other',140]],'users')+actions([['Users',"go('Users')"],['Licenses',"go('Licenses')"],['Sales',"go('Sales')"]]));
   case 'บัญชีลูกค้า':return panel('Customers',table(['ID','Country','Status','Joined'],[['DEMO-001','TH',demo.adminLicense,'2026-12-01'],['DEMO-002','MY','Active','2026-11-20'],['DEMO-003','ID','Expired','2026-11-10']])+form([pick('adminUserChoice','เลือกลูกค้า',['DEMO-001','DEMO-002','DEMO-003'],demo.adminUser)])+act('ดูอุปกรณ์ลูกค้า',"demo.adminUser=input('adminUserChoice');go('Users','รถและอุปกรณ์')"));
-  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.83'],['AION V','Demo Box','Android 13','ELM327','Rev.83']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
+  case 'รถและอุปกรณ์':return panel('Vehicles & devices — '+demo.adminUser,table(['Vehicle','Box','OS','OBD','App'],[['HYPTEC HT','CarlinKit Ultra 2','Android 15','OBDLink LX','Rev.84'],['AION V','Demo Box','Android 13','ELM327','Rev.84']])+act('ดูความเข้ากันได้',"go('Compatibility')"));
   case 'Trial / Active / Expired':return panel('Licenses',table(['ID','Status','Device'],[['DEMO-001',demo.adminLicense,'DEMO-BOX-01'],['DEMO-002','Active','DEMO-BOX-03'],['DEMO-003','Expired','DEMO-BOX-04']])+form([pick('adminLicenseChoice','สถานะ DEMO-001',['Trial','Active','Expired'],demo.adminLicense)])+act('บันทึกสถานะ',"adminSave('adminLicense','adminLicenseChoice')"));
   case 'ย้ายสิทธิ์ / คืนสิทธิ์':return panel('License transfer',cards(['Customer: DEMO-001','Device: '+(demo.saved.adminDevice||'DEMO-BOX-01')])+form([field('newDevice','Device ใหม่',demo.saved.adminDevice||'DEMO-BOX-02')])+act('ยืนยันย้ายสิทธิ์จำลอง',"demo.saved.adminDevice=input('newDevice');render();dialog('สำเร็จ','อัปเดต Device จำลองแล้ว')"));
   case 'Vehicle Profiles':return panel('Vehicle compatibility',table(['Vehicle','Year','SOC / ODO','SOH','Status'],[['AION V','2024','Demo','Demo','Pending validation'],['HYPTEC HT','2025','Demo','Demo','Pending validation'],['MG4','2024','Demo','N/A','Pending validation']])+form([pick('adminProfileChoice','เลือกรุ่น',['AION V','HYPTEC HT','MG4'],demo.adminProfile)])+act('ดู Protocol Library',"demo.adminProfile=input('adminProfileChoice');go('Compatibility','BMS Protocol Library')"));
@@ -2197,6 +2224,8 @@ Object.assign(uiLocalePacks.en,{'หน้ากาก / Skin':'Skin','ธีม
 Object.assign(uiLocalePacks.th,{'Skin':'หน้ากาก','Default':'มาตรฐาน','Minimal':'เรียบง่าย','Sport':'สปอร์ต','Theme':'ธีม','Theme color':'สีธีม','Light':'สว่าง','Dark':'มืด','Auto':'อัตโนมัติ','Monochrome':'ขาวดำ','Green':'เขียว','Blue':'น้ำเงิน','Red':'แดง'});
 Object.assign(uiLocalePacks.en,{'ค่าใช้จ่ายรายเดือน':'Monthly expenses','รูปแบบกราฟ':'Chart type','กราฟแนวนอน':'Horizontal','กราฟแนวตั้ง':'Vertical','กราฟวงกลม':'Pie'});
 Object.assign(uiLocalePacks.th,{'Monthly expenses':'ค่าใช้จ่ายรายเดือน','Chart type':'รูปแบบกราฟ','Horizontal':'กราฟแนวนอน','Vertical':'กราฟแนวตั้ง','Pie':'กราฟวงกลม'});
+Object.assign(uiLocalePacks.en,{'รายเดือน':'Monthly','รายไตรมาส':'Quarterly','รายปี':'Yearly','ช่วงเวลา':'Period','ประวัติค่าใช้จ่าย · SOH timeline':'Expense history · SOH timeline','ไม่มีรายการบันทึก':'No recorded entries','รวมเฉพาะค่าใช้จ่ายที่บันทึกในช่วงเวลาเดียวกับ SOH':'Only recorded expenses in the same date range as SOH'});
+Object.assign(uiLocalePacks.th,{'Monthly':'รายเดือน','Quarterly':'รายไตรมาส','Yearly':'รายปี','Period':'ช่วงเวลา'});
 let uiLocale='th';
 function languageName(code){try{return new Intl.DisplayNames([code],{type:'language'}).of(code)||code}catch(e){return code}}
 function languageOption(){return '<label>Language<select id="language">'+uiLanguageCodes.map(c=>'<option value="'+esc(c)+'"'+(uiLocale===c?' selected':'')+'>'+esc(languageName(c))+'</option>').join('')+'</select></label><small id="languageCoverage">'+languageCoverageText()+'</small>'}
