@@ -1,0 +1,95 @@
+{
+  "standard": "DZ-SDB-UI-V1.0",
+  "revision": 311,
+  "canvas": {
+    "width": 1100,
+    "height": 620
+  },
+  "asset": {
+    "format": "SVG",
+    "width": 2200,
+    "height": 1240,
+    "viewBox": "0 0 1100 620",
+    "containsUI": false
+  },
+  "periods": {
+    "morning": [
+      {
+        "skin": "gold",
+        "path": "assets/sdb/morning-gold.svg"
+      },
+      {
+        "skin": "blue",
+        "path": "assets/sdb/morning-blue.svg"
+      },
+      {
+        "skin": "minimal",
+        "path": "assets/sdb/morning-minimal.svg"
+      },
+      {
+        "skin": "city",
+        "path": "assets/sdb/morning-city.svg"
+      },
+      {
+        "skin": "forest",
+        "path": "assets/sdb/morning-forest.svg"
+      },
+      {
+        "skin": "violet",
+        "path": "assets/sdb/morning-violet.svg"
+      }
+    ],
+    "day": [
+      {
+        "skin": "gold",
+        "path": "assets/sdb/day-gold.svg"
+      },
+      {
+        "skin": "blue",
+        "path": "assets/sdb/day-blue.svg"
+      },
+      {
+        "skin": "minimal",
+        "path": "assets/sdb/day-minimal.svg"
+      },
+      {
+        "skin": "city",
+        "path": "assets/sdb/day-city.svg"
+      },
+      {
+        "skin": "forest",
+        "path": "assets/sdb/day-forest.svg"
+      },
+      {
+        "skin": "violet",
+        "path": "assets/sdb/day-violet.svg"
+      }
+    ],
+    "evening": [
+      {
+        "skin": "gold",
+        "path": "assets/sdb/evening-gold.svg"
+      },
+      {
+        "skin": "blue",
+        "path": "assets/sdb/evening-blue.svg"
+      },
+      {
+        "skin": "minimal",
+        "path": "assets/sdb/evening-minimal.svg"
+      },
+      {
+        "skin": "city",
+        "path": "assets/sdb/evening-city.svg"
+      },
+      {
+        "skin": "forest",
+        "path": "assets/sdb/evening-forest.svg"
+      },
+      {
+        "skin": "violet",
+        "path": "assets/sdb/evening-violet.svg"
+      }
+    ]
+  }
+}
