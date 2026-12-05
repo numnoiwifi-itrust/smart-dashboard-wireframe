@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.246</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smart Dashboard — Monochrome Real UI Rev.247</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;background:#e9e9e9;color:#222;font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #aaa;background:#fff;border-radius:4px;padding:9px 12px;color:#222}button:hover{background:#eee}button.on{background:#303030;color:white;border-color:#303030}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:calc(19px * var(--dashboard-text-scale,1))}h2{font-size:calc(19px * var(--dashboard-text-scale,1))}h3{font-size:calc(14px * var(--dashboard-text-scale,1))}small,.muted{color:#666;font-size:calc(12px * var(--dashboard-text-scale,1))}.shell{max-width:1500px;margin:auto;padding:16px}.toolbar,.top,.actions,.tabs,.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.frame{background:white;border:1px solid #777;min-height:550px;display:flex;flex-direction:column}.top{padding:12px;border-bottom:1px solid #aaa;justify-content:space-between}.body{display:flex;flex:1;min-height:450px}.side{width:180px;flex-shrink:0;border-right:1px solid #aaa;padding:9px;display:flex;flex-direction:column;gap:5px;background:#f5f5f5}.side button{text-align:left}.main{flex:1;min-width:0;padding:15px}.tabs{padding:10px 0 12px;border-bottom:1px solid #ddd;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}.card{border:1px solid #aaa;border-radius:4px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px;background:#fff;text-align:left}.value{font-size:calc(20px * var(--dashboard-text-scale,1));font-weight:650;word-break:break-word}.placeholder{border:1px dashed #999;background:#f5f5f5;min-height:105px;display:grid;place-items:center;text-align:center;color:#666;padding:10px}.home{display:grid;grid-template-columns:3fr 7fr;gap:10px}.home.three{grid-template-columns:30fr 45fr 25fr}.home.forty{grid-template-columns:4fr 6fr}.stack{display:flex;flex-direction:column;gap:8px}.nav{border-top:1px solid #aaa;padding:8px;justify-content:center}.nav button{flex:1;min-width:75px;padding:8px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.form label{display:flex;flex-direction:column;gap:5px;font-size:calc(13px * var(--dashboard-text-scale,1))}input,select{width:100%;padding:9px;border:1px solid #aaa;border-radius:3px;background:white;color:#222}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:calc(13px * var(--dashboard-text-scale,1))}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc;white-space:nowrap}th{background:#f1f1f1}.foot{padding:8px 0;color:#555;font-size:calc(12px * var(--dashboard-text-scale,1))}.mobile .frame{max-width:440px;margin:auto}.mobile .body{display:block}.mobile .side{width:100%;display:flex;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.mobile .side button{flex:1;min-width:90px}.mobile .home{grid-template-columns:1fr}.mobile .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile .nav button{min-width:60px}.notice{padding:8px;border:1px solid #aaa;background:#f5f5f5;margin:8px 0}.dialog{position:fixed;inset:0;background:#0005;display:grid;place-items:center;padding:16px}.dialog>div{background:#fff;border:1px solid #777;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}.hide{display:none}@media(max-width:700px){.shell{padding:8px}.body{display:block}.side{width:100%;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #aaa}.side button{flex:1;min-width:90px}.home,.home.three,.home.forty{grid-template-columns:1fr}.main{padding:10px}.toolbar{align-items:flex-start}.top{font-size:calc(12px * var(--dashboard-text-scale,1))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Rev.05 — viewport-based fixed device frames; only inner content scrolls. */
@@ -1348,7 +1348,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .frame .wallpaper-choice{padding:4px;gap:3px;justify-content:flex-start}
 .wallpaper-thumb{display:block;width:100%;max-width:128px;aspect-ratio:128/65;background-size:cover;background-position:center;border:1px solid #aaa;border-radius:4px}
 .wallpaper-thumb.none{background:linear-gradient(135deg,#fff 48%,#aaa 49%,#aaa 51%,#fff 52%)}
-.frame .wallpaper-choice strong{font-size:11px;white-space:normal!important;text-overflow:clip!important;text-align:center;line-height:1.2}
+.frame .wallpaper-choice strong{font-size:calc(11px * var(--dashboard-text-scale,1));white-space:normal!important;text-overflow:clip!important;text-align:center;line-height:1.2}
 #demoFrame[data-appearance="dark"] .wallpaper-thumb:not(.none){filter:invert(1) hue-rotate(180deg)}
 @container(max-width:650px){.wallpaper-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .shell.mobile .wallpaper-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1413,7 +1413,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .expense-no-record{background:transparent;border-style:dashed}
 .expense-column-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding-top:14px;margin-top:-14px}
 .expense-column-scroll .expense-columns{min-width:max(100%,calc(var(--count)*60px));height:100%;gap:6px}
-.expense-column-label{font-size:10px;white-space:nowrap}
+.expense-column-label{font-size:calc(10px * var(--dashboard-text-scale,1));white-space:nowrap}
 .expense-pie-legend{max-height:150px;overflow:auto}
 
 /* Rev.89 — expense overview fits one screen without automatic page splitting. */
@@ -1431,7 +1431,7 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame .charge-tariff-grid label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:calc(12px * var(--dashboard-text-scale,1))}
 #demoFrame .charge-tariff-grid input{width:100%;min-width:0;font-size:calc(16px * var(--dashboard-text-scale,1))}
 .shell.mobile #demoFrame .charge-tariff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--dashboard-card-gap)}
-.shell.mobile #demoFrame .charge-tariff-grid input{font-size:16px}
+.shell.mobile #demoFrame .charge-tariff-grid input{font-size:calc(16px * var(--dashboard-text-scale,1))}
 
 /* Rev.127 — charging comparison responsive chart and fixed car screen. */
 .shell.charge-compare-fit #demoFrame #content{position:relative;overflow:hidden!important;scrollbar-gutter:auto;padding:0}
@@ -1511,7 +1511,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell.mobile #chargeCompareCanvas .charge-compare-split,.shell.mobile #chargeCompareCanvas .charge-compare-left,.shell.mobile #chargeCompareCanvas .charge-compare-right{gap:10px}
 /* Rev.132 — full-width one-screen comparison; period controls inside left panel. */
 .shell.charge-compare-fit #demoFrame #content{overflow:hidden!important}
-.shell.charge-compare-fit #chargeCompareCanvas{height:100%!important;min-height:0;max-height:100%;--cc-space:clamp(2px,calc(var(--charge-compare-height,420px) * .009),6px);--cc-value:clamp(11px,calc(var(--charge-compare-height,420px) * .039),20px);--cc-label:clamp(9px,calc(var(--charge-compare-height,420px) * .026),13px)}
+.shell.charge-compare-fit #chargeCompareCanvas{height:100%!important;min-height:0;max-height:100%;--cc-space:clamp(2px,calc(var(--charge-compare-height,420px) * .009),6px);--cc-value:calc(clamp(11px,calc(var(--charge-compare-height,420px) * .039),20px) * var(--dashboard-text-scale,1));--cc-label:calc(clamp(9px,calc(var(--charge-compare-height,420px) * .026),13px) * var(--dashboard-text-scale,1))}
 .shell.charge-compare-fit #chargeCompareCanvas>.demo-section{height:100%;min-height:0;max-height:100%;padding:var(--cc-space);gap:var(--cc-space)}
 .shell.charge-compare-fit #chargeCompareCanvas>.demo-section>h3{flex:none;line-height:1.2}
 .shell.charge-compare-fit #chargeCompareCanvas .charge-compare-split{flex:1 1 0;min-height:0;gap:6px}
@@ -1543,11 +1543,11 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell.mobile #chargeCompareCanvas .charge-compare-phone>:is(.charge-compare-summary,.charge-compare-types){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto;gap:8px;flex:none;height:auto;min-height:0}
 .shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;box-sizing:border-box;height:auto;min-height:76px;padding:10px;gap:6px;max-width:100%}
 .shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-type{min-height:0}
-.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .card>.value{font-size:18px!important;line-height:1.35}
-.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .card>.muted{font-size:13px!important;line-height:1.4}
-.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-line strong{font-size:14px!important;line-height:1.4}
-.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-line small{font-size:12px!important;line-height:1.4}
-.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-line b{font-size:14px!important;line-height:1.4}
+.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .card>.value{font-size:calc(18px * var(--dashboard-text-scale,1))!important;line-height:1.35}
+.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .card>.muted{font-size:calc(13px * var(--dashboard-text-scale,1))!important;line-height:1.4}
+.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-line strong{font-size:calc(14px * var(--dashboard-text-scale,1))!important;line-height:1.4}
+.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-line small{font-size:calc(12px * var(--dashboard-text-scale,1))!important;line-height:1.4}
+.shell.mobile #demoFrame #chargeCompareCanvas .charge-compare-phone .charge-compare-line b{font-size:calc(14px * var(--dashboard-text-scale,1))!important;line-height:1.4}
 .shell.mobile #chargeCompareCanvas .charge-compare-phone .charge-compare-right{flex:none;gap:10px;min-width:0}
 
 
@@ -1564,11 +1564,11 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell.mobile.expense-overview #expenseFitCanvas>.demo-section{width:100%;height:auto;min-height:0;max-height:none;overflow:visible;padding:9px}
 .shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:8px;align-items:stretch}
 .shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-width:0;min-height:86px;height:auto;padding:10px;gap:5px;overflow:visible}
-.shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card>.muted{font-size:13px!important;line-height:1.4}
-.shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card>.value{font-size:20px!important;line-height:1.35}
-.shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card>.expense-cost-sub{font-size:12px!important;line-height:1.4}
+.shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card>.muted{font-size:calc(13px * var(--dashboard-text-scale,1))!important;line-height:1.4}
+.shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card>.value{font-size:calc(20px * var(--dashboard-text-scale,1))!important;line-height:1.35}
+.shell.mobile #demoFrame #expenseFitCanvas .expense-cost-row>.card>.expense-cost-sub{font-size:calc(12px * var(--dashboard-text-scale,1))!important;line-height:1.4}
 .shell.mobile #demoFrame #expenseFitCanvas :is(.expense-cost-row>.card>.muted,.expense-cost-row>.card>.value,.expense-cost-sub,.expense-cost-odo){white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;text-overflow:clip}
-.shell.mobile #expenseFitCanvas .expense-cost-odo{margin:9px 0;font-size:12px;line-height:1.4}
+.shell.mobile #expenseFitCanvas .expense-cost-odo{margin:9px 0;font-size:calc(12px * var(--dashboard-text-scale,1));line-height:1.4}
 .shell.mobile #expenseFitCanvas .expense-chart-widget{margin:10px 0 0;min-width:0}
 .shell.mobile #expenseFitCanvas .expense-vertical{height:180px}
 .shell.mobile #expenseFitCanvas .expense-column-scroll{touch-action:pan-x pan-y}
@@ -1721,7 +1721,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .warranty-fit-canvas .warranty-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .warranty-fit-canvas .warranty-record .actions button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .shell.mobile .warranty-fit-canvas .warranty-record-grid{gap:6px}
-.shell.mobile .warranty-fit-canvas .warranty-detail{font-size:11px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px}
+.shell.mobile .warranty-fit-canvas .warranty-detail{font-size:calc(11px * var(--dashboard-text-scale,1));grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px}
 .shell.mobile .warranty-fit-canvas .warranty-record-head{display:block}
 
 /* Rev.104 — read-only service estimate, automatically fitted to one screen. */
@@ -1741,8 +1741,8 @@ body.car-fullscreen-lock{overflow:hidden}
 .service-estimate-row>:last-child{text-align:end}
 .service-estimate-head{font-weight:700;background:#8882}
 .service-estimate-total{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;flex-wrap:wrap;border-radius:6px}
-.shell.mobile .service-estimate-row{padding:6px 5px;gap:4px;font-size:11px}
-.shell.mobile .service-estimate-total{font-size:16px}
+.shell.mobile .service-estimate-row{padding:6px 5px;gap:4px;font-size:calc(11px * var(--dashboard-text-scale,1))}
+.shell.mobile .service-estimate-total{font-size:calc(16px * var(--dashboard-text-scale,1))}
 /* Rev.139 — fixed service estimate frame, independent of selected service interval. */
 #demoFrame #serviceEstimateFitCanvas{position:absolute;inset:0;width:100%!important;height:100%!important;min-height:0;transform:none!important}
 #demoFrame #serviceEstimateFitCanvas>.service-estimate-panel{display:grid;grid-template-rows:auto auto auto 2.8em minmax(0,1fr) auto auto;gap:var(--dashboard-card-gap,6px);width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
@@ -1807,7 +1807,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .warranty-card-photo[hidden],.warranty-photo-nav[hidden]{display:none!important}
 #demoFrame .warranty-card-photo{position:relative;flex:0 0 auto;width:72px;height:50px;min-width:0;padding:0!important;overflow:hidden;border:1px solid #999;border-radius:5px;background:transparent;cursor:pointer}
 .warranty-card-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.warranty-card-photo-count{position:absolute;bottom:2px;right:2px;min-width:15px;padding:1px 4px;border-radius:4px;background:#222d;color:#fff;font-size:10px;line-height:1.2;text-align:center}
+.warranty-card-photo-count{position:absolute;bottom:2px;right:2px;min-width:15px;padding:1px 4px;border-radius:4px;background:#222d;color:#fff;font-size:calc(10px * var(--dashboard-text-scale,1));line-height:1.2;text-align:center}
 .warranty-photo-nav{display:flex;align-items:center;justify-content:center;gap:16px}
 .shell.mobile #demoFrame .warranty-card-photo{width:54px;height:42px}
 
@@ -1846,7 +1846,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell.mobile .charge-auto-grid,.shell.tablet.pad-portrait .charge-auto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shell.mobile .charge-edit-grid,.shell.mobile #chargeConfirmPopup .charge-edit-grid,.shell.tablet.pad-portrait .charge-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shell.mobile .charge-record-actions button{flex:1 1 100%}
-.shell.mobile .charge-record-cost strong{font-size:16px}
+.shell.mobile .charge-record-cost strong{font-size:calc(16px * var(--dashboard-text-scale,1))}
 .charge-history .tablewrap{overflow-x:auto}
 
 /* Rev.110 — compact, single-screen charge confirmation without a separate fee field. */
@@ -1873,8 +1873,8 @@ body.car-fullscreen-lock{overflow:hidden}
 #chargeConfirmPopup .charge-record-actions{flex-wrap:nowrap;gap:8px}
 #chargeConfirmPopup .charge-record-actions button{flex:1 1 0;min-width:0;min-height:36px;padding:6px 8px}
 .shell.mobile #chargeConfirmPopup .charge-edit-grid,.shell.tablet.pad-portrait #chargeConfirmPopup .charge-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.shell.mobile #chargeConfirmPopup .charge-auto-metric strong{font-size:15px}
-.shell.mobile #chargeConfirmPopup .charge-record-cost strong{font-size:16px}
+.shell.mobile #chargeConfirmPopup .charge-auto-metric strong{font-size:calc(15px * var(--dashboard-text-scale,1))}
+.shell.mobile #chargeConfirmPopup .charge-record-cost strong{font-size:calc(16px * var(--dashboard-text-scale,1))}
 
 /* Rev.111 — independent control drawers, drive simulation. */
 .shell .demo-right-rail{grid-column:3;grid-row:1}
@@ -1923,8 +1923,8 @@ body.car-fullscreen-lock{overflow:hidden}
 .today-popup-card h3,.today-popup-card p{margin:0}
 .today-popup-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .today-popup-kpis>div{min-width:0;border:1px solid #aaa;border-radius:7px;padding:7px;display:grid;gap:2px;text-align:center}
-.today-popup-kpis small{font-size:11px;line-height:1.2}
-.today-popup-kpis strong{font-size:19px;white-space:nowrap;line-height:1.2}
+.today-popup-kpis small{font-size:calc(11px * var(--dashboard-text-scale,1));line-height:1.2}
+.today-popup-kpis strong{font-size:calc(19px * var(--dashboard-text-scale,1));white-space:nowrap;line-height:1.2}
 .today-popup-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}
 #todayResetActions button{width:100%}
 #todayResetConfirm[hidden],#todayResetActions[hidden]{display:none!important}
@@ -2014,40 +2014,40 @@ body.car-fullscreen-lock{overflow:hidden}
 
 #demoFrame #accountAuthPopup.ui-popup-inner{width:min(100%,480px)!important;padding:16px 26px!important;border-radius:12px!important}
 #accountAuthPopup .account-auth-top{position:relative;text-align:center;padding:4px 28px 10px}
-#accountAuthPopup .account-auth-top h2{font-size:22px;line-height:1.25}
-#accountAuthPopup .account-auth-close{position:absolute;right:0;top:0;padding:3px 10px;font-size:20px}
+#accountAuthPopup .account-auth-top h2{font-size:calc(22px * var(--dashboard-text-scale,1));line-height:1.25}
+#accountAuthPopup .account-auth-close{position:absolute;right:0;top:0;padding:3px 10px;font-size:calc(20px * var(--dashboard-text-scale,1))}
 #accountAuthPopup .account-auth-form,#accountAuthPopup .account-auth-providers{display:grid;gap:8px}
-#accountAuthPopup input,#accountAuthPopup .account-auth-form button,#accountAuthPopup .account-auth-providers button{width:100%;height:42px;border:1px solid #bbb;border-radius:7px;padding:8px 12px;font-size:14px}
+#accountAuthPopup input,#accountAuthPopup .account-auth-form button,#accountAuthPopup .account-auth-providers button{width:100%;height:42px;border:1px solid #bbb;border-radius:7px;padding:8px 12px;font-size:calc(14px * var(--dashboard-text-scale,1))}
 #accountAuthPopup .account-auth-form button:not(:disabled){background:var(--dashboard-accent,#286dcc);color:white}
 #accountAuthPopup .account-auth-form button:disabled{opacity:.5;cursor:default}
 #accountAuthPopup .account-auth-providers button{display:flex;align-items:center;justify-content:center;gap:10px}
 #accountAuthPopup .auth-provider-icon{display:grid;place-items:center;width:22px;height:22px}
-#accountAuthPopup .auth-google{font-weight:800;font-size:22px;background:conic-gradient(#4285f4 0 25%,#34a853 25% 45%,#fbbc05 45% 65%,#ea4335 65% 85%,#4285f4 85%);color:transparent;background-clip:text}
-#accountAuthPopup .auth-facebook{display:grid;place-items:center;width:20px;height:20px;background:#1877f2;color:white;border-radius:50%;font-size:20px;font-weight:bold}
+#accountAuthPopup .auth-google{font-weight:800;font-size:calc(22px * var(--dashboard-text-scale,1));background:conic-gradient(#4285f4 0 25%,#34a853 25% 45%,#fbbc05 45% 65%,#ea4335 65% 85%,#4285f4 85%);color:transparent;background-clip:text}
+#accountAuthPopup .auth-facebook{display:grid;place-items:center;width:20px;height:20px;background:#1877f2;color:white;border-radius:50%;font-size:calc(20px * var(--dashboard-text-scale,1));font-weight:bold}
 #accountAuthPopup .auth-ms{display:grid;grid-template-columns:repeat(2,8px);gap:2px}#accountAuthPopup .auth-ms i{height:8px;background:#f25022}#accountAuthPopup .auth-ms i:nth-child(2){background:#7fba00}#accountAuthPopup .auth-ms i:nth-child(3){background:#00a4ef}#accountAuthPopup .auth-ms i:nth-child(4){background:#ffb900}
-#accountAuthPopup .account-auth-link{display:inline-block;border:0!important;background:transparent!important;text-decoration:underline;padding:5px;color:inherit;font-size:13px}
+#accountAuthPopup .account-auth-link{display:inline-block;border:0!important;background:transparent!important;text-decoration:underline;padding:5px;color:inherit;font-size:calc(13px * var(--dashboard-text-scale,1))}
 #accountAuthBody{text-align:center}
-#accountAuthPopup .account-auth-divider{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+#accountAuthPopup .account-auth-divider{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:calc(13px * var(--dashboard-text-scale,1))}
 #accountAuthPopup .account-auth-divider:before,#accountAuthPopup .account-auth-divider:after{content:'';height:1px;background:#aaa;opacity:.45;flex:1}
-#accountAuthPopup .account-auth-footer{margin-top:12px;font-size:13px}
-#accountAuthPopup .account-auth-demo{display:block;font-size:10px;margin-top:3px}
-.cloud-benefits{min-width:0;display:grid;gap:8px;margin:6px 0}.cloud-benefits ul{display:grid;gap:8px;list-style:none;padding:0;margin:0}.cloud-benefits li{display:flex;align-items:center;gap:8px;min-width:0;font-size:calc(13px * var(--dashboard-text-scale,1));line-height:1.4}.cloud-benefits li>span:last-child{min-width:0}.cloud-benefit-check{flex:0 0 auto;color:#269451;font-weight:700;font-size:17px}.cloud-annual-saving{font-size:calc(12px * var(--dashboard-text-scale,1));font-weight:600;margin:4px 0}
+#accountAuthPopup .account-auth-footer{margin-top:12px;font-size:calc(13px * var(--dashboard-text-scale,1))}
+#accountAuthPopup .account-auth-demo{display:block;font-size:calc(10px * var(--dashboard-text-scale,1));margin-top:3px}
+.cloud-benefits{min-width:0;display:grid;gap:8px;margin:6px 0}.cloud-benefits ul{display:grid;gap:8px;list-style:none;padding:0;margin:0}.cloud-benefits li{display:flex;align-items:center;gap:8px;min-width:0;font-size:calc(13px * var(--dashboard-text-scale,1));line-height:1.4}.cloud-benefits li>span:last-child{min-width:0}.cloud-benefit-check{flex:0 0 auto;color:#269451;font-weight:700;font-size:calc(17px * var(--dashboard-text-scale,1))}.cloud-annual-saving{font-size:calc(12px * var(--dashboard-text-scale,1));font-weight:600;margin:4px 0}
 
 #demoFrame .license-pro-layout>.demo-section{display:flex;flex-direction:column;gap:9px;min-width:0}
 #demoFrame .license-pro-layout>.demo-section>h3{font-size:calc(16px * var(--dashboard-text-scale,1));margin:0}
-.license-eyebrow{font-size:10px;letter-spacing:1.1px;opacity:.65;font-weight:650}
+.license-eyebrow{font-size:calc(10px * var(--dashboard-text-scale,1));letter-spacing:1.1px;opacity:.65;font-weight:650}
 .license-status-head,.license-price-head{display:flex;align-items:center;gap:10px;min-width:0}
 .license-status-head>div,.license-price-head>div:first-child{flex:1;min-width:0}
 .license-status-head h2,.license-price-head h2{font-size:calc(20px * var(--dashboard-text-scale,1));line-height:1.2}
 .license-symbol{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid currentColor;border-radius:10px;color:#248d57}
-.license-state{border:1px solid currentColor;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}.license-state.active{color:#248d57}.license-state.trial{color:#3378c7}.license-state.expired{color:#c26725}
+.license-state{border:1px solid currentColor;border-radius:30px;padding:4px 9px;font-size:calc(11px * var(--dashboard-text-scale,1));font-weight:700;white-space:nowrap}.license-state.active{color:#248d57}.license-state.trial{color:#3378c7}.license-state.expired{color:#c26725}
 .license-period,.license-cloud-note{display:grid;gap:4px;border:1px solid #8886;border-radius:8px;padding:10px}
 .license-period-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.license-period progress{width:100%;height:10px;accent-color:#3378c7}
 .license-details,.license-features{display:grid;gap:5px;min-width:0}.license-detail-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #8883;font-size:calc(12px * var(--dashboard-text-scale,1))}.license-detail-row>span,.license-detail-row>strong{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .license-price{text-align:right;white-space:nowrap}.license-price strong{display:block;font-size:calc(30px * var(--dashboard-text-scale,1));line-height:1.1}.license-price small{display:block}
 .license-features ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.license-features li{display:flex;align-items:center;gap:7px;font-size:calc(13px * var(--dashboard-text-scale,1));min-width:0}.license-features li svg,.license-activated svg{flex:none;color:#248d57}.license-features li span{min-width:0}
 .license-management,.license-checkout{margin-top:auto;display:grid;gap:6px}.license-checkout{text-align:center}.license-buy,.license-activated{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:10px;border-radius:8px;font-weight:700}.license-buy{background:#286dcc!important;border-color:#286dcc!important;color:white!important}.license-activated{border:1px solid #248d57;color:#248d57}
-.license-demo-controls{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;opacity:.8}.license-demo-controls button{padding:3px 8px!important;font-size:10px}
+.license-demo-controls{display:flex;align-items:center;justify-content:center;gap:5px;font-size:calc(10px * var(--dashboard-text-scale,1));opacity:.8}.license-demo-controls button{padding:3px 8px!important;font-size:calc(10px * var(--dashboard-text-scale,1))}
 .license-pro-layout .license-cloud-note small,.license-pro-layout .license-period small{line-height:1.3}
 
 .shell:not(.mobile):not(.admin) .mc-canvas{position:absolute;top:0;left:0;transform-origin:top left;min-height:var(--settings-fit-height,0px);width:100%}
@@ -2056,19 +2056,19 @@ body.car-fullscreen-lock{overflow:hidden}
 .mc-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--dashboard-card-gap,8px);flex:1;min-width:0}
 #demoFrame .mc-layout>.demo-section{margin:0;padding:14px;min-width:0;display:flex;flex-direction:column;gap:10px}
 .mc-player-head,.mc-queue-head,.mc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.mc-player-head>span:first-child{font-size:11px;font-weight:700;letter-spacing:1px;opacity:.7}
-.mc-source-label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600}.mc-source-label svg{width:20px;height:20px}
+.mc-player-head>span:first-child{font-size:calc(11px * var(--dashboard-text-scale,1));font-weight:700;letter-spacing:1px;opacity:.7}
+.mc-source-label{display:flex;align-items:center;gap:5px;font-size:calc(12px * var(--dashboard-text-scale,1));font-weight:600}.mc-source-label svg{width:20px;height:20px}
 .mc-hero{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;text-align:center}
 .mc-art{width:min(48%,235px);aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#1e303f,#59768d);color:#fff;padding:16px}
 .mc-art[data-source=spotify]{background:linear-gradient(145deg,#102c24,#26946c)}.mc-art[data-source=youtube],.mc-art[data-source=ytmusic]{background:linear-gradient(145deg,#45242d,#a74e55)}.mc-art[data-source=local]{background:linear-gradient(145deg,#39344b,#76688c)}
 .mc-art svg{width:100%;height:100%;opacity:.9}
-.mc-meta{max-width:100%;min-width:0}.mc-meta h2,.mc-meta p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc-meta h2{font-size:calc(24px * var(--dashboard-text-scale,1))}.mc-meta p{font-size:13px;opacity:.8}.mc-meta small{font-size:11px}
+.mc-meta{max-width:100%;min-width:0}.mc-meta h2,.mc-meta p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc-meta h2{font-size:calc(24px * var(--dashboard-text-scale,1))}.mc-meta p{font-size:calc(13px * var(--dashboard-text-scale,1));opacity:.8}.mc-meta small{font-size:calc(11px * var(--dashboard-text-scale,1))}
 .mc-player .media-seek{margin-top:auto;width:100%}.mc-player .media-seek input{width:100%;accent-color:#2871d6}
 .mc-player .media-transport{gap:24px;padding:6px 0}.mc-player .media-action{width:46px;height:46px;display:grid;place-items:center}.mc-player .media-main-play{width:66px;height:66px;border-radius:50%;background:#2871d6!important;border-color:#2871d6!important;color:white!important}.mc-player .media-action svg{width:25px;height:25px}.mc-player .media-main-play svg{width:32px;height:32px}
-.mc-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mc-source{display:flex;align-items:center;text-align:left;gap:8px;min-width:0;padding:7px!important;border-radius:8px}.mc-source>span:nth-child(2){flex:1;min-width:0}.mc-source strong,.mc-source small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc-source strong{font-size:12px}.mc-source small{font-size:10px}.mc-source.selected{border:2px solid #2871d6!important;padding:6px!important}.mc-source>svg{width:14px;height:14px;color:#2871d6;flex:none}
+.mc-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mc-source{display:flex;align-items:center;text-align:left;gap:8px;min-width:0;padding:7px!important;border-radius:8px}.mc-source>span:nth-child(2){flex:1;min-width:0}.mc-source strong,.mc-source small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc-source strong{font-size:calc(12px * var(--dashboard-text-scale,1))}.mc-source small{font-size:calc(10px * var(--dashboard-text-scale,1))}.mc-source.selected{border:2px solid #2871d6!important;padding:6px!important}.mc-source>svg{width:14px;height:14px;color:#2871d6;flex:none}
 .mc-source-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:#617080;color:#fff;flex:none}.mc-source-icon svg{width:23px;height:23px}.mc-source-icon[data-source=spotify]{background:#16834b}.mc-source-icon[data-source=youtube],.mc-source-icon[data-source=ytmusic]{background:#c62b32}.mc-source-icon[data-source=bluetooth]{background:#286dcc}
-.mc-queue-wrap{display:grid;gap:6px;min-width:0;margin-top:5px}.mc-queue-wrap .media-queue-title{display:none}.mc-queue-wrap .media-queue-row{padding:8px;gap:8px;border-radius:7px}.mc-queue-wrap .media-queue-row.current{border-color:#2871d6}.mc-queue-wrap .media-queue-text b{font-size:13px}.mc-queue-wrap .media-thumb{width:38px;flex:none}
-.mc-empty,.mc-empty-queue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;flex:1;min-height:80px}.mc-empty>svg{width:58px;height:58px;opacity:.6}.mc-empty-queue>svg{width:28px;height:28px;opacity:.6}.mc-empty-queue{font-size:12px;opacity:.8}.mc-foot{font-size:10px;opacity:.7;padding:0 2px}
+.mc-queue-wrap{display:grid;gap:6px;min-width:0;margin-top:5px}.mc-queue-wrap .media-queue-title{display:none}.mc-queue-wrap .media-queue-row{padding:8px;gap:8px;border-radius:7px}.mc-queue-wrap .media-queue-row.current{border-color:#2871d6}.mc-queue-wrap .media-queue-text b{font-size:calc(13px * var(--dashboard-text-scale,1))}.mc-queue-wrap .media-thumb{width:38px;flex:none}
+.mc-empty,.mc-empty-queue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;flex:1;min-height:80px}.mc-empty>svg{width:58px;height:58px;opacity:.6}.mc-empty-queue>svg{width:28px;height:28px;opacity:.6}.mc-empty-queue{font-size:calc(12px * var(--dashboard-text-scale,1));opacity:.8}.mc-foot{font-size:calc(10px * var(--dashboard-text-scale,1));opacity:.7;padding:0 2px}
 .shell.mobile .mc-layout,.shell.tablet.pad-portrait .mc-layout{grid-template-columns:1fr}
 
 /* Rev.152: remove empty tab space and align Media with standard content edges. */
@@ -2102,16 +2102,16 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame .navigation-fit-canvas.nav-center{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);align-items:stretch}
 #demoFrame .nav-center>.demo-section:last-child{grid-column:auto;overflow:hidden}
 #demoFrame .nav-center>.demo-section{display:flex;flex-direction:column;gap:10px;padding:12px;min-height:0}
-.nav-kicker{font-size:10px;letter-spacing:1.4px;font-weight:700;opacity:.65}
+.nav-kicker{font-size:calc(10px * var(--dashboard-text-scale,1));letter-spacing:1.4px;font-weight:700;opacity:.65}
 .nav-hero,.nav-results-head{display:flex;align-items:center;gap:12px;justify-content:space-between;min-width:0}
 .nav-hero>div{flex:1;min-width:0}.nav-hero h2,.nav-results-head h2{font-size:calc(20px * var(--dashboard-text-scale,1));line-height:1.2}
 .nav-hero-icon,.nav-result-icon{display:grid;place-items:center;flex:none;border-radius:10px;background:#2871d61a;color:#2871d6;width:48px;height:48px}.nav-hero-icon svg{width:28px;height:28px}
 .nav-search-block{display:grid;gap:7px;border:1px solid #8885;border-radius:8px;padding:10px}.nav-search-block .form{margin:0!important}.nav-search-block label{min-width:0}.nav-search-block input,.nav-search-block select{width:100%;min-width:0}.nav-search-block .actions{margin:0!important}.nav-search-block .actions button{width:100%}
-.nav-primary{display:flex;align-items:center;justify-content:center;gap:8px;background:#2871d6!important;color:#fff!important;border-color:#2871d6!important;min-height:40px;border-radius:7px}.nav-primary svg{width:18px;height:18px}.nav-status{font-size:12px;opacity:.8}.nav-maps{display:grid;gap:5px;margin-top:auto;text-align:center}.nav-maps .near-link{padding:10px;border-radius:7px}.nav-maps small{font-size:10px}
-.nav-count{font-size:13px;font-weight:700;border:1px solid #8886;border-radius:20px;padding:5px 10px;white-space:nowrap}.nav-results-meta{display:flex;justify-content:space-between;border-bottom:1px solid #8885;padding-bottom:8px;font-size:12px;opacity:.75}
-.nav-results-list{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:7px}.nav-result{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid #8885;border-radius:8px;min-width:0}.nav-result-icon{width:34px;height:34px}.nav-result-icon svg{width:20px;height:20px}.nav-result-name{flex:1;min-width:0}.nav-result-name strong,.nav-result-name small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-result-name small{font-size:11px}.nav-result-distance{text-align:right;white-space:nowrap}.nav-result-distance small{display:block}.nav-result .near-link{white-space:nowrap;border-radius:6px}.nav-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:10px}.nav-empty svg{width:54px;height:54px;color:#2871d6;opacity:.65}.nav-disclaimer{display:grid;gap:3px;border-top:1px solid #8885;padding-top:7px;font-size:10px}.nav-disclaimer small{font-size:10px}
+.nav-primary{display:flex;align-items:center;justify-content:center;gap:8px;background:#2871d6!important;color:#fff!important;border-color:#2871d6!important;min-height:40px;border-radius:7px}.nav-primary svg{width:18px;height:18px}.nav-status{font-size:calc(12px * var(--dashboard-text-scale,1));opacity:.8}.nav-maps{display:grid;gap:5px;margin-top:auto;text-align:center}.nav-maps .near-link{padding:10px;border-radius:7px}.nav-maps small{font-size:calc(10px * var(--dashboard-text-scale,1))}
+.nav-count{font-size:calc(13px * var(--dashboard-text-scale,1));font-weight:700;border:1px solid #8886;border-radius:20px;padding:5px 10px;white-space:nowrap}.nav-results-meta{display:flex;justify-content:space-between;border-bottom:1px solid #8885;padding-bottom:8px;font-size:calc(12px * var(--dashboard-text-scale,1));opacity:.75}
+.nav-results-list{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:7px}.nav-result{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid #8885;border-radius:8px;min-width:0}.nav-result-icon{width:34px;height:34px}.nav-result-icon svg{width:20px;height:20px}.nav-result-name{flex:1;min-width:0}.nav-result-name strong,.nav-result-name small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-result-name small{font-size:calc(11px * var(--dashboard-text-scale,1))}.nav-result-distance{text-align:right;white-space:nowrap}.nav-result-distance small{display:block}.nav-result .near-link{white-space:nowrap;border-radius:6px}.nav-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:10px}.nav-empty svg{width:54px;height:54px;color:#2871d6;opacity:.65}.nav-disclaimer{display:grid;gap:3px;border-top:1px solid #8885;padding-top:7px;font-size:calc(10px * var(--dashboard-text-scale,1))}.nav-disclaimer small{font-size:calc(10px * var(--dashboard-text-scale,1))}
 .shell.tablet.pad-portrait #demoFrame .nav-center{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
-#purchaseRegionControls{display:none}#demoDrawer[data-panel="region"] #demoSizeControls>:not(#purchaseRegionControls){display:none!important}#demoDrawer[data-panel="region"] #purchaseRegionControls{display:grid!important;gap:10px}#demoDrawer[data-panel="region"] #demoPhoneControls{display:none!important}#purchaseRegionControls select{width:100%}#purchaseRegionPreview{font-size:12px;line-height:1.6}
+#purchaseRegionControls{display:none}#demoDrawer[data-panel="region"] #demoSizeControls>:not(#purchaseRegionControls){display:none!important}#demoDrawer[data-panel="region"] #purchaseRegionControls{display:grid!important;gap:10px}#demoDrawer[data-panel="region"] #demoPhoneControls{display:none!important}#purchaseRegionControls select{width:100%}#purchaseRegionPreview{font-size:calc(12px * var(--dashboard-text-scale,1));line-height:1.6}
 
 /* Rev.164 — Luxury Gold. Paint-only Home skin; no geometry or typography rules.
    Fixed dark graphite/champagne palette, including when global theme is Light.
@@ -2266,7 +2266,7 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell:not(.mobile):not(.tablet):not(.admin).home-overview #demoFrame .home7 .map-panel .map-area::after,
 .shell:not(.mobile):not(.tablet):not(.admin).home-overview #demoFrame .home7 .app-slot-panel :is(.media-slot,.media-add,.media-content-preview,.media-player-video,.media-album-art,.media-bt-hero)::after{display:none!important;content:none!important}
 .shell:not(.mobile):not(.tablet):not(.admin).home-overview #demoFrame .home7 .app-slot-panel .media-slot{padding:0;gap:5px}
-.home-app-plus{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;font-size:23px;line-height:1;background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important}
+.home-app-plus{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;font-size:calc(23px * var(--dashboard-text-scale,1));line-height:1;background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important}
 .home-app-tiny-icon{width:20px;height:20px;object-fit:contain;flex:none}
 .home-app-preview{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;overflow:auto}
 .home-app-preview-icon,.home-app-picker-icon{display:grid;place-items:center;border-radius:22%;overflow:hidden;flex:none}
@@ -2367,18 +2367,18 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame #autoChargeScreen .ac-right-timed .ac-metric span{font-size:calc(clamp(9px,2.4cqh,16px) * var(--dashboard-text-scale,1));line-height:1.15}
 #demoFrame #autoChargeScreen .ac-right-timed .ac-metric b{font-size:calc(clamp(12px,4.2cqh,30px) * var(--dashboard-text-scale,1));line-height:1.1}
 #demoFrame #autoChargeScreen .ac-timer{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(2px,.8cqh,6px);border:1px solid #bbb;border-radius:6px;padding:4px;font-variant-numeric:tabular-nums}
-#demoFrame #autoChargeScreen .ac-timer-label{font-size:clamp(10px,2.8cqh,18px)}
-#demoFrame #autoChargeScreen .ac-timer-value{font-size:clamp(22px,12cqh,80px);font-weight:700;line-height:1.05;white-space:nowrap}
-#demoFrame #autoChargeScreen .ac-timer-unit{font-size:clamp(8px,2cqh,12px);letter-spacing:.1em}
+#demoFrame #autoChargeScreen .ac-timer-label{font-size:calc(clamp(10px,2.8cqh,18px) * var(--dashboard-text-scale,1))}
+#demoFrame #autoChargeScreen .ac-timer-value{font-size:calc(clamp(22px,12cqh,80px) * var(--dashboard-text-scale,1));font-weight:700;line-height:1.05;white-space:nowrap}
+#demoFrame #autoChargeScreen .ac-timer-unit{font-size:calc(clamp(8px,2cqh,12px) * var(--dashboard-text-scale,1));letter-spacing:.1em}
 #demoFrame #autoChargeScreen .ac-right-complete.ac-right-timed{grid-template-rows:minmax(0,3fr) minmax(0,2fr)}
 #demoFrame #autoChargeScreen .ac-complete-timer{min-height:0;max-width:100%}
 #demoFrame #autoChargeScreen .ac-complete-timer .ac-timer{border:0;padding:0;gap:0}
-#demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-value{font-size:clamp(16px,5cqh,32px)}
-#demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-label{font-size:clamp(8px,1.8cqh,12px)}
+#demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-value{font-size:calc(clamp(16px,5cqh,32px) * var(--dashboard-text-scale,1))}
+#demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-label{font-size:calc(clamp(8px,1.8cqh,12px) * var(--dashboard-text-scale,1))}
 #demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-unit{display:none}
 #demoFrame #autoChargeScreen .ac-right-complete .ac-complete-message .line-icon{width:clamp(12px,4cqh,26px);height:clamp(12px,4cqh,26px)}
-#demoFrame #autoChargeScreen .ac-right-complete .ac-complete-message strong{font-size:clamp(12px,3.6cqh,24px)}
-#demoFrame #autoChargeScreen .ac-right-complete .ac-complete-message p{font-size:clamp(9px,2.2cqh,13px)}
+#demoFrame #autoChargeScreen .ac-right-complete .ac-complete-message strong{font-size:calc(clamp(12px,3.6cqh,24px) * var(--dashboard-text-scale,1))}
+#demoFrame #autoChargeScreen .ac-right-complete .ac-complete-message p{font-size:calc(clamp(9px,2.2cqh,13px) * var(--dashboard-text-scale,1))}
 
 /* Rev.183 — unread counter survives popup dismissal and reload. */
 #notificationBadge{top:0;right:0;min-width:15px;width:max-content;padding:0 3px;white-space:nowrap;font-weight:700}
@@ -2477,10 +2477,10 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell.mobile.battery-page #bhFitCanvas:has(.bh-cell-two-side),.shell.tablet.pad-portrait.battery-page #bhFitCanvas:has(.bh-cell-two-side){position:relative;height:auto!important;transform:none!important}
 .shell.mobile.battery-page #bhFitCanvas>.bh-cell-two-side,.shell.tablet.pad-portrait.battery-page #bhFitCanvas>.bh-cell-two-side{height:auto;min-height:0}
 /* Rev.190 — adaptive elapsed clock and charging popup bolt glow. */
-#demoFrame #autoChargeScreen .ac-timer-value{display:flex;align-items:baseline;justify-content:center;max-width:100%;font-size:clamp(20px,min(11cqh,6.8cqw),80px);font-variant-numeric:tabular-nums}
-#demoFrame #autoChargeScreen .ac-timer-value.ac-has-hours{font-size:clamp(17px,min(10cqh,5cqw),72px)}
+#demoFrame #autoChargeScreen .ac-timer-value{display:flex;align-items:baseline;justify-content:center;max-width:100%;font-size:calc(clamp(20px,min(11cqh,6.8cqw),80px) * var(--dashboard-text-scale,1));font-variant-numeric:tabular-nums}
+#demoFrame #autoChargeScreen .ac-timer-value.ac-has-hours{font-size:calc(clamp(17px,min(10cqh,5cqw),72px) * var(--dashboard-text-scale,1))}
 #demoFrame #autoChargeScreen .ac-timer-ms{font-size:1em;font-weight:inherit;min-width:0}
-#demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-value{font-size:clamp(14px,4.8cqh,32px)}
+#demoFrame #autoChargeScreen .ac-complete-timer .ac-timer-value{font-size:calc(clamp(14px,4.8cqh,32px) * var(--dashboard-text-scale,1))}
 #demoFrame #autoChargeScreen .ac-ring-charging circle:nth-child(2){stroke:#18a36d!important}
 #demoFrame #autoChargeScreen .ac-charging-bolt{animation:socChargeBoltGlow 1.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#demoFrame #autoChargeScreen .ac-charging-bolt{animation:none;opacity:1;filter:none}}
@@ -3224,7 +3224,16 @@ body.car-fullscreen-lock{overflow:hidden}
 #demoFrame[data-skin="luxury gold"] .bh12-history .bh12-date{border-bottom-color:var(--lg-edge)}
 /* Keep shared gold styling on mobile's unified Settings headings as well. */
 #demoFrame[data-skin="luxury gold"] .mobile-settings-heading{color:var(--lg-data-ink)}
-</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.246</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="ตั้งค่าขนาดจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Display</span></button><button id="demoDriveToggle" onclick="openDemoDriving()" aria-controls="demoDrawer" aria-expanded="false" title="จำลองการขับรถ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0M12 12l4-4M7 16h10"/></svg><span>Drive</span></button><button id="demoRegionToggle" onclick="openDemoRegion()" aria-controls="demoDrawer" aria-expanded="false" title="จำลองประเทศที่ซื้อ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Region</span></button><button id="demoCalibrationToggle" onclick="openDemoCalibration()" aria-controls="demoDrawer" aria-expanded="false" title="ปรับเทียบขนาดจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5-13 13zM9 10l2 2m2-6 2 2m-10 6 2 2"/></svg><span>Calibrate</span></button><button id="demoRightToggle" onclick="openDemoCharging()" aria-controls="demoRightDrawer" aria-expanded="false" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button id="demoAlertToggle" onclick="openDemoNotice()" aria-controls="demoRightDrawer" aria-expanded="false" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong id="demoDrawerTitle">Display Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
+/* Rev.247 — one 10-point typography step in app content; top/bottom bars retain previous sizes. */
+#demoFrame>:is(#top,#nav,.phone-status,.phone-gesture){--dashboard-text-scale:var(--dashboard-bar-text-scale,1);font-size:calc(14px * var(--dashboard-bar-text-scale,1))}
+#demoFrame .expense-column-track{background:none!important;border-bottom:0!important}
+#demoFrame :is(.bh-line,.bh-gauge svg,.mono-soc svg,.hero-speed svg,.ac-ring,.ac-chart svg) text[font-size="9"]{font-size:calc(9px * var(--dashboard-text-scale,1))}
+#demoFrame :is(.bh-line,.bh-gauge svg,.mono-soc svg,.hero-speed svg,.ac-ring,.ac-chart svg) text[font-size="10"]{font-size:calc(10px * var(--dashboard-text-scale,1))}
+#demoFrame :is(.bh-line,.bh-gauge svg,.mono-soc svg,.hero-speed svg,.ac-ring,.ac-chart svg) text[font-size="11"]{font-size:calc(11px * var(--dashboard-text-scale,1))}
+#demoFrame :is(.bh-line,.bh-gauge svg,.mono-soc svg,.hero-speed svg,.ac-ring,.ac-chart svg) text[font-size="23"]{font-size:calc(23px * var(--dashboard-text-scale,1))}
+#demoFrame :is(.bh-line,.bh-gauge svg,.mono-soc svg,.hero-speed svg,.ac-ring,.ac-chart svg) text[font-size="25"]{font-size:calc(25px * var(--dashboard-text-scale,1))}
+#demoFrame :is(.bh-line,.bh-gauge svg,.mono-soc svg,.hero-speed svg,.ac-ring,.ac-chart svg) text[font-size="27"]{font-size:calc(27px * var(--dashboard-text-scale,1))}
+</style></head><body><div class="shell" id="shell"><div class="toolbar"><div><h1>SMART DASHBOARD / Monochrome Real UI Rev.247</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="ตั้งค่าขนาดจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Display</span></button><button id="demoDriveToggle" onclick="openDemoDriving()" aria-controls="demoDrawer" aria-expanded="false" title="จำลองการขับรถ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0M12 12l4-4M7 16h10"/></svg><span>Drive</span></button><button id="demoRegionToggle" onclick="openDemoRegion()" aria-controls="demoDrawer" aria-expanded="false" title="จำลองประเทศที่ซื้อ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Region</span></button><button id="demoCalibrationToggle" onclick="openDemoCalibration()" aria-controls="demoDrawer" aria-expanded="false" title="ปรับเทียบขนาดจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5-13 13zM9 10l2 2m2-6 2 2m-10 6 2 2"/></svg><span>Calibrate</span></button><button id="demoRightToggle" onclick="openDemoCharging()" aria-controls="demoRightDrawer" aria-expanded="false" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button id="demoAlertToggle" onclick="openDemoNotice()" aria-controls="demoRightDrawer" aria-expanded="false" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong id="demoDrawerTitle">Display Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
 <div class="demo-size-head"><strong>จำลองขนาดจอรถ</strong><span id="demoSizeStatus" aria-live="polite"></span><span id="demoOuterStatus"></span></div>
 <div class="demo-size-row"><label>กว้าง (ซม.)<input id="demoWidthCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('width')"></label><label>สูง (ซม.)<input id="demoHeightCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('height')"></label><label><input id="demoLock" type="checkbox" checked onchange="setDemoLock(this.checked)">ล็อกสัดส่วน</label><button id="htRealPreset" onclick="setDemoPreset('ht-real')">HYPTEC HT – Real Size</button><small>จอ 32 × 18 ซม. · กรอบ 34 × 20 ซม. · 16:9</small><button onclick="setDemoPreset('ht')">HT (ค่าเดิมโดยประมาณ)</button><button onclick="setDemoPreset('reference')">1920 × 976</button><button onclick="fitDemoFrame()">พอดีจอ</button></div>
 <div class="demo-size-row"><label for="demoSizeSlider">ย่อ / ขยาย</label><input id="demoSizeSlider" type="range" min="480" max="2560" step="1" oninput="resizeDemoWidth(Number(this.value))"><span id="demoPixelLabel"></span><label><input id="demoBezelToggle" type="checkbox" checked onchange="setDemoBezel(this.checked)">กรอบจอรถ</label></div>
@@ -4324,14 +4333,14 @@ function dashboardWallpaperChoices(){return '<h3>ภาพพื้นหลั�
 function themeModeIcon(kind){const paths={Light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',Dark:'<path d="M20.5 14.3A9 9 0 0 1 9.7 3.5a9 9 0 1 0 10.8 10.8Z"/>',Auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>'};return '<svg class="theme-mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[kind]+'</svg>'}
 function dashboardThemePage(){const themes=dashboardThemes.map(t=>'<button type="button" class="appearance-choice '+(demo.theme===t?'chosen':'')+'" data-theme-choice="'+t+'" aria-pressed="'+(demo.theme===t)+'" title="'+t+'" aria-label="'+t+'" onclick="setDashboardTheme(\''+t+'\')">'+themeModeIcon(t)+'</button>').join('');const colors=dashboardThemeColors.map(c=>'<button type="button" class="appearance-accent '+(demo.themeColor===c?'chosen':'')+'" data-accent-choice="'+c+'" aria-pressed="'+(demo.themeColor===c)+'" title="'+c+'" aria-label="'+c+'" onclick="setDashboardThemeColor(\''+c+'\')"><span class="appearance-swatch" style="--swatch:'+dashboardAccentPalette[c]+'"><svg class="accent-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span></button>').join('');return panel('ธีม / Theme','<div class="appearance-compact-row"><div class="appearance-choice-grid">'+themes+'</div><h3>Theme color</h3><div class="appearance-accent-grid">'+colors+'</div></div>'+dashboardSkinChoices()+dashboardWallpaperChoices()+'<small>เปลี่ยนธีมทันที · บันทึกไว้ในเบราว์เซอร์นี้</small>')}
 if(dashboardDarkPreference?.addEventListener)dashboardDarkPreference.addEventListener('change',applyDashboardTheme);
-let textScale=100;
-function normalizeTextScale(value){const n=Number(value);return Number.isFinite(n)&&n>=90&&n<=130&&n%10===0?n:100}
-function nextTextScale(current,delta){return Math.max(90,Math.min(130,normalizeTextScale(current)+delta))}
-function textScaleControls(){return '<div class="text-scale-setting"><strong id="textScaleTitle">ขนาดข้อความ / Text size</strong><div class="text-scale-buttons" role="group" aria-labelledby="textScaleTitle"><button type="button" id="textScaleMinus" aria-label="ลดขนาดข้อความ" onclick="changeTextScale(-10)" '+(textScale<=90?'disabled':'')+'>A−</button><output id="textScaleValue" aria-live="polite">'+textScale+'%</output><button type="button" id="textScalePlus" aria-label="เพิ่มขนาดข้อความ" onclick="changeTextScale(10)" '+(textScale>=130?'disabled':'')+'>A+</button><button type="button" onclick="setTextScale(100)">คืนค่า</button></div></div>'}
-function applyTextScale(){const frame=$('demoFrame');if(frame)frame.style.setProperty('--dashboard-text-scale',mode==='car'?String(textScale/100):'1')}
-function setTextScale(value){textScale=normalizeTextScale(value);try{localStorage.setItem('smart-dashboard-car-text-scale-v1',String(textScale))}catch(e){}applyTextScale();fitCardText();if($('textScaleValue'))$('textScaleValue').textContent=textScale+'%';if($('textScaleMinus'))$('textScaleMinus').disabled=textScale<=90;if($('textScalePlus'))$('textScalePlus').disabled=textScale>=130;if(page==='Settings'&&sub==='การแสดงผล')fitDisplayPage()}
+let textScale=110,barTextScale=100;
+function normalizeTextScale(value){const n=Number(value);return Number.isFinite(n)&&n>=90&&n<=140&&n%10===0?n:110}
+function nextTextScale(current,delta){return Math.max(90,Math.min(140,normalizeTextScale(current)+delta))}
+function textScaleControls(){return '<div class="text-scale-setting"><strong id="textScaleTitle">ขนาดข้อความ / Text size</strong><div class="text-scale-buttons" role="group" aria-labelledby="textScaleTitle"><button type="button" id="textScaleMinus" aria-label="ลดขนาดข้อความ" onclick="changeTextScale(-10)" '+(textScale<=90?'disabled':'')+'>A−</button><output id="textScaleValue" aria-live="polite">'+textScale+'%</output><button type="button" id="textScalePlus" aria-label="เพิ่มขนาดข้อความ" onclick="changeTextScale(10)" '+(textScale>=140?'disabled':'')+'>A+</button><button type="button" onclick="setTextScale(110)">คืนค่า</button></div></div>'}
+function applyTextScale(){const frame=$('demoFrame');if(frame){frame.style.setProperty('--dashboard-text-scale',mode==='car'?String(textScale/100):mode==='mobile'||mode==='tablet'?'1.1':'1');frame.style.setProperty('--dashboard-bar-text-scale',mode==='car'?String(barTextScale/100):'1')}}
+function setTextScale(value){textScale=normalizeTextScale(value);try{localStorage.setItem('smart-dashboard-car-text-scale-v2',String(textScale))}catch(e){}applyTextScale();fitCardText();if($('textScaleValue'))$('textScaleValue').textContent=textScale+'%';if($('textScaleMinus'))$('textScaleMinus').disabled=textScale<=90;if($('textScalePlus'))$('textScalePlus').disabled=textScale>=140;if(page==='Settings'&&sub==='การแสดงผล')fitDisplayPage()}
 function changeTextScale(delta){setTextScale(nextTextScale(textScale,delta))}
-try{textScale=normalizeTextScale(localStorage.getItem('smart-dashboard-car-text-scale-v1'))}catch(e){}
+try{const old=Number(localStorage.getItem('smart-dashboard-car-text-scale-v1'));barTextScale=old>=90&&old<=130&&old%10===0?old:100;const saved=localStorage.getItem('smart-dashboard-car-text-scale-v2');textScale=saved===null?barTextScale+10:normalizeTextScale(saved)}catch(e){}
 function saveDisplaySettings(){
  if($('weatherPosition'))setWeatherPosition(input('weatherPosition'));
  for(const k of ['resolution','bottomMenu'])if($(k))demo[k]=input(k);
