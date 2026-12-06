@@ -5892,7 +5892,7 @@ function clockSettingsPanel(){
 
 function topBarVisibilityPanel(){
  const rows=[['weather','สภาพอากาศ'],['air','PM2.5'],...(mode==='car'?[['ratio','สัดส่วนหน้าจอ / Layout']]:[]),['notifications','ไอคอนแจ้งเตือน'],['aiStatus','แสดงไอคอน AI Assistant บน Top Bar'],...(mode==='car'?[['themeToggle','ไอคอน Dark / Light / Auto']]:[]),['settings','ไอคอนตั้งค่า']];
- return panel('ไอคอนบน Top Bar','<div class="topbar-visibility-grid">'+rows.map(([key,label])=>'<label class="topbar-visibility-item"><span>'+esc(label)+'</span><input type="checkbox" role="switch" aria-label="'+esc(label)+'" '+(topBarVisible(key)?'checked':'')+' onchange="setTopBarVisibility(\''+key+'\',this.checked)"></label>').join('')+'</div>'+clockSettingsPanel()+'<small>แสดงผลทันทีและจำค่าอัตโนมัติ</small><small>'+(mode==='car'||mode==='mobile'?'เมื่อซ่อนไอคอนตั้งค่า ให้แตะชื่อรถหรือโลโก้เพื่อเปิดตั้งค่า':'เมื่อซ่อนไอคอนตั้งค่า ให้ใช้เมนูตั้งค่าด้านล่าง')+'</small><small>การแจ้งเตือนสำคัญและสถานะชาร์จยังทำงานตามเดิม</small>');
+ return panel('ไอคอนบน Top Bar','<div class="topbar-visibility-grid">'+rows.map(([key,label])=>'<label class="topbar-visibility-item"><span>'+esc(label)+'</span><input type="checkbox" role="switch" aria-label="'+esc(label)+'" '+(topBarVisible(key)?'checked':'')+' onchange="setTopBarVisibility(\''+key+'\',this.checked)"></label>').join('')+'</div>'+clockSettingsPanel());
 }
 
 const weatherPositionKey='smart-dashboard-weather-position-v1';
