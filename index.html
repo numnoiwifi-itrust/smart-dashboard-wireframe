@@ -5632,7 +5632,7 @@ function clockSettingsPanel(){
 }
 
 function topBarVisibilityPanel(){
- const rows=[['weather','สภาพอากาศ'],['air','PM2.5'],...(mode==='car'?[['ratio','สัดส่วนหน้าจอ / Layout']]:[]),['notifications','ไอคอนแจ้งเตือน'],['aiStatus','แสดงไอคอน AI Assistant บน Top Bar'],...(mode==='car'?[['themeToggle','ไอคอน Light / Dark']]:[]),['settings','ไอคอนตั้งค่า']];
+ const rows=[['weather','สภาพอากาศ'],['air','PM2.5'],...(mode==='car'?[['ratio','สัดส่วนหน้าจอ / Layout']]:[]),['notifications','ไอคอนแจ้งเตือน'],['aiStatus','แสดงไอคอน AI Assistant บน Top Bar'],...(mode==='car'?[['themeToggle','ไอคอน Dark / Light / Auto']]:[]),['settings','ไอคอนตั้งค่า']];
  return panel('ไอคอนบน Top Bar','<div class="topbar-visibility-grid">'+rows.map(([key,label])=>'<label class="topbar-visibility-item"><span>'+esc(label)+'</span><input type="checkbox" role="switch" aria-label="'+esc(label)+'" '+(topBarVisible(key)?'checked':'')+' onchange="setTopBarVisibility(\''+key+'\',this.checked)"></label>').join('')+'</div>'+clockSettingsPanel()+'<small>แสดงผลทันทีและจำค่าอัตโนมัติ</small><small>'+(mode==='car'||mode==='mobile'?'เมื่อซ่อนไอคอนตั้งค่า ให้แตะชื่อรถหรือโลโก้เพื่อเปิดตั้งค่า':'เมื่อซ่อนไอคอนตั้งค่า ให้ใช้เมนูตั้งค่าด้านล่าง')+'</small><small>การแจ้งเตือนสำคัญและสถานะชาร์จยังทำงานตามเดิม</small>');
 }
 
@@ -6481,12 +6481,12 @@ function refreshWeather(){
  },err=>{if(seq!==weatherState.seq)return;weatherState.status=weatherState.weatherStatus=weatherState.airStatus=err.code===1?'denied':'error';if(err.code===1){weatherEnabled=false;weatherState.data=null;weatherState.air=null;try{localStorage.removeItem(weatherPrefKey)}catch(e){}}refreshWeatherUI()},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
 }
  
-/* Rev.336 — quick Light/Dark switch, using existing appearance state and persistence. */
-function dashboardThemeToggleIcon(){const dark=effectiveDashboardTheme()==='Dark';return '<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>':'<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>')+'</svg>'}
-function dashboardThemeToggleLabel(){return effectiveDashboardTheme()==='Dark'?'Switch to Light mode':'Switch to Dark mode'}
+/* Quick Dark / Light / Auto cycle, with active-mode icon and Auto A indicator. */
+function dashboardThemeToggleIcon(){const dark=effectiveDashboardTheme()==='Dark',auto=demo.theme==='Auto'&&demo.skin!=='Luxury Gold';const shape=dark?'<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';return '<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(auto?'<g transform="translate(0.5 0.5) scale(0.74)">'+shape+'</g><path d="M15 22l3.5-8 3.5 8M16.4 19h4.2" stroke-width="1.8"/>':shape)+'</svg>'}
+function dashboardThemeToggleLabel(){const current=demo.skin==='Luxury Gold'?'Dark':demo.theme;const next={Dark:'Light',Light:'Auto',Auto:'Dark'}[current]||'Dark';return current+' mode · Switch to '+next+' mode'}
 function dashboardThemeToggleButton(){const label=dashboardThemeToggleLabel();return '<button type="button" id="dashboardThemeToggle" class="mono-top-icon" title="'+label+'" aria-label="'+label+'" onclick="toggleDashboardThemeQuick()">'+dashboardThemeToggleIcon()+'</button>'}
 function syncDashboardThemeToggle(){const el=$('dashboardThemeToggle');if(!el)return;const label=dashboardThemeToggleLabel();el.innerHTML=dashboardThemeToggleIcon();el.title=label;el.setAttribute('aria-label',label)}
-function toggleDashboardThemeQuick(){if(demo.skin==='Luxury Gold')return;setDashboardTheme(effectiveDashboardTheme()==='Dark'?'Light':'Dark')}
+function toggleDashboardThemeQuick(){if(demo.skin==='Luxury Gold')return;setDashboardTheme(({Dark:'Light',Light:'Auto',Auto:'Dark'})[demo.theme]||'Dark')}
 
 function monoTop(){
  if(mode==='admin')return '<b>ADMIN / CONTROL PANEL</b>';
