@@ -1,4 +1,4 @@
-# Dash X — Home Theme Geometry Standard v1.0
+# Dash X — Home Theme Geometry Standard v1.0 (DX-HOME-UI-V1.0)
 Source: index.html, Rev.329. Design contract only; does not change existing layout.
 
 ## Reference coordinate system
@@ -33,3 +33,5 @@ Other supported ratios follow the same formula: available width = content width 
 - Smartphone uses separate responsive layout; never squeeze the car geometry into portrait.
 - Existing responsive resize and template selection stay functional.
 - Visual QA required on all eight themes, both light and dark, and each layout. This document records source-derived design targets, not browser-measured screenshot coordinates.
+
+Companion standard: [DX-THEME-UI-V1.0 — Theme Graphic Design Standard](theme-graphic-design-v1.md).
