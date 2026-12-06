@@ -147,6 +147,17 @@ Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐา�
 - Source syntax and isolated tests passed for physical location, missing location, online location, outside time window and all-day event. Actual OAuth authorization, calendar retrieval and browser/Android Box acceptance remain untested.
 - Source commit: [Rev.363](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/9dc7ade7677657ed0e7724122a73c84cbdf82101).
 
+## 10. Google Account Integration — Rev.364
+
+- Settings → บัญชีและ Cloud: ปุ่ม “+ เพิ่มบัญชี Google” เป็นจุดเริ่มต้นเดียวสำหรับเชื่อมบัญชีบริการ Google ใน Wireframe; เลือกบัญชีผ่าน Google Identity Services และอ่านข้อมูลบัญชีด้วย OpenID Connect userinfo. ไม่ใช่ระบบล็อกอิน Cloud/สมาชิกจริง ซึ่งยังต้องมี backend ยืนยันตัวตนและจัดการ session.
+- ขอสิทธิ์ข้อมูลบัญชี (openid, email) ก่อน; Google Calendar อ่านอย่างเดียวเป็นสวิตช์แยก ขอสิทธิ์เมื่อเปิด และตรวจ sub จาก userinfo ให้ตรงกับบัญชีที่เพิ่มก่อนอ่านปฏิทิน. ปิดสวิตช์จะหยุดใช้ Calendar ใน DASH X และล้างข้อมูลนัดหมายในหน่วยความจำ; การเพิกถอนสิทธิ์ที่ Google ทำเมื่อยกเลิกบัญชี (หรือผ่านการตั้งค่าบัญชี Google). ไม่อ้างว่าปิดสวิตช์เพิกถอนสิทธิ์ที่ Google แล้ว.
+- Google Drive แสดงเป็นฟังก์ชันอนาคต (disabled); ไม่ขอสิทธิ์ Drive และยังไม่มี backup จริง. บัญชีเดิม/Cloud Sync แบบจำลองแยกจาก Google Account Integration.
+- ใช้ OAuth Client ID กลาง `DX_GOOGLE_CLIENT_ID` ใน index.html เพียงค่าเดียวสำหรับผู้ใช้ทุกคน; ไม่มี Client Secret ในเว็บ. ยังไม่มี Client ID จริง ณ Rev.364. ช่องตั้งค่าทดสอบแสดงเฉพาะเมื่อ URL มี `?dx-google-test=1` และใช้ในเบราว์เซอร์นั้นเท่านั้นเมื่อไม่มีค่ากลาง; ไม่ใช่การควบคุมสิทธิ์ผู้ดูแลหรือ production authentication.
+- โปรไฟล์บัญชี โทเค็น และข้อมูลนัดหมายอยู่ในหน่วยความจำระหว่างเปิดหน้าเว็บ ไม่เขียนลง GitHub หรือ Local Storage; ต้องเชื่อมใหม่เมื่อโหลดหน้า และ Calendar ต้องขอสิทธิ์ใหม่เมื่อหมดอายุ. เมื่อปิด Calendar ไม่ใช้ข้อมูลนัดหมายในการแนะนำเส้นทาง; เมื่อเชื่อมสำเร็จยังใช้ลำดับ Calendar → GPS Routine → บ้าน/ออฟฟิศ ตาม Rev.363.
+- สถานะ: Commit โค้ด Rev.364 สำเร็จ ตรวจไวยากรณ์ JavaScript ผ่าน; ยังไม่ทดสอบ OAuth จริง การเลือกบัญชี สิทธิ์ Calendar การยกเลิกบัญชี หรือ visual QA ทุก Theme. ขั้นตอนถัดไปคือสร้าง Google Cloud OAuth Client ID แล้วตั้งค่ากลางและทดสอบในเบราว์เซอร์/Android Box จริง.
+
+[Rev.364 source commit](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/3f5a462f0325a576ab83d5b3bf56b090b772fdf9)
+
 ## Source documents
 - [DX-HOME-UI-V1.0](home-theme-geometry-v1.md)
 - [DX-THEME-UI-V1.0](theme-graphic-design-v1.md)
