@@ -83,6 +83,13 @@ Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐา�
 - ตรวจรับ: ไม่เชื่อมต่อ, เชื่อมรายเดียว/หลายราย, ขัดข้อง/คืนสถานะ, ตัดการเชื่อมต่อ, ซ่อน/แสดงและโหลดใหม่, Popup, ทุก Theme และขนาดจอ; ตรวจความชัดเจนและไม่ซ้อนทับ
 - Artwork: ใช้สัญลักษณ์ monochrome จาก Simple Icons สำหรับ OpenAI/Gemini/Claude; Grok ใช้ตัว G ชั่วคราวจนกว่าจะมี asset ที่เหมาะสม. สีสถานะไม่เปลี่ยนตาม Theme.
 
+
+### Rev.348 — Top Bar Icon Standard
+- ไอคอนสถานะบน Top Bar รวมถึง Weather, PM2.5, Notification, AI Assistant และ Settings ใช้ขนาดสัญลักษณ์ SVG กลางร่วมกัน: จอรถยนต์ปกติ 20 × 20 CSS px; จอรถยนต์เมื่อ container กว้างไม่เกิน 700 px ใช้ 17 × 17 CSS px; Smartphone 18 × 18 CSS px.
+- จัดแนวกึ่งกลางแนวตั้งเหมือนเดิม ขนาดข้อความอุณหภูมิ ค่า PM2.5 หน่วย พื้นที่กด และตำแหน่งกลุ่มไอคอนคงเดิม; ไม่เปลี่ยนรูปทรงปุ่มเลือกสัดส่วน Layout และกราฟิกแบรนด์รถ.
+- ใช้ทุกหน้า ทุก Theme รวมถึง Luxury Gold (Dark only) และทุกตำแหน่งของ Weather/PM2.5; APK ใช้ขนาดตาม density/constraints ที่เทียบเท่า ไม่ล็อก physical pixels.
+- ตรวจรับด้วยการวัด computed size และตรวจภาพจริงที่ขนาดจออ้างอิงและจอเล็ก รวมถึง Smartphone; source/syntax validation ไม่ทดแทน visual QA.
+
 ## 5. Global UI Standard — Smooth Animation
 | Metric | Duration |
 |---|---|
