@@ -1,5 +1,5 @@
 # Global UI Standard: Smooth Animation
-Smart Dashboard | Approved design requirement | Wireframe baseline: UI Rev.217
+Dash X | Approved design requirement | Wireframe baseline: UI Rev.217
 Date: 2026-12-05
 
 ## Scope
