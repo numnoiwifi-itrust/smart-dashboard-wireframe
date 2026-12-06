@@ -5648,7 +5648,7 @@ function openVehicleInfoDialog(){
  viFitSingleScreen();
 }
 function refreshVehicleInfoDialog(v){const root=$('vehicleInfoDialog');if(!root||root.classList.contains('hide'))return;const values={odo:v.odo,charge:autoChargeSession?viText('กำลังชาร์จ','Charging'):viText('ไม่ได้ชาร์จ','Not charging')};let changed=false;for(const el of root.querySelectorAll('[data-vi-metric]')){const value=values[el.dataset.viMetric];if(value!==undefined&&el.textContent!==value){el.textContent=value;changed=true}}if(changed)viFitSingleScreen()}
-let viFitObserver=null,viFitFrame=0;
+let viFitObserver=null,viFitTarget=null,viFitFrame=0;
 function viFitSingleScreen(){
  const root=$('vehicleInfoDialog'),wrap=root?.querySelector('.vi-wrap'),layer=root?.parentElement;
  if(!wrap||!layer?.classList.contains('ui-popup-layer'))return;
@@ -5666,7 +5666,7 @@ function viFitSingleScreen(){
   }
  });
  if(!viFitObserver&&typeof ResizeObserver==='function')viFitObserver=new ResizeObserver(()=>viFitSingleScreen());
- if(viFitObserver){viFitObserver.disconnect();viFitObserver.observe(layer)}
+ if(viFitObserver&&viFitTarget!==layer){viFitObserver.disconnect();viFitTarget=layer;viFitObserver.observe(layer)}
 }
 if(document.fonts?.ready)document.fonts.ready.then(()=>viFitSingleScreen());
 
@@ -6953,7 +6953,7 @@ function beginRoutePopup(){if(routeReturn)return;const f=$('demoFrame'),body=f.q
 function syncRoutePopup(){const body=$('demoFrame').querySelector(':scope > .body:not(.route-snapshot)'),bar=$('routePopupBar');bar.hidden=!routeReturn;if(routeReturn){$('routePopupTitle').textContent=page==='Expense'&&sub==='บันทึกค่าใช้จ่าย'?sub:page+' · '+sub;body.setAttribute('role','dialog');body.setAttribute('aria-modal','true');body.setAttribute('aria-labelledby','routePopupTitle');body.setAttribute('tabindex','-1')}else{body.removeAttribute('role');body.removeAttribute('aria-modal');body.removeAttribute('aria-labelledby');body.removeAttribute('tabindex')}syncPopupInert()}
 function closeRoutePopup(repaint=true){if(!routeReturn)return;closeAllUiPopups();const prev=routeReturn;routeReturn=null;routeSnapshot?.remove();routeShade?.remove();routeSnapshot=null;routeShade=null;page=prev.page;sub=prev.sub;$('shell').classList.remove('route-popup','expense-entry-popup');if(repaint){render();$('content').scrollTop=prev.scroll;if(prev.focus?.isConnected)prev.focus.focus({preventScroll:true});else $('nav').querySelector('.on')?.focus({preventScroll:true})}else syncRoutePopup()}
 function showUiPopup(el){if(!el||uiPopupStack.some(x=>x.el===el))return;const f=$('demoFrame');if(!f)return;const anchor=document.createComment('popup-anchor'),focus=document.activeElement;el.before(anchor);const layer=document.createElement('div');layer.className='ui-popup-layer';layer.style.zIndex=String(160+uiPopupStack.length*2);layer.addEventListener('click',e=>{if(e.target===layer)hideUiPopup(el)});layer.append(el);f.append(layer);el.classList.add('ui-popup-inner');el.classList.remove('hide');if(el.tagName==='DIALOG')el.setAttribute('open','');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('tabindex','-1');uiPopupStack.push({el,layer,anchor,focus});syncPopupInert();localizeUi(el);fitCardText();popupFocus(el)}
-function hideUiPopup(el,restoreFocus=true){if(!el)return;if(el.id==='vehicleInfoDialog'){viFitObserver?.disconnect();cancelAnimationFrame(viFitFrame)}closeWarrantyPhotoResources(el);const idx=uiPopupStack.findIndex(x=>x.el===el);if(idx<0){if(el.tagName==='DIALOG')el.removeAttribute('open');else el.classList.add('hide');return}const entry=uiPopupStack[idx];uiPopupStack.splice(idx,1);el.classList.remove('ui-popup-inner');if(el.tagName==='DIALOG')el.removeAttribute('open');else el.classList.add('hide');if(entry.anchor.isConnected)entry.anchor.replaceWith(el);else el.remove();entry.layer.remove();syncPopupInert();if(restoreFocus){const next=uiPopupStack.at(-1);if(next)popupFocus(next.el);else if(entry.focus?.isConnected)entry.focus.focus({preventScroll:true})}}
+function hideUiPopup(el,restoreFocus=true){if(!el)return;if(el.id==='vehicleInfoDialog'){viFitObserver?.disconnect();viFitTarget=null;cancelAnimationFrame(viFitFrame)}closeWarrantyPhotoResources(el);const idx=uiPopupStack.findIndex(x=>x.el===el);if(idx<0){if(el.tagName==='DIALOG')el.removeAttribute('open');else el.classList.add('hide');return}const entry=uiPopupStack[idx];uiPopupStack.splice(idx,1);el.classList.remove('ui-popup-inner');if(el.tagName==='DIALOG')el.removeAttribute('open');else el.classList.add('hide');if(entry.anchor.isConnected)entry.anchor.replaceWith(el);else el.remove();entry.layer.remove();syncPopupInert();if(restoreFocus){const next=uiPopupStack.at(-1);if(next)popupFocus(next.el);else if(entry.focus?.isConnected)entry.focus.focus({preventScroll:true})}}
 function closeAllUiPopups(){while(uiPopupStack.length)hideUiPopup(uiPopupStack.at(-1).el,false)}
 function closeTransientUiPopups(){for(const entry of [...uiPopupStack].reverse())if(['sohHistoryDialog','selectPopup','datePopup'].includes(entry.el.id))hideUiPopup(entry.el,false)}
 function pickerLabel(el){const label=el.closest('label');return el.getAttribute('aria-label')||(label?Array.from(label.childNodes).filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim():'')||'เลือกข้อมูล'}
