@@ -1,5 +1,5 @@
-const CACHE='dashx-shell-397',PREFIX='dashx-shell-';const SHELL=new URL('./index.html',self.location).href;
-self.addEventListener('install',e=>e.waitUntil((async()=>{const r=await fetch(SHELL,{cache:'reload'});if(!r.ok)throw Error('shell');const h=await r.clone().text();if(!h.includes('DX365_REV=397'))throw Error('version mismatch');await(await caches.open(CACHE)).put(SHELL,r)})()));
+const CACHE='dashx-shell-398',PREFIX='dashx-shell-';const SHELL=new URL('./index.html',self.location).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{const r=await fetch(SHELL,{cache:'reload'});if(!r.ok)throw Error('shell');const h=await r.clone().text();if(!h.includes('DX365_REV=398'))throw Error('version mismatch');await(await caches.open(CACHE)).put(SHELL,r)})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data?.type==='DX_ACTIVATE')self.skipWaiting()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url),scope=new URL(self.registration.scope);if(r.method!=='GET'||r.mode!=='navigate'||u.origin!==scope.origin||!(u.pathname===scope.pathname||u.pathname===scope.pathname+'index.html'))return;e.respondWith((async()=>{try{const net=await fetch(r,{cache:'no-store'});if(net.ok)return net;if(net.status<500)return net;throw Error('server')}catch(err){return await caches.match(SHELL,{cacheName:CACHE})||Response.error()}})())});
