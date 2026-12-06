@@ -1,0 +1,106 @@
+# DX-DISPLAY-UI-V1.0 — มาตรฐานแม่บทการแสดงผล Dash X
+
+**Version 1.0 | 6 ธันวาคม 2569 (2026) | Wireframe Rev.345**  
+สถานะ: เจ้าของโครงการอนุมัติให้รวมมาตรฐานเป็นเอกสารแม่บทสำหรับ Theme และ Native APK; ยังไม่ใช่การรับรองผลตรวจรับภาพจริง
+
+## 1. Master UI และ Geometry lock
+- ใช้ Standard Minimal ของ Rev.345 เป็น Master UI สำหรับทั้ง 8 Theme และ Theme ใหม่ โดยเปลี่ยนเฉพาะการตกแต่ง ไม่เปลี่ยน Geometry หรือฟังก์ชัน
+- Top Bar, Main Content, Bottom Bar, การ์ด, ไอคอน, ตัวอักษร, โลโก้, ระยะห่าง, พื้นที่กด และลำดับเมนูอ้างอิง Master UI; คงตำแหน่งเมื่อสลับ Theme หรือหน้าที่มีโครงสร้างเดียวกัน
+- OEM Control Bar และ bezel เป็นส่วนจำลอง ไม่รวมใน Theme artwork หรือ APK
+- Wallpaper ห้ามฝังตัวเลข ข้อความ แผนที่ รูปรถ ปุ่ม หรือ UI ที่เป็นข้อมูลจริง
+- การเปลี่ยน Geometry หรือฟังก์ชันต้องปรับ Master UI โดยตรงและทดสอบทุก Theme
+
+| รายการ | ค่าอ้างอิง / สถานะ |
+|---|---|
+| หน้าจอจำลอง | 1920 × 976 CSS px |
+| Theme master เดิม (Rev.329) | 1920 × 919 px; ตัด OEM strip 57 px |
+| Top Bar เดิม | 70 px; ต้องวัดใหม่จาก Rev.345 |
+| Bottom Bar ปัจจุบัน | 50 CSS px ใน Car; เอกสาร Rev.329 เดิมระบุ 53 px |
+| Home inset / splitter | 5 px ตามเอกสารเดิม; ตรวจวัด runtime |
+| Adaptive panel gap | 6 px ตาม CSS Rev.340 |
+| Font / icon | ตาม Master UI และขนาดข้อความที่ผู้ใช้กำหนด |
+
+ขนาดอ้างอิงไม่ใช่ผลวัด runtime; ต้องวัด bounding boxes จริงก่อนล็อกพิกเซล APK. Wallpaper รุ่นเดิม 1672 × 941 ไม่ใช่พิกัด UI ตรง. ให้ใช้ข้อกำหนดล่าสุดเมื่อเอกสารเก่าขัดกัน.
+
+## 2. Layout / Responsive
+- Manual: 30:70, 30:45:25, 40:60 และสัดส่วนที่ระบบรองรับ; คิดพื้นที่หลังหักช่องว่างและตัวแบ่ง.
+- Auto Adaptive (Rev.340): อัตราส่วนพื้นที่แอปต่ำกว่า 2.25:1 ใช้ Layout ปกติ; ตั้งแต่ 2.25:1 ถึงต่ำกว่า 3.2:1 ใช้ 3 แผง 30:45:25; ตั้งแต่ 3.2:1 ใช้ 4 แผง 20:20:40:20.
+- รองรับ 16:9, 21:9, 24:9, 32:9, fullscreen; ไม่ย่อ UI รถไปใส่ Smartphone แต่ใช้ responsive layout เฉพาะ.
+- สวิตช์ที่ Settings > Display / Layout (Rev.344), เปิดเป็นค่าเริ่มต้นและจำค่าในเครื่อง; ปิดแล้วใช้สัดส่วน Manual และตัวลากเดิม. Theme ไม่ควบคุม Layout.
+
+## 3. Transparency / rendering layers
+1. Wallpaper: สีพื้นหรือภาพแยกจาก UI, แผนที่อ่านง่าย.
+2. Theme Graphics: สีการ์ด ขอบ แสง เงา วัสดุ ตาม Theme.
+3. Base UI: Top Bar, Main Content, cards, sidebar โปร่งใส 100% ก่อนตกแต่ง Theme; รูปรถไม่มีพื้นหลังติดมากับภาพ.
+4. Content: ตัวอักษร ตัวเลข ไอคอน และข้อมูลหลักทึบ 100%.
+Popup / dialog และ controls ที่ต้องอ่านง่ายมีพื้นหลังเหมาะสม; คงสีสถานะ, กราฟ, ปุ่ม และแผนที่จริง.
+
+### DX-NAV-UI-V1.0
+- ใช้ชั้น UI โปร่งใสบนชั้นพื้นหลังทึบแยกที่ Theme เป็นเจ้าของ; ห้าม Wallpaper หลักทะลุเข้าบาร์ล่าง.
+- รูปลักษณ์บาร์คงที่ทุกหน้าเมื่อ theme, appearance, viewport เหมือนกัน; ยกเว้นสถานะเมนูที่เลือก. คงขนาด ไอคอน hit area และข้อความเดิม.
+- ใช้ --dx343-nav-base, --dx343-nav-art, --dx343-nav-shadow; ห้ามสร้าง nav background เฉพาะ Home.
+- ใช้หน้า non-Home ของ Sport เป็นตัวอย่างความชัดเจน. Luxury Gold ใช้กราฟิก SVG แถบล่างเดิมและชั้นพื้นหลังร่วม.
+- กราฟิกไม่บดบังข้อความหรือไอคอน; Top Bar และ Main Wallpaper ไม่เปลี่ยนจากมาตรฐาน nav.
+
+## 4. Theme appearance
+| Theme | เอกลักษณ์ | Mode |
+|---|---|---|
+| Standard Minimal | เรียบง่าย เน้นข้อมูล | Light / Dark / Auto |
+| Sport | ดำ / กราไฟต์ / แดง | Light / Dark / Auto |
+| Liquid Glass | กระจก มีมิติ | Light / Dark / Auto |
+| Luxury | วัสดุหรูหรา สุขุม | Light / Dark / Auto |
+| Carbon | พื้นผิวคาร์บอน | Light / Dark / Auto |
+| Luxury Gold | โลหะสีทอง แสงสะท้อน | Dark เท่านั้น |
+| Cyber Neon | เทคโนโลยี แสงนีออน | Light / Dark / Auto |
+| Arctic White | สะอาด สว่าง ทันสมัย | Light / Dark / Auto |
+
+Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐาน Bottom Bar จาก Rev.343; ข้อกำหนดนี้แทนข้อความเก่าเกี่ยวกับ Light variant.
+
+### DX-THEME-UI-V1.0
+- Light และ Dark ใช้ Geometry และพิกัด artwork เดียวกัน; Theme ใหม่ใช้ palette/token แยก ไม่พึ่งการ invert ทั้งหน้าจอ.
+- วัสดุสมจริง แสงสะท้อน เงา และขอบนูนพอดี; ปลายกราฟิกเรียวแหลมและค่อย ๆ จางหาย.
+- คงรูปทรงและสัดส่วนโลโก้ ไอคอน สีแบรนด์ภายนอก และสีสถานะสำคัญ.
+- ปุ่มมีสถานะ normal, selected, pressed, focus, disabled; ไม่เปลี่ยน Geometry.
+- กราฟเพิ่มมิติได้แต่ไม่บิดเบือนข้อมูล หน่วย หรือสเกล.
+- สี, gradient, texture, stroke color, shadow, artwork เปลี่ยนได้; ขนาด/ตำแหน่ง/ระยะห่าง/ฟังก์ชัน/hit area เปลี่ยนไม่ได้.
+- รักษาความหมายสีเขียว = ปกติ/สำเร็จ, เหลืองหรือส้ม = เตือน, แดง = ผิดปกติ/ฉุกเฉิน, ฟ้า = ข้อมูล/นำทาง. ใช้ข้อความหรือสัญลักษณ์ประกอบ ไม่พึ่งสีอย่างเดียว; เป้าหมาย WCAG AA ในส่วนที่ใช้ได้. ตรวจกลางวัน/กลางคืน.
+
+## 5. Global UI Standard — Smooth Animation
+| Metric | Duration |
+|---|---|
+| SOC / ring | 1000 ms |
+| Range / battery temperature | 800 ms |
+| Charging cost / cumulative kWh | 800 ms |
+| Charging power / ODO / Today / 12V | 500 ms |
+| Speed (Demo only) | 150–250 ms |
+| Other noncritical metrics | 500–800 ms |
+
+- Ease-out, monotonic, no overshoot, retarget from displayed value, no old-reading queue, no flicker or layout shift.
+- Tabular numerals, fixed precision and locale units; SOC ring synchronized with text.
+- HH:MM:SS timer uses elapsed time, never interpolated. Records and calculations use actual values.
+- Initial load/reset/stale/disconnected/critical alert/charge complete and reduced motion update immediately. Actual vehicle speed must not be delayed or misleading; never fabricate disconnected readings.
+
+## 6. Native APK implementation
+- Shared components and geometry/typography/spacing separate from theme tokens; independently defined color, background, card, border, icon, accent, status, shadow, bar artwork and Light/Dark tokens.
+- Use real device constraints and density; CSS reference px are not fixed native px. Adapt to fullscreen, phone, and ultra-wide car views.
+- Use authorized telemetry; clearly distinguish Demo, stale and disconnected states.
+- Preserve navigation paths, touch targets, locale, user text scaling and accessible focus; test reduced motion, contrast and screen reader support where applicable.
+- Separate assets for wallpaper, bar graphics, vehicle art, logo, icons; use scalable art where appropriate.
+- This is an implementation specification, not a claim that production APK or real hardware integration is complete.
+
+## 7. Acceptance and change control
+- Measure geometry/bounding boxes versus Master in equivalent viewport, appearance, locale, template and data. Test 16:9/21:9/24:9/32:9, fullscreen and smartphone.
+- Test all eight themes, supported Light/Dark/Auto (Luxury Gold Dark only), and all pages/popups: Home, Trip, Battery, Charging, Expense, Service/Renewal, Media, Apps, Settings.
+- Check nav consistency, contrast, icon/text overflow, overlap, values/units, animation, reduced motion and status colors.
+- Verify real in-car screen in daytime and nighttime. Review theme visual examples before implementation; owner approval before commit.
+- Separate source/syntax test, browser visual QA, real-device test and deployment status. Do not mark as passed without evidence.
+- Owner approval of this document does not assert that the visual acceptance checklist has passed. No app source code changed by this document.
+
+## Source documents
+- [DX-HOME-UI-V1.0](home-theme-geometry-v1.md)
+- [DX-THEME-UI-V1.0](theme-graphic-design-v1.md)
+- [DX-NAV-UI-V1.0](bottom-navigation-standard-v1.md)
+- [Global UI Standard — Smooth Animation](global-ui-standard-smooth-animation.md)
+- [Rev.345 source commit](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/31e73da730b138a5594d9238d6db8525ac847fff)
+
+This Markdown is the repository reference version. The printable Thai PDF is titled DX-DISPLAY-UI-V1.0.pdf.
