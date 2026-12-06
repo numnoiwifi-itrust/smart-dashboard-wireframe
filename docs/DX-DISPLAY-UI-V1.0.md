@@ -1,6 +1,6 @@
 # DX-DISPLAY-UI-V1.0 — มาตรฐานแม่บทการแสดงผล Dash X
 
-**Version 1.0 | 6 ธันวาคม 2569 (2026) | Wireframe Rev.345**  
+**Version 1.0 | 6 ธันวาคม 2569 (2026) | Master geometry Rev.345 · Unified Navigation Rev.346**  
 สถานะ: เจ้าของโครงการอนุมัติให้รวมมาตรฐานเป็นเอกสารแม่บทสำหรับ Theme และ Native APK; ยังไม่ใช่การรับรองผลตรวจรับภาพจริง
 
 ## 1. Master UI และ Geometry lock
@@ -41,6 +41,14 @@ Popup / dialog และ controls ที่ต้องอ่านง่าย�
 - ใช้ --dx343-nav-base, --dx343-nav-art, --dx343-nav-shadow; ห้ามสร้าง nav background เฉพาะ Home.
 - ใช้หน้า non-Home ของ Sport เป็นตัวอย่างความชัดเจน. Luxury Gold ใช้กราฟิก SVG แถบล่างเดิมและชั้นพื้นหลังร่วม.
 - กราฟิกไม่บดบังข้อความหรือไอคอน; Top Bar และ Main Wallpaper ไม่เปลี่ยนจากมาตรฐาน nav.
+
+### Unified Navigation Bar — อนุมัติ 6 ธันวาคม 2569 / Rev.346
+- Bottom Navigation Bar เป็นชิ้นเดียวต่อเนื่องทุก Theme รวมถึง Luxury Gold และ Theme ใหม่. Nav Item คือปุ่มเมนูแต่ละช่อง; Navigation Icon และ Navigation Label คือไอคอนและชื่อเมนู.
+- Nav Item ทุกสถานะมีพื้นหลังโปร่งใส 100%, ไม่มีกรอบที่มองเห็น ไม่มีเส้นคั่น ไม่มีเงากล่อง. คงพื้นที่กด ความกว้าง ความสูง ระยะห่าง ตำแหน่งและขนาดไอคอน/ข้อความเดิม.
+- Active Item ใช้สี Accent ของ Theme ทั้งไอคอนและข้อความ พร้อมเส้นเน้นใต้เมนู (2 CSS px ใน Wireframe); ไม่ใช้พื้นหลังเป็นกล่อง. Inactive Item ใช้สีข้อความปกติของ Theme.
+- Hover/pressed ใช้สีเน้น; keyboard focus ยังคงมี outline เพื่อการเข้าถึง โดยไม่เปลี่ยนขนาด UI.
+- ใช้ชั้นพื้นหลังร่วมจาก Rev.343; คงกราฟิกทองเดิมและ Dark-only lock ของ Luxury Gold. ใช้กับ Car, Smartphone และ Tablet preview; ไม่รวม Admin.
+- ตรวจรับ: ไม่เห็นช่องแยกในทุกหน้าและทุก Theme, สี/เส้นเน้นแสดงเมนูที่เลือกถูกต้อง, พื้นที่กดและการนำทางเหมือนเดิม. ต้องตรวจความชัดเจนบนจอจริง.
 
 ## 4. Theme appearance
 | Theme | เอกลักษณ์ | Mode |
@@ -94,7 +102,7 @@ Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐา�
 - Check nav consistency, contrast, icon/text overflow, overlap, values/units, animation, reduced motion and status colors.
 - Verify real in-car screen in daytime and nighttime. Review theme visual examples before implementation; owner approval before commit.
 - Separate source/syntax test, browser visual QA, real-device test and deployment status. Do not mark as passed without evidence.
-- Owner approval of this document does not assert that the visual acceptance checklist has passed. No app source code changed by this document.
+- Owner approval of this document does not assert that the visual acceptance checklist has passed. Unified Navigation paint-only implementation is recorded in Rev.346; other master geometry and functionality remain unchanged.
 
 ## Source documents
 - [DX-HOME-UI-V1.0](home-theme-geometry-v1.md)
@@ -103,4 +111,4 @@ Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐา�
 - [Global UI Standard — Smooth Animation](global-ui-standard-smooth-animation.md)
 - [Rev.345 source commit](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/31e73da730b138a5594d9238d6db8525ac847fff)
 
-This Markdown is the repository reference version. The printable Thai PDF is titled DX-DISPLAY-UI-V1.0.pdf.
+This Markdown is the repository reference version. The previously issued printable Thai PDF DX-DISPLAY-UI-V1.0.pdf predates the Rev.346 Unified Navigation amendment; this repository reference includes the current amendment.
