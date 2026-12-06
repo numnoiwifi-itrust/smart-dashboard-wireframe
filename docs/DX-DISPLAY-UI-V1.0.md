@@ -137,6 +137,16 @@ Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐา�
 
 [Rev.362 source commit](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/3c7879e54e07c9f03b4e8c1079bb4ef0d83759ff)
 
+## 9. Google Calendar / Calendar-aware Smart Routine — Rev.363
+
+- Google Identity Services OAuth 2.0 token model; scope `https://www.googleapis.com/auth/calendar.events.readonly`; Google Calendar API v3, primary calendar only. No client secret in browser or repository.
+- Cloud setup required: project DASH X; Calendar API enabled; Google Auth Platform branding, audience/test users, data access; Web application OAuth client with authorized JavaScript origin `https://numnoiwifi-itrust.github.io`. Google production verification and domain requirements apply as applicable. The OAuth client has not been created or configured by this commit.
+- Settings → Account & Cloud → Calendar Integration: configure public OAuth Client ID; connect Google account; refresh; disconnect. Client ID stored locally; token and events retained only in page memory; reconnect after page reload or token expiry. Actual calendar connection requires consent from each user.
+- Smart Daily Briefing requests today's primary-calendar events when connected. Calendar appointment takes precedence over learned GPS and time-of-day home/office. Candidate: earliest timed default event within next 3 hours or previous 15 minutes, not ended; cancelled and declined excluded. All-day events not used as navigation candidates. Online or missing-location candidate shows no route; no invented address. This time window is a heuristic, not a route ETA.
+- User must confirm opening Google Maps; no automatic navigation. No Routes API, traffic, or arrival SOC calculation yet. Existing UI geometry and simulation controls remain.
+- Source syntax and isolated tests passed for physical location, missing location, online location, outside time window and all-day event. Actual OAuth authorization, calendar retrieval and browser/Android Box acceptance remain untested.
+- Source commit: [Rev.363](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/9dc7ade7677657ed0e7724122a73c84cbdf82101).
+
 ## Source documents
 - [DX-HOME-UI-V1.0](home-theme-geometry-v1.md)
 - [DX-THEME-UI-V1.0](theme-graphic-design-v1.md)
