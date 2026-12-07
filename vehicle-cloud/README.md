@@ -10,3 +10,6 @@ Read-only, single owner, Thailand. Experimental unofficial gac-connect 0.5.0; ve
 6. Stop service and remove local session file to disconnect the pilot; signing out of Dash X alone does not revoke GAC session. Full revoke, multi-user storage and hosted login UI are future work.
 
 This source has not been deployed or tested against a live GAC account. GAC documentation reference: https://pypi.org/project/gac-connect/0.5.0/ .
+
+## Rev.423 pilot UI
+The connect button checks Google sign-in and backend readiness; it does not request an OTP or establish a new GAC session by itself. Run the CLI login on the private server, then configure the trusted HTTPS endpoint in the application source before publishing. Never configure it from user input. Clear screen does not revoke GAC authorization. The response distinguishes the vehicle report time from the server fetch time. Do not treat a cached vehicle report as live telemetry.

@@ -52,10 +52,11 @@ async def status(response: Response, authorization: str = Header(default="")):
                 client = GacClient("TH", http, FileStore(str(SESSION)))
                 await client.load()
                 vehicles = await client.list_vehicles()
-                if not any(v.vin == VIN for v in vehicles):
+                vehicle = next((item for item in vehicles if item.vin == VIN), None)
+                if vehicle is None:
                     raise RuntimeError("Vehicle not linked")
                 v = await client.get_status(VIN)
-                cached = {"source":"gac-cloud","soc":reading(v.soc,0,100),"range_km":reading(v.range_km,0,3000),"odometer_km":reading(v.odometer_km,0,10000000),"charging":v.charging if isinstance(v.charging,bool) else None,"updated_ms":reading(v.updated_ms,0,9999999999999)}
+                cached = {"source":"gac-cloud","model":str(vehicle.model or "")[:80],"fetched_ms":int(time.time()*1000),"soc":reading(v.soc,0,100),"range_km":reading(v.range_km,0,3000),"odometer_km":reading(v.odometer_km,0,10000000),"charging":v.charging if isinstance(v.charging,bool) else None,"updated_ms":reading(v.updated_ms,0,9999999999999)}
                 return cached
         except Exception:
             raise HTTPException(503, "Vehicle data unavailable")
