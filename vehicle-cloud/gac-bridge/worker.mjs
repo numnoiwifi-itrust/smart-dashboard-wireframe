@@ -1,4 +1,5 @@
 import {createHash, timingSafeEqual} from "node:crypto";
+import "../vehicle-data.js";
 
 const JWKS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const PROJECT = "dash-x-516908";
@@ -138,7 +139,8 @@ function telemetry(input, now) {
       (input.reason === null || input.reason === "session_expired")) return input;
   if (!["live", "stale"].includes(input.state) || !REASONS.has(input.reason) ||
       (input.state === "live" && input.reason !== null) || !input.reading ||
-      Object.keys(input.reading).sort().join(",") !== "fetched_ms,odometer_km,range_km,soc,updated_ms") return null;
+      Object.keys(input.reading).filter(key => key !== "telemetry").sort().join(",") !== "fetched_ms,odometer_km,range_km,soc,updated_ms") return null;
+  if (Object.hasOwn(input.reading, "telemetry") && !DashXVehicleData.validMetrics(input.reading.telemetry)) return null;
   for (const [key, [min, max]] of Object.entries(METRICS)) {
     const value = input.reading[key];
     if (!Number.isFinite(value) || value < min || value > max) return null;
@@ -159,6 +161,7 @@ function publicView(row, now) {
   }
   if (!row.payload) return result;
   const payload = JSON.parse(row.payload);
+  if (now - payload.updated_ms >= TTL || now - payload.fetched_ms >= TTL) return result;
   const age = now - payload.updated_ms;
   const paused = now - row.observed_ms > 45_000;
   result.state = row.state === "live" && !paused && age <= 125_000 ? "live" : "stale";

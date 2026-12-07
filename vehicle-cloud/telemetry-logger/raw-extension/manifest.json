@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Dash X HYPTEC status archive (development)",
+  "version": "1.0.0",
+  "description": "Archive credential-filtered vehicle reports on this computer.",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Attach read-only status archive to this HYPTEC Dashboard"}
+}

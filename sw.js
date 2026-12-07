@@ -1,5 +1,25 @@
-const CACHE='dashx-shell-433',PREFIX='dashx-shell-';const SHELL=new URL('./index.html',self.location).href;
-self.addEventListener('install',e=>e.waitUntil((async()=>{const r=await fetch(SHELL,{cache:'reload'});if(!r.ok)throw Error('shell');const h=await r.clone().text();if(!h.includes('DX365_REV=433'))throw Error('version mismatch');await(await caches.open(CACHE)).put(SHELL,r)})()));
+const CACHE='dashx-shell-434-dev3',PREFIX='dashx-shell-';
+const SHELL=new URL('./index.html',self.location).href;
+const VEHICLE_DATA=new URL('./vehicle-cloud/vehicle-data.js?rev=434-dev3',self.location).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const shell=await fetch(SHELL,{cache:'reload'});
+ if(!shell.ok)throw Error('shell unavailable');
+ const markup=await shell.clone().text();
+ if(!markup.includes('DX365_REV=434')||!markup.includes('vehicle-data.js?rev=434-dev3'))throw Error('version mismatch');
+ const vehicleData=await fetch(VEHICLE_DATA,{cache:'reload'});
+ if(!vehicleData.ok)throw Error('vehicle data module');
+ const cache=await caches.open(CACHE);
+ await Promise.all([cache.put(SHELL,shell),cache.put(VEHICLE_DATA,vehicleData)]);
+})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data?.type==='DX_ACTIVATE')self.skipWaiting()});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url),scope=new URL(self.registration.scope);if(r.method!=='GET'||r.mode!=='navigate'||u.origin!==scope.origin||!(u.pathname===scope.pathname||u.pathname===scope.pathname+'index.html'))return;e.respondWith((async()=>{try{const net=await fetch(r,{cache:'no-store'});if(net.ok)return net;if(net.status<500)return net;throw Error('server')}catch(err){return await caches.match(SHELL,{cacheName:CACHE})||Response.error()}})())});
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url),scope=new URL(self.registration.scope);
+ if(r.method!=='GET')return;
+ if(r.url===VEHICLE_DATA){
+  e.respondWith(caches.match(VEHICLE_DATA,{cacheName:CACHE}).then(cached=>cached||fetch(r)));
+  return;
+ }
+ if(r.mode!=='navigate'||u.origin!==scope.origin||!(u.pathname===scope.pathname||u.pathname===scope.pathname+'index.html'))return;
+ e.respondWith((async()=>{try{const net=await fetch(r,{cache:'no-store'});if(net.ok)return net;if(net.status<500)return net;throw Error('server')}catch(err){return await caches.match(SHELL,{cacheName:CACHE})||Response.error()}})());
+});

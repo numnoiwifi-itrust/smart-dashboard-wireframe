@@ -10,3 +10,7 @@
 __pycache__/
 .venv/
 .lab-state/
+!gac-relay/extension/manifest.json
+gac-relay/extension/local-relay-key.js
+!telemetry-logger/raw-extension/manifest.json
+telemetry-logger/raw-extension/local-raw-key.js

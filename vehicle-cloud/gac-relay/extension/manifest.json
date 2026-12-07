@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Dash X development · HYPTEC telemetry relay",
+  "version": "1.0.1",
+  "description": "Relay the selected owner's visible HYPTEC HT status to Dash X on this computer.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "relay-worker.js"},
+  "action": {"default_title": "Start or stop Dash X relay for this vehicle"},
+  "content_scripts": [{
+    "matches": ["https://hyptec-ht-dashboard.fleecybard.chatgpt.site/*"],
+    "js": ["vehicle-data.js", "read-telemetry.js"],
+    "run_at": "document_idle"
+  }]
+}
