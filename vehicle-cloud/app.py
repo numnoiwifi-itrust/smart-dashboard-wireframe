@@ -1,0 +1,61 @@
+"""Single-owner GAC read-only pilot. No vehicle commands or web OTP endpoints."""
+import os, time, asyncio, math
+from pathlib import Path
+import aiohttp
+import firebase_admin
+from firebase_admin import auth
+from fastapi import FastAPI, Header, HTTPException, Response
+from fastapi.middleware.cors import CORSMiddleware
+from gac_connect import GacClient
+from gac_connect.session import FileStore
+
+firebase_admin.initialize_app(options={"projectId": "dash-x-516908"})
+OWNER = os.environ["DASHX_OWNER_UID"]
+SESSION = Path(os.environ["GAC_SESSION_FILE"]).expanduser()
+VIN = os.environ["GAC_VIN"]
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(CORSMiddleware, allow_origins=["https://numnoiwifi-itrust.github.io"], allow_methods=["GET"], allow_headers=["Authorization"])
+lock = asyncio.Lock()
+cached = None
+last_attempt = float("-inf")
+
+def authorize(authorization):
+    if not authorization.startswith("Bearer "):
+        raise HTTPException(401, "Authentication required")
+    try:
+        claims = auth.verify_id_token(authorization[7:], check_revoked=True)
+    except Exception:
+        raise HTTPException(401, "Invalid identity")
+    if claims.get("uid") != OWNER:
+        raise HTTPException(403, "Not authorized")
+
+def reading(value, low, high):
+    return value if type(value) in (int, float) and math.isfinite(value) and low <= value <= high else None
+
+@app.get("/v1/vehicle/status")
+async def status(response: Response, authorization: str = Header(default="")):
+    global cached, last_attempt
+    await asyncio.to_thread(authorize, authorization)
+    response.headers["Cache-Control"] = "no-store"
+    async with lock:
+        now = time.monotonic()
+        if now - last_attempt < 60:
+            if cached is not None:
+                return cached
+            raise HTTPException(429, "Wait before retrying")
+        last_attempt = now
+        cached = None
+        try:
+            if not SESSION.is_file():
+                raise RuntimeError("No session")
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as http:
+                client = GacClient("TH", http, FileStore(str(SESSION)))
+                await client.load()
+                vehicles = await client.list_vehicles()
+                if not any(v.vin == VIN for v in vehicles):
+                    raise RuntimeError("Vehicle not linked")
+                v = await client.get_status(VIN)
+                cached = {"source":"gac-cloud","soc":reading(v.soc,0,100),"range_km":reading(v.range_km,0,3000),"odometer_km":reading(v.odometer_km,0,10000000),"charging":v.charging if isinstance(v.charging,bool) else None,"updated_ms":reading(v.updated_ms,0,9999999999999)}
+                return cached
+        except Exception:
+            raise HTTPException(503, "Vehicle data unavailable")

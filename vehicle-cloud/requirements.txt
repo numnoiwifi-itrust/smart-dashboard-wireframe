@@ -1,0 +1,5 @@
+gac-connect[cli]==0.5.0
+fastapi
+uvicorn
+firebase-admin
+aiohttp
