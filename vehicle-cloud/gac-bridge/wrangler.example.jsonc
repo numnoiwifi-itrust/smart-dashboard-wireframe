@@ -1,0 +1,19 @@
+{
+  "name": "dashx-gac-emergency",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": true, "logs": {"enabled": true, "invocation_logs": false}},
+  "vars": {
+    "DASHX_PWA_ORIGIN": "https://numnoiwifi-itrust.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dashx-gac-emergency",
+      "database_id": "REPLACE_WITH_DEDICATED_D1_DATABASE_ID"
+    }
+  ],
+  "triggers": {"crons": ["*/5 * * * *"]}
+}
