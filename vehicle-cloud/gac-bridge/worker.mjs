@@ -170,6 +170,37 @@ function publicView(row, now) {
   return result;
 }
 
+function detailReport(input, now) {
+  if (!input || typeof input !== "object" ||
+      Object.keys(input).sort().join(",") !== "odometer_km,range_km,soc,telemetry,updated_ms" ||
+      !Number.isSafeInteger(input.updated_ms) || input.updated_ms > now + 5000 ||
+      now - input.updated_ms > 125_000 || !DashXVehicleData.validMetrics(input.telemetry) ||
+      !Object.keys(input.telemetry).length ||
+      Object.hasOwn(input.telemetry, "vehicle_lat_deg")) return null;
+  for (const [key, [low, high]] of Object.entries(METRICS)) {
+    if (!Number.isFinite(input[key]) || input[key] < low || input[key] > high) return null;
+  }
+  return input;
+}
+
+async function withDetail(view, env, now) {
+  if (!view.reading || !env.DETAIL_PUBLISH_KEY) return view;
+  const reading = view.reading;
+  try {
+    const extra = await env.DB.prepare(
+      "SELECT telemetry FROM latest_detail WHERE report_second=? AND soc=? AND odometer_km=? AND range_km=? AND observed_ms>=?"
+    ).bind(Math.floor(reading.updated_ms / 1000), reading.soc, reading.odometer_km, reading.range_km,
+      now - 45_000).first();
+    if (extra) {
+      const values = JSON.parse(extra.telemetry);
+      if (DashXVehicleData.validMetrics(values)) reading.telemetry = {...values, ...reading.telemetry};
+    }
+  } catch {
+    // The legacy relay's primary view remains available during a detail-channel failure.
+  }
+  return view;
+}
+
 export default {
   async fetch(request, env) {
     const send = (status, body) => response(request, env, status, body);
@@ -188,7 +219,21 @@ export default {
         const failure = await ownerError(bearer(request), env);
         if (failure) return send(failure[0], {error: failure[1]});
         const row = await env.DB.prepare("SELECT * FROM latest WHERE id = 1").first();
-        return send(200, publicView(row, now));
+        return send(200, await withDetail(publicView(row, now), env, now));
+      }
+      if (path === "/v1/gac/publish-detail" && request.method === "POST") {
+        const key = env.DETAIL_PUBLISH_KEY;
+        if (typeof key !== "string" || key.length < 43 ||
+            !timingSafeEqual(digest(key), digest(bearer(request)))) return send(401, {error:"publisher_required"});
+        const report = detailReport(await boundedJson(request), now);
+        if (!report) return send(422, {error:"invalid_telemetry"});
+        await env.DB.prepare(
+          "INSERT INTO latest_detail(report_second,soc,odometer_km,range_km,updated_ms,observed_ms,telemetry) VALUES(?,?,?,?,?,?,?) " +
+          "ON CONFLICT(report_second,soc,odometer_km,range_km) DO UPDATE SET updated_ms=excluded.updated_ms, " +
+          "observed_ms=excluded.observed_ms,telemetry=excluded.telemetry WHERE excluded.updated_ms>=latest_detail.updated_ms"
+        ).bind(Math.floor(report.updated_ms / 1000),report.soc,report.odometer_km,report.range_km,
+          report.updated_ms,now,JSON.stringify(report.telemetry)).run();
+        return send(204, null);
       }
       if (path === "/v1/gac/publish" && request.method === "POST") {
         const key = env.PUBLISH_KEY;
@@ -207,6 +252,10 @@ export default {
     } catch { return send(503, {error: "bridge_unavailable"}); }
   },
   async scheduled(_event, env) {
-    await env.DB.prepare("DELETE FROM latest WHERE observed_ms < ?").bind(Date.now() - TTL).run();
+    const expiring = Date.now() - TTL;
+    await env.DB.prepare("DELETE FROM latest WHERE observed_ms < ?").bind(expiring).run();
+    if (env.DETAIL_PUBLISH_KEY) {
+      await env.DB.prepare("DELETE FROM latest_detail WHERE observed_ms < ?").bind(expiring).run();
+    }
   },
 };

@@ -15,6 +15,10 @@ The development relay reads the already-open, authenticated HYPTEC status view a
 
 The reports use supplier tyre and door IDs. A physical corner requires a validated model-specific mapping. Charging electrical measurements, HV temperature, pack voltage, SOH and warning semantics require additional vehicle evidence. The reported vehicle location has no verified independent fix time in the sample. The owner-only Routine view shows the reported point and its report time. It does not use that point for route learning, device GPS or automated actions.
 
+## Live test detail channel
+
+The office detail publisher reads the captured status archive in read-only mode and publishes only fresh canonical metrics with a separate Bridge secret. Apply the additive `detail.sql` before enabling `DETAIL_PUBLISH_KEY`. The legacy publisher continues to write the same endpoint and table. The Bridge adds detail to an owner-authorized read only when the report second, SOC, ODO and range all match the primary report. Detail lookup failure leaves the primary reading available. The detail channel excludes vehicle coordinates and does not publish raw reports. Raw and Normalized archives are separate from this cache, which expires independently.
+
 ## Development relay
 
 Use a separately provisioned base64url relay key file. `gac-relay/package_extension.py` builds the development extension outside the repository. `gac-relay/receiver.py` binds only to loopback port 18770 and authenticates every read and write with the relay key. The Python publisher supports `--check-source` to verify the relay without publishing. An authorized isolated cloud origin and a separate publish key are required to run a publisher against a cloud environment. The deployed relay on 18767 and its credentials are independent of this candidate.
