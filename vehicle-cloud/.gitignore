@@ -1,4 +1,12 @@
 .env
+.env.*
 *.json
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.log
 __pycache__/
 .venv/
+.lab-state/
