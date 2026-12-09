@@ -12,9 +12,22 @@ import { defaultRegistry, MockProvider, ManualProvider } from './providers/index
 import { parseStatement } from './importer/statement-importer.js';
 import { evaluateRules, latestBalances, effectiveStatus } from './alerts/alert-engine.js';
 import { matchTollsToTrips, toExpense } from './integrations/index.js';
+import { ProviderManager } from './core/provider-manager.js';
+import { SyncManager } from './sync/sync-manager.js';
+import { MemorySecretStore } from './sync/secret-store.js';
+import { ProviderError, ProviderErrorCode } from './sync/errors.js';
+import { defaultNotificationSettings, mergeNotificationSettings, lowBalanceThreshold, isAllowed, toPwaNotice } from './notifications/settings.js';
+import { buildExpenseReport, isSpend } from './expenses/expense-report.js';
+import { reconcileTollsWithTrips, MatchStatus } from './trips/trip-matcher.js';
+import { toPwaExpense } from './integrations/pwa-compat.js';
 
-export const ENGINE_VERSION = '0.1.0-poc';
-export const API_VERSION = '1.0';
+/** dev: Phase 1 behaviour (mock + real may coexist, every record tagged by source).
+ *  live: mock data refused. mock: everything is simulated and stored under a separate key. */
+export const DataMode = Object.freeze({ DEV: 'dev', LIVE: 'live', MOCK: 'mock' });
+
+export const ENGINE_VERSION = '0.2.0-phase2';
+export const API_VERSION = '1.0'; // getDashboard() default shape (Phase 1)
+export const API_VERSION_V2 = '2.0'; // getDashboard({ apiVersion: '2.0' })
 
 export class TollEngine {
   /**
@@ -23,7 +36,10 @@ export class TollEngine {
    *          notificationCenter?:import('./integrations/index.js').NotificationCenterPort}} opts
    */
   constructor(opts = {}) {
-    this.store = opts.store ?? new TollStore({ storage: opts.storage });
+    this.dataMode = opts.dataMode ?? DataMode.DEV;
+    if (!Object.values(DataMode).includes(this.dataMode)) fail(ErrorCode.VALIDATION, `Unknown dataMode: ${this.dataMode}`);
+    // Mock and live never share a storage key.
+    this.store = opts.store ?? new TollStore({ storage: opts.storage, key: this.dataMode === DataMode.MOCK ? 'state.mock.v1' : 'state.v1' });
     this.registry = opts.registry ?? defaultRegistry();
     this.mock = opts.mock ?? new MockProvider();
     this.clock = opts.clock ?? (() => new Date().toISOString());
@@ -33,11 +49,25 @@ export class TollEngine {
     this.index = { tx: new Map(), txContent: new Map(), outstanding: new Map(), cardFp: new Map() };
     /** Manual Provider facade (user-entered data for any provider). */
     this.manual = new ManualProvider(this);
+    this.providerManager = new ProviderManager({ registry: this.registry, dataMode: this.dataMode });
+    this.secretStore = opts.secretStore ?? new MemorySecretStore();
+    this.syncManager = new SyncManager({ engine: this, providerManager: this.providerManager, secretStore: this.secretStore, clock: this.clock, sleep: opts.sleep ?? null, policy: opts.syncPolicy ?? {} });
+  }
+
+  /** Data-mode guard: mock data never enters a live store, real data never enters a mock store. */
+  #guardSource(source) {
+    if (this.dataMode === DataMode.LIVE && source === DataSource.MOCK) throw new ProviderError(ProviderErrorCode.MODE_VIOLATION, 'Mock data is not allowed in live mode');
+    if (this.dataMode === DataMode.MOCK && source === DataSource.API) throw new ProviderError(ProviderErrorCode.MODE_VIOLATION, 'Provider (live) data is not allowed in mock mode');
+  }
+  emit(event, payload) {
+    this.#emit(event, payload);
   }
 
   // ---------------- lifecycle ----------------
   async load() {
     await this.store.load();
+    this.state.settings.notifications ??= defaultNotificationSettings();
+    this.state.connections ??= {};
     this.#reindex();
     return this;
   }
@@ -92,8 +122,7 @@ export class TollEngine {
 
   // ---------------- accounts / cards / vehicles ----------------
   async addAccount({ provider, ownerLabel = '', label = '' }) {
-    assertProvider(provider);
-    this.registry.get(provider);
+    this.registry.get(provider); // any registered provider (built-in or added later)
     const now = this.clock();
     const acc = { accountId: newId('acc'), provider, ownerLabel, label, createdAt: now, updatedAt: now };
     this.store.put('accounts', acc.accountId, acc);
@@ -128,6 +157,8 @@ export class TollEngine {
     for (const p of this.store.list('payments', (p) => p.accountId === accountId)) this.store.delete('payments', p.paymentId);
     for (const v of this.store.list('vehicles')) v.links = v.links.filter((l) => l.accountId !== accountId);
     this.store.delete('lastSync', `${a.provider}|${accountId}`);
+    this.store.delete('connections', accountId);
+    await this.secretStore.delete(`session:${accountId}`);
     this.store.delete('accounts', accountId);
     this.#reindex();
     await this.#commit();
@@ -237,6 +268,7 @@ export class TollEngine {
   async recordBalance({ cardId, amountTHB, asOf, source = DataSource.MANUAL }, { commit = true } = {}) {
     const card = this.getCard(cardId);
     assertEnum(source, DataSource, 'source');
+    this.#guardSource(source);
     const at = toIso(asOf ?? this.clock());
     const b = { id: `${cardId}|${at}`, cardId, provider: card.provider, accountId: card.accountId, amountTHB: normAmount(amountTHB), asOf: at, source, recordedAt: this.clock() };
     this.store.put('balances', b.id, b);
@@ -267,6 +299,7 @@ export class TollEngine {
 
   #normalizeTx(input, source) {
     assertEnum(source, DataSource, 'source');
+    this.#guardSource(source);
     let card = null;
     let provider = input.provider;
     let accountId = input.accountId ?? null;
@@ -275,7 +308,7 @@ export class TollEngine {
       provider = card.provider;
       accountId = card.accountId;
     }
-    assertProvider(provider);
+    this.registry.get(provider);
     const plate = input.plate ? normalizePlate(input.plate) : null;
     if (!card && !plate) fail(ErrorCode.VALIDATION, 'Transaction needs cardId or plate');
     if (!accountId) fail(ErrorCode.VALIDATION, 'Transaction needs accountId (or cardId)');
@@ -343,6 +376,7 @@ export class TollEngine {
     this.store.put('transactions', rec.id, rec);
     this.index.tx.set(rec.dedupKey, rec.id);
     this.index.txContent.set(rec.contentKey, rec.id);
+    this.#settleMFlowByCard(rec);
     this.#emit('transaction:added', rec);
     return { status: 'inserted', transaction: rec };
   }
@@ -366,12 +400,13 @@ export class TollEngine {
 
   // ---------------- outstanding (M-Flow style, postpaid) ----------------
   async addOutstanding(input, { commit = true } = {}) {
-    const provider = assertProvider(input.provider ?? Provider.M_FLOW);
+    const provider = input.provider ?? Provider.M_FLOW;
     const adapter = this.registry.get(provider);
     const plate = normalizePlate(input.plate);
     const tripAt = toIso(input.tripAt);
     const plazaName = normalizePlaza(input.plazaName ?? '');
     const source = assertEnum(input.source ?? DataSource.MANUAL, DataSource, 'source');
+    this.#guardSource(source);
     const accountId = input.accountId ?? this.#accountForPlate(provider, plate);
     const o = {
       provider,
@@ -386,6 +421,7 @@ export class TollEngine {
       confidence: source === DataSource.TRIP_INFERRED ? 'possible' : 'confirmed',
       source,
       tripId: input.tripId ?? null,
+      providerBillId: input.providerBillId ?? null,
     };
     o.dedupKey = dedupKeyForOutstanding(o);
     const exId = this.index.outstanding.get(o.dedupKey);
@@ -394,6 +430,14 @@ export class TollEngine {
       let changed = false;
       if (ex.amountTHB == null && o.amountTHB != null) {
         ex.amountTHB = o.amountTHB;
+        changed = true;
+      }
+      if (o.source === DataSource.API && o.status === OutstandingStatus.PAID && ex.status !== OutstandingStatus.PAID) {
+        ex.status = OutstandingStatus.PAID;
+        changed = true;
+      }
+      if (!ex.providerBillId && o.providerBillId) {
+        ex.providerBillId = o.providerBillId;
         changed = true;
       }
       if (ex.confidence === 'possible' && o.confidence === 'confirmed') {
@@ -553,6 +597,7 @@ export class TollEngine {
 
   /** Fill an account with deterministic mock data (development/testing only). */
   async syncMock({ accountId, days = 30 }) {
+    if (this.dataMode === DataMode.LIVE) throw new ProviderError(ProviderErrorCode.MODE_VIOLATION, 'Mock sync is not allowed in live mode');
     const acc = this.getAccount(accountId);
     const cards = this.store.list('cards', (c) => c.accountId === accountId && !c.archived);
     const plates = this.store.list('vehicles', (v) => v.links.some((l) => l.accountId === accountId)).map((v) => v.plate);
@@ -612,10 +657,12 @@ export class TollEngine {
     const fresh = [];
     for (const c of candidates) {
       if (this.store.get('notifications', c.id)) continue;
+      if (!isAllowed(this.state.settings, c)) continue;
       const rec = { ...c, sentAt: n, readAt: null, dismissedAt: null };
       this.store.put('notifications', rec.id, rec);
       fresh.push(rec);
     }
+    this.#trimNotificationHistory();
     await this.#commit();
     for (const rec of fresh) {
       this.#emit('notification', rec);
@@ -667,7 +714,8 @@ export class TollEngine {
   }
 
   /** View model for the Smart Toll Dashboard (Team 1 UI binds to this; see API-CONTRACT.md). */
-  getDashboard({ now } = {}) {
+  getDashboard({ now, apiVersion = API_VERSION } = {}) {
+    if (apiVersion === API_VERSION_V2) return this.#dashboardV2(now);
     const n = now ? toIso(now) : this.clock();
     const balances = latestBalances(this.state);
     const settings = this.state.settings;
@@ -675,7 +723,7 @@ export class TollEngine {
       const accounts = this.store.list('accounts', (a) => a.provider === ad.id).map((a) => {
         const cards = this.store.list('cards', (c) => c.accountId === a.accountId && !c.archived).map((c) => {
           const b = balances[c.cardId] ?? null;
-          const threshold = c.lowBalanceTHB ?? settings.lowBalanceTHB;
+          const threshold = lowBalanceThreshold(settings, c);
           return {
             cardId: c.cardId, label: c.label, maskedNumber: c.maskedNumber, kind: c.kind,
             vehiclePlate: this.vehicleForCard(c.cardId)?.plate ?? null,
@@ -768,11 +816,13 @@ export class TollEngine {
       s.dueSoonDays = [...patch.dueSoonDays];
     }
     if ('staleSyncDays' in patch) s.staleSyncDays = Math.max(1, Number(patch.staleSyncDays) || 7);
+    if ('notifications' in patch) s.notifications = mergeNotificationSettings(s.notifications, patch.notifications);
     await this.#commit();
-    return { ...s };
+    this.#emit('settings:changed', this.getSettings());
+    return this.getSettings();
   }
   getSettings() {
-    return { ...this.state.settings };
+    return structuredClone(this.state.settings);
   }
   exportSnapshot() {
     return this.store.exportSnapshot();
@@ -782,9 +832,247 @@ export class TollEngine {
     this.#reindex();
     await this.#commit();
   }
+  // ======================= Phase 2 =======================
+
+  /** Public wrapper used by the Sync Manager to record attempts in LastSync. */
+  recordSyncAttempt(provider, accountId, method, result, counts) {
+    return this.#touchSync(provider, accountId, method, result, counts);
+  }
+
+  findVehicleByPlateSafe(plate) {
+    try {
+      return this.findVehicleByPlate(plate);
+    } catch {
+      return null;
+    }
+  }
+
+  /** Card reported by a provider connector: identified by the provider's own card reference. */
+  async upsertExternalCard({ accountId, externalRef, maskedNumber = null, kind = 'smartcard' }) {
+    const acc = this.getAccount(accountId);
+    if (!externalRef) fail(ErrorCode.VALIDATION, 'externalRef required');
+    const ex = this.store.list('cards', (c) => c.accountId === accountId && c.externalRef === String(externalRef))[0];
+    if (ex) return ex;
+    const last4 = String(maskedNumber ?? externalRef).replace(/\D/g, '').slice(-4) || '????';
+    const fingerprint = fnv1a64(`dashx-extcard|${acc.provider}|${externalRef}`);
+    const card = { cardId: newId('card'), provider: acc.provider, accountId, kind, maskedNumber: `•••• ${last4}`, last4, fingerprint, externalRef: String(externalRef), label: '', lowBalanceTHB: null, archived: false, createdAt: this.clock() };
+    this.store.put('cards', card.cardId, card);
+    this.index.cardFp.set(`${acc.provider}|${fingerprint}`, card.cardId);
+    this.#emit('card:added', card);
+    return card;
+  }
+
+  /** Payment reported by the provider (read-only record of a payment the owner made). */
+  async applyProviderPayment({ accountId, paymentId, billIds = [], paidAt, amountTHB, channel = 'provider' }) {
+    const acc = this.getAccount(accountId);
+    const items = this.store.list('outstanding', (o) => o.accountId === accountId && o.providerBillId && billIds.includes(o.providerBillId));
+    for (const o of items) {
+      o.status = OutstandingStatus.PAID;
+      o.paymentId = o.paymentId ?? `ext:${paymentId}`;
+    }
+    if (this.store.get('payments', `ext:${paymentId}`)) return false;
+    const plate = items[0]?.plate ?? null;
+    this.store.put('payments', `ext:${paymentId}`, { paymentId: `ext:${paymentId}`, provider: acc.provider, accountId, plate, outstandingIds: items.map((o) => o.id), paidAt: toIso(paidAt), amountTHB: normAmount(amountTHB), channel, reference: paymentId, source: DataSource.API });
+    if (plate) await this.addTransaction({ provider: acc.provider, accountId, plate, type: TxType.PAYMENT, occurredAt: paidAt, amountTHB, plazaName: items.map((o) => o.plazaName).join(', '), providerTxId: `pay-${paymentId}` }, { source: DataSource.API, commit: false });
+    return true;
+  }
+
+  /**
+   * Easy Pass Plus / M-Pass can pay M-Flow lanes. When a prepaid card's toll at an M-Flow plaza
+   * matches an open M-Flow item of the same vehicle (±15 min), that item is settled by the card,
+   * so the pass is counted once (card toll) and not again as an M-Flow payment.
+   */
+  #settleMFlowByCard(tx) {
+    if (tx.type !== TxType.TOLL || !tx.cardId || !this.registry.has(Provider.M_FLOW)) return;
+    const mf = this.registry.get(Provider.M_FLOW);
+    if (!mf.isMFlowPlaza || !tx.plazaName || !mf.isMFlowPlaza(tx.plazaName)) return;
+    const plate = this.vehicleForCard(tx.cardId)?.plate;
+    if (!plate) return;
+    const t = new Date(tx.occurredAt).getTime();
+    for (const o of Object.values(this.state.outstanding)) {
+      if (o.plate !== plate || o.status === OutstandingStatus.PAID) continue;
+      if (normalizePlaza(o.plazaName).toLowerCase() !== normalizePlaza(tx.plazaName).toLowerCase()) continue;
+      if (Math.abs(new Date(o.tripAt).getTime() - t) > 15 * 60e3) continue;
+      o.status = OutstandingStatus.PAID;
+      o.settledBy = { type: 'card-toll', txId: tx.id, provider: tx.provider };
+      o.amountTHB ??= tx.amountTHB;
+      o.updatedAt = this.clock();
+      this.#emit('outstanding:settled', o);
+    }
+  }
+
+  // ---------- providers / connections ----------
+  listProvidersV2() {
+    return this.providerManager.describeAll();
+  }
+  async setProviderEnabled(provider, enabled) {
+    this.providerManager.setEnabled(provider, enabled);
+    await this.updateSettings({ notifications: { providers: { [provider]: { enabled } } } });
+  }
+  connectAccount(accountId, opts) {
+    return this.syncManager.beginConnect(accountId, opts);
+  }
+  completeAccountConnection(accountId, callback) {
+    return this.syncManager.completeConnect(accountId, callback);
+  }
+  disconnectAccount(accountId) {
+    return this.syncManager.disconnect(accountId);
+  }
+  syncAccount(accountId, opts) {
+    return this.syncManager.syncAccount(accountId, opts);
+  }
+  getSyncStatus(accountId, now) {
+    return this.syncManager.getStatus(accountId, now ? toIso(now) : undefined);
+  }
+  listSyncStatuses(now) {
+    return this.syncManager.listStatuses(now ? toIso(now) : undefined);
+  }
+  planAutoSync(now) {
+    return this.syncManager.planAutoSync(now ? toIso(now) : undefined);
+  }
+
+  // ---------- notification settings / history ----------
+  getNotificationSettings() {
+    return structuredClone(this.state.settings.notifications);
+  }
+  async updateNotificationSettings(patch) {
+    const { lowBalanceTHB, dueSoonDays, staleSyncDays, ...rest } = patch ?? {};
+    const p = { notifications: rest };
+    if (lowBalanceTHB !== undefined) p.lowBalanceTHB = lowBalanceTHB;
+    if (dueSoonDays !== undefined) p.dueSoonDays = dueSoonDays;
+    if (staleSyncDays !== undefined) p.staleSyncDays = staleSyncDays;
+    await this.updateSettings(p);
+    return this.getNotificationSettings();
+  }
+  getNotificationHistory({ provider, ruleId, from, to, unreadOnly = false, limit = 100 } = {}) {
+    const f = from ? toIso(from) : null;
+    const t = to ? toIso(to) : null;
+    return this.store
+      .list('notifications', (x) => (!provider || x.data?.provider === provider) && (!ruleId || x.ruleId === ruleId) && (!f || x.sentAt >= f) && (!t || x.sentAt < t) && (!unreadOnly || !x.readAt))
+      .sort((a, b) => (a.sentAt < b.sentAt ? 1 : a.sentAt > b.sentAt ? -1 : 0))
+      .slice(0, limit);
+  }
+  async markNotificationRead(id) {
+    const x = this.store.get('notifications', id);
+    if (!x) fail(ErrorCode.NOT_FOUND, `Notification not found: ${id}`);
+    x.readAt ??= this.clock();
+    await this.#commit();
+    return x;
+  }
+  #trimNotificationHistory() {
+    const limit = this.state.settings.notifications?.historyLimit ?? 500;
+    const all = this.store.list('notifications').sort((a, b) => (a.sentAt < b.sentAt ? 1 : -1));
+    // keep ids of trimmed items so the same condition is still not re-sent
+    for (const x of all.slice(limit)) this.store.put('notifications', x.id, { id: x.id, ruleId: x.ruleId, sentAt: x.sentAt, trimmed: true, dismissedAt: x.dismissedAt ?? x.sentAt, data: { provider: x.data?.provider } });
+  }
+  toPwaNotices(list) {
+    return list.map(toPwaNotice);
+  }
+
+  // ---------- expenses ----------
+  #vehicleOfTx = (tx) => {
+    const v = tx.plate ? this.store.list('vehicles', (x) => x.plate === tx.plate)[0] : tx.cardId ? this.vehicleForCard(tx.cardId) : null;
+    return v ? { vehicleId: v.vehicleId, plate: v.plate } : null;
+  };
+  #billingOf = (p) => (this.registry.has(p) ? this.registry.get(p).capabilities.billing : 'prepaid-card');
+
+  /** period: day | week | month | year | lifetime */
+  getExpenseReport({ period = 'month', at, provider, vehicleId, trips = [] } = {}) {
+    const key = periodKey(at ? toIso(at) : this.clock(), period);
+    return buildExpenseReport({ transactions: Object.values(this.state.transactions), billingOf: this.#billingOf, vehicleOf: this.#vehicleOfTx, period, key, provider, vehicleId, trips });
+  }
+  /** Daily/weekly/... totals between from..to (inclusive keys). */
+  getExpenseSeries({ period = 'day', from, to, provider, vehicleId } = {}) {
+    const f = from ? toIso(from) : null;
+    const t = to ? toIso(to) : null;
+    const buckets = {};
+    for (const tx of Object.values(this.state.transactions)) {
+      if (f && tx.occurredAt < f) continue;
+      if (t && tx.occurredAt >= t) continue;
+      if (provider && tx.provider !== provider) continue;
+      if (vehicleId && this.#vehicleOfTx(tx)?.vehicleId !== vehicleId) continue;
+      if (!isSpend(tx, this.#billingOf)) continue;
+      const k = periodKey(tx.occurredAt, period);
+      buckets[k] = (buckets[k] ?? 0) + toSatang(tx.amountTHB);
+    }
+    return Object.keys(buckets).sort().map((k) => ({ period, key: k, totalTHB: fromSatang(buckets[k]) }));
+  }
+  /** Team 1 PWA recordExpense() payloads (idempotent on tollId). */
+  exportPwaExpenses(opts = {}) {
+    return this.exportExpenses(opts).map((e) => toPwaExpense(e, { vehicleKeyOf: opts.vehicleKeyOf }));
+  }
+
+  // ---------- trips ----------
+  /** v2 matching with confidence; only "matched" links are applied, nothing is invented. */
+  async reconcileTrips(trips, { apply = true } = {}) {
+    const vehOf = (t) => this.#vehicleOfTx(t);
+    const results = reconcileTollsWithTrips(this.listTransactions({ type: TxType.TOLL }), trips, {
+      plateOf: (t) => t.plate ?? vehOf(t)?.plate ?? null,
+      vehicleIdOf: (t) => vehOf(t)?.vehicleId ?? null,
+    });
+    if (apply) {
+      for (const r of results) {
+        const tx = this.store.get('transactions', r.txId);
+        if (tx.tripMatch?.status === MatchStatus.CONFIRMED) continue; // user decision wins
+        tx.tripId = r.status === MatchStatus.MATCHED ? r.tripId : null;
+        tx.tripMatch = { status: r.status, confidence: r.confidence, candidates: r.candidates, at: this.clock() };
+      }
+      await this.#commit();
+    }
+    return results;
+  }
+  /** User confirms (or clears with tripId=null) the trip for a toll. */
+  async confirmTripMatch(txId, tripId) {
+    const tx = this.store.get('transactions', txId);
+    if (!tx) fail(ErrorCode.NOT_FOUND, `Transaction not found: ${txId}`);
+    tx.tripId = tripId ?? null;
+    tx.tripMatch = { status: tripId ? MatchStatus.CONFIRMED : MatchStatus.UNMATCHED, confidence: tripId ? 1 : 0, candidates: tx.tripMatch?.candidates ?? [], at: this.clock() };
+    await this.#commit();
+    return tx;
+  }
+  getTripMatches({ status } = {}) {
+    return this.listTransactions({ type: TxType.TOLL })
+      .filter((t) => !status || (t.tripMatch?.status ?? MatchStatus.UNMATCHED) === status)
+      .map((t) => ({ txId: t.id, occurredAt: t.occurredAt, provider: t.provider, vehicleId: this.#vehicleOfTx(t)?.vehicleId ?? null, tripId: t.tripId, tollGate: t.plazaName, amountTHB: t.amountTHB, status: t.tripMatch?.status ?? MatchStatus.UNMATCHED, confidence: t.tripMatch?.confidence ?? 0 }));
+  }
+
+  // ---------- dashboard v2 ----------
+  #dashboardV2(now) {
+    const n = now ? toIso(now) : this.clock();
+    const v1 = this.getDashboard({ now: n });
+    const statuses = Object.fromEntries(this.listSyncStatuses(n).map((s) => [s.accountId, s]));
+    const containsMock = Object.values(this.state.transactions).some((t) => t.source === DataSource.MOCK) || Object.values(this.state.balances).some((b) => b.source === DataSource.MOCK);
+    return {
+      ...v1,
+      apiVersion: API_VERSION_V2,
+      dataMode: this.dataMode,
+      containsMockData: this.dataMode === DataMode.MOCK || containsMock,
+      providers: v1.providers.map((p) => ({
+        ...p,
+        developmentPriority: this.providerManager.describeAll().find((d) => d.provider === p.provider || d.id === p.provider)?.developmentPriority ?? null,
+        enabled: this.providerManager.isEnabled(p.provider),
+        connection: this.providerManager.connector(p.provider).describe(),
+        accounts: p.accounts.map((a) => ({ ...a, status: statuses[a.accountId] })),
+      })),
+      sync: { statuses: Object.values(statuses), plan: this.planAutoSync(n) },
+      notificationSettings: this.getNotificationSettings(),
+      expenses: {
+        week: this.getExpenseReport({ period: 'week', at: n }),
+        month: this.getExpenseReport({ period: 'month', at: n }),
+      },
+      tripMatching: {
+        matched: this.getTripMatches({ status: MatchStatus.MATCHED }).length + this.getTripMatches({ status: MatchStatus.CONFIRMED }).length,
+        candidate: this.getTripMatches({ status: MatchStatus.CANDIDATE }).length,
+        unmatched: this.getTripMatches().filter((m) => [MatchStatus.UNMATCHED, MatchStatus.AMBIGUOUS].includes(m.status)).length,
+      },
+    };
+  }
+
   /** PDPA: erase everything stored on this device. */
   async wipe() {
+    await this.secretStore.clear();
     await this.store.clear();
+    this.state.settings.notifications = defaultNotificationSettings();
     this.#reindex();
     this.#emit('store:wiped', {});
   }

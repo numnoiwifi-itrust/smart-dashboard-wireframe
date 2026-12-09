@@ -3,6 +3,10 @@
 // or from its own approved background mechanism. (Phase 1 does not create scheduled tasks.)
 
 import { DAY_MS, OutstandingStatus, formatThaiDateTime, fromSatang, toSatang } from '../model.js';
+import { lowBalanceThreshold, dueSoonDaysFor } from '../notifications/settings.js';
+
+const MOCK = 'mock';
+const mockTitle = (isMock, t) => (isMock ? `MOCK · ${t}` : t);
 
 export const AlertRule = Object.freeze({
   LOW_BALANCE: 'low-balance',
@@ -43,7 +47,8 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
   for (const [cardId, bal] of Object.entries(latestBalances(state))) {
     const card = state.cards[cardId];
     if (!card || card.archived) continue;
-    const threshold = card.lowBalanceTHB ?? s.lowBalanceTHB;
+    const threshold = lowBalanceThreshold(s, card);
+    const isMock = bal.source === MOCK;
     if (toSatang(bal.amountTHB) < toSatang(threshold)) {
       out.push({
         id: `${AlertRule.LOW_BALANCE}:${cardId}:${bal.asOf}`,
@@ -51,9 +56,9 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
         targetType: 'card',
         targetId: cardId,
         severity: Severity.WARNING,
-        title: `ยอดเงิน ${providerName(card.provider)} ต่ำ`,
+        title: mockTitle(isMock, `ยอดเงิน ${providerName(card.provider)} ต่ำ`),
         body: `บัตร ${card.maskedNumber}${card.label ? ` (${card.label})` : ''} เหลือ ${bal.amountTHB.toFixed(2)} บาท ต่ำกว่าเกณฑ์ ${Number(threshold).toFixed(2)} บาท`,
-        data: { provider: card.provider, amountTHB: bal.amountTHB, thresholdTHB: threshold, asOf: bal.asOf },
+        data: { provider: card.provider, amountTHB: bal.amountTHB, thresholdTHB: threshold, asOf: bal.asOf, isMock },
         scheduledAt: nowIso,
       });
     }
@@ -73,11 +78,11 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
         targetType: 'outstanding',
         targetId: o.id,
         severity: Severity.CRITICAL,
-        title: `${providerName(o.provider)} เลยกำหนดชำระ`,
+        title: mockTitle(o.source === MOCK, `${providerName(o.provider)} เลยกำหนดชำระ`),
         body: o.confidence === 'possible'
           ? `ทะเบียน ${o.plate} อาจมียอดค้างจากการผ่าน${o.plazaName} ที่เลยกำหนด 7 วันแล้ว กรุณาตรวจสอบที่หน้าค้นหาทางการ`
           : `ทะเบียน ${o.plate} ผ่าน${o.plazaName} เลยกำหนดชำระแล้ว อาจมีค่าปรับเพิ่ม กรุณาตรวจสอบและชำระผ่านช่องทางทางการ`,
-        data: { provider: o.provider, plate: o.plate, dueDate: o.dueDate, amountTHB: o.amountTHB, confidence: o.confidence },
+        data: { provider: o.provider, plate: o.plate, dueDate: o.dueDate, amountTHB: o.amountTHB, confidence: o.confidence, isMock: o.source === MOCK },
         scheduledAt: nowIso,
       });
       continue;
@@ -86,7 +91,7 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
       const msLeft = new Date(o.dueDate).getTime() - nowMs;
       const daysLeft = Math.ceil(msLeft / DAY_MS);
       // pick the tightest stage reached, e.g. [3,1]: D-3 then D-1
-      const stages = [...s.dueSoonDays].sort((a, b) => a - b);
+      const stages = [...dueSoonDaysFor(s, o.provider)].sort((a, b) => a - b);
       const stage = stages.find((d) => daysLeft <= d);
       if (stage !== undefined) {
         out.push({
@@ -95,9 +100,9 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
           targetType: 'outstanding',
           targetId: o.id,
           severity: stage <= 1 ? Severity.CRITICAL : Severity.WARNING,
-          title: `${providerName(o.provider)} ใกล้ครบกำหนดชำระ (D-${stage})`,
+          title: mockTitle(o.source === MOCK, `${providerName(o.provider)} ใกล้ครบกำหนดชำระ (D-${stage})`),
           body: `ทะเบียน ${o.plate} ${o.confidence === 'possible' ? 'อาจมียอดค้างจากการ' : ''}ผ่าน${o.plazaName} ${o.amountTHB != null ? `${o.amountTHB.toFixed(2)} บาท ` : ''}ครบกำหนด ${formatThaiDateTime(o.dueDate)}`,
-          data: { provider: o.provider, plate: o.plate, dueDate: o.dueDate, daysLeft, stage, amountTHB: o.amountTHB, confidence: o.confidence },
+          data: { provider: o.provider, plate: o.plate, dueDate: o.dueDate, daysLeft, stage, amountTHB: o.amountTHB, confidence: o.confidence, isMock: o.source === MOCK },
           scheduledAt: nowIso,
         });
       }
@@ -114,9 +119,9 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
       targetType: 'vehicle',
       targetId: plate,
       severity: Severity.INFO,
-      title: `มียอด ${providerName(provider)} ค้างชำระ`,
+      title: mockTitle(items.some((x) => x.o.source === MOCK), `มียอด ${providerName(provider)} ค้างชำระ`),
       body: `ทะเบียน ${plate} มี ${items.length} รายการ${known.length ? ` รวม ${fromSatang(totalS).toFixed(2)} บาท` : ''}${known.length < items.length ? ` (${items.length - known.length} รายการยังไม่ทราบยอด)` : ''}`,
-      data: { provider, plate, count: items.length, totalKnownTHB: fromSatang(totalS), outstandingIds: ids },
+      data: { provider, plate, count: items.length, totalKnownTHB: fromSatang(totalS), outstandingIds: ids, isMock: items.some((x) => x.o.source === MOCK) },
       scheduledAt: nowIso,
     });
   }
@@ -132,7 +137,7 @@ export function evaluateRules(state, nowIso, { providerName = (p) => p } = {}) {
         targetType: 'account',
         targetId: ls.accountId,
         severity: Severity.INFO,
-        title: `ข้อมูล ${providerName(ls.provider)} ไม่ได้อัปเดต ${Math.floor(ageDays)} วัน`,
+        title: mockTitle(ls.method === MOCK, `ข้อมูล ${providerName(ls.provider)} ไม่ได้อัปเดต ${Math.floor(ageDays)} วัน`),
         body: `อัปเดตล่าสุด ${formatThaiDateTime(ls.syncedAt)} — กรุณาบันทึกยอดหรือนำเข้า Statement ใหม่`,
         data: { provider: ls.provider, accountId: ls.accountId, syncedAt: ls.syncedAt, ageDays: Math.floor(ageDays) },
         scheduledAt: nowIso,

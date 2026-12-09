@@ -1,13 +1,14 @@
 {
   "name": "@dashx/smart-toll",
-  "version": "0.1.0-poc",
-  "description": "Dash X Universal Toll Engine — Phase 1 PoC (Easy Pass, M-Flow, M-Pass). Standalone, zero dependencies.",
+  "version": "0.2.0-phase2",
+  "description": "Dash X Universal Toll Engine — Phase 2 (Easy Pass, M-Pass, M-Flow). Standalone, zero dependencies.",
   "private": true,
   "type": "module",
   "main": "src/index.js",
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "demo": "node demo/demo.mjs"
+    "demo": "node demo/demo.mjs",
+    "smoke:browser": "node test/browser/smoke.mjs"
   }
 }

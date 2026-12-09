@@ -4,7 +4,7 @@
 import { MemoryStorage } from './storage/memory.js';
 import { SCHEMA_VERSION, ErrorCode, TollError } from './model.js';
 
-const COLLECTIONS = ['accounts', 'cards', 'vehicles', 'balances', 'transactions', 'outstanding', 'payments', 'notifications', 'lastSync'];
+const COLLECTIONS = ['accounts', 'cards', 'vehicles', 'balances', 'transactions', 'outstanding', 'payments', 'notifications', 'lastSync', 'connections'];
 
 export function emptyState() {
   const s = { schemaVersion: SCHEMA_VERSION, savedAt: null, settings: { lowBalanceTHB: 200, dueSoonDays: [3, 1], staleSyncDays: 7 } };

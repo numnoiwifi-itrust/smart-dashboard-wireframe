@@ -11,3 +11,14 @@ export { parseStatement, parseStatementDate, CANONICAL_COLUMNS } from './importe
 export { parseCsv } from './importer/csv.js';
 export { AlertRule, Severity, evaluateRules } from './alerts/alert-engine.js';
 export { matchTollsToTrips, toExpense } from './integrations/index.js';
+// ---- Phase 2 ----
+export { DataMode, API_VERSION_V2 } from './engine.js';
+export { ProviderManager, DEVELOPMENT_PRIORITY } from './core/provider-manager.js';
+export { SyncManager, ConnectionStatus, Freshness, DEFAULT_SYNC_POLICY, backoffDelay } from './sync/sync-manager.js';
+export { UnavailableConnector, PartnerApiConnector, MockConnector, ConnectorKind, pkceChallenge } from './sync/connectors.js';
+export { ProviderError, ProviderErrorCode, redact, isTransient } from './sync/errors.js';
+export { MemorySecretStore, StorageSecretStore } from './sync/secret-store.js';
+export { defaultNotificationSettings, fromPwaCategories, toPwaCategories, toPwaNotice, PWA_CATEGORY_KEY, RULES as NOTIFICATION_RULES } from './notifications/settings.js';
+export { buildExpenseReport } from './expenses/expense-report.js';
+export { reconcileTollsWithTrips, MatchStatus, MATCH_THRESHOLDS } from './trips/trip-matcher.js';
+export { toPwaExpense } from './integrations/pwa-compat.js';

@@ -95,6 +95,7 @@ export function periodKey(iso, period) {
   if (period === 'day') return `${p.y}-${mm}-${dd}`;
   if (period === 'month') return `${p.y}-${mm}`;
   if (period === 'year') return `${p.y}`;
+  if (period === 'week') return isoWeekKey(p);
   if (period === 'lifetime') return 'lifetime';
   fail(ErrorCode.VALIDATION, `Unknown period: ${period}`);
 }
@@ -156,4 +157,14 @@ export function formatThaiDateTime(iso) {
   const hh = String(d.getUTCHours()).padStart(2, '0');
   const mi = String(d.getUTCMinutes()).padStart(2, '0');
   return `${d.getUTCDate()} ${TH_MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear() + 543} ${hh}:${mi}`;
+}
+
+/** ISO-8601 week (Monday start) of a Bangkok calendar date, e.g. "2026-W50". */
+function isoWeekKey({ y, m, d }) {
+  const date = new Date(Date.UTC(y, m - 1, d));
+  const dow = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() + 4 - dow);
+  const wy = date.getUTCFullYear();
+  const week = Math.ceil(((date - Date.UTC(wy, 0, 1)) / DAY_MS + 1) / 7);
+  return `${wy}-W${String(week).padStart(2, '0')}`;
 }
