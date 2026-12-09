@@ -49,7 +49,7 @@ def verify():
 
     # Render/initialization lines containing protected calls must remain verbatim.
     current_calls = protected_calls(current)
-    if b"DX365_REV=440" in current:
+    if b"DX365_REV=440" in current or b"DX365_REV=441" in current:
         read_only_adapter = segment(current, "function dx440LiveNoticeSample(", "function dx440NoticeSample(")
         additions = protected_calls(read_only_adapter)
         assert [line.strip() for line in additions] == [
@@ -61,7 +61,7 @@ def verify():
             current_calls.remove(line)
     assert protected_calls(baseline) == current_calls, "Protected call sites changed"
     print("PASS protected call sites and Rev.440 read-only consumer")
-    for path in ("vehicle-cloud", "ai-gateway", "native-split-poc"):
+    for path in ("vehicle-cloud", "ai-gateway", "native-split-poc", "smart-toll"):
         assert not git("diff", "--name-only", BASE, "--", path), path
         assert not git("ls-files", "--others", "--exclude-standard", "--", path), path
     print("PASS protected directories")
