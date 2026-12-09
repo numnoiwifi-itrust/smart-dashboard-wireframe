@@ -49,7 +49,7 @@ def verify():
 
     # Render/initialization lines containing protected calls must remain verbatim.
     current_calls = protected_calls(current)
-    if b"DX365_REV=440" in current or b"DX365_REV=441" in current:
+    if re.search(rb"DX365_REV=(440|441|442)\b", current):
         read_only_adapter = segment(current, "function dx440LiveNoticeSample(", "function dx440NoticeSample(")
         additions = protected_calls(read_only_adapter)
         assert [line.strip() for line in additions] == [
