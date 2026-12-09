@@ -48,7 +48,19 @@ def verify():
         return [line for line in data.splitlines(keepends=True) if call_sites.search(line)]
 
     # Render/initialization lines containing protected calls must remain verbatim.
-    assert protected_calls(baseline) == protected_calls(current), "Protected call sites changed"
+    current_calls = protected_calls(current)
+    if b"DX365_REV=440" in current:
+        read_only_adapter = segment(current, "function dx440LiveNoticeSample(", "function dx440NoticeSample(")
+        additions = protected_calls(read_only_adapter)
+        assert [line.strip() for line in additions] == [
+            b"function dx440LiveNoticeSample(read=dxGacMetric,status=dxGacState,reading=dxGacReading){",
+            b"charging:Number.isFinite(soc)&&DashXVehicleData.chargeStatus({state:'live',reading:reading()})==='charging'"
+        ], "Unexpected protected dependency in Rev.440 adapter"
+        for line in additions:
+            assert current_calls.count(line) == 1
+            current_calls.remove(line)
+    assert protected_calls(baseline) == current_calls, "Protected call sites changed"
+    print("PASS protected call sites and Rev.440 read-only consumer")
     for path in ("vehicle-cloud", "ai-gateway", "native-split-poc"):
         assert not git("diff", "--name-only", BASE, "--", path), path
         assert not git("ls-files", "--others", "--exclude-standard", "--", path), path
