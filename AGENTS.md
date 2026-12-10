@@ -1,0 +1,6 @@
+# DASH X — ข้อตกลงใน PWA
+
+- ใช้ [มาตรฐาน QA](docs/QA-STANDARD.md) วิเคราะห์ Git Diff และเลือกระดับ Quick Test, Impact Test หรือ Full Regression ก่อนเริ่มงานทุก Revision
+- รักษา Protected GAC Engine ทั้ง 7 ช่วง, Authentication, Session และ Token, Vehicle Cloud, Backend และงาน Team 2 ตามขอบเขตที่ Project Owner อนุมัติ และตรวจ Anchors, SHA-256 และ byte-for-byte ก่อนส่งมอบ
+- ใช้มาตรฐาน UI เดิม รวมถึง [Home](docs/home-theme-geometry-v1.md), [Theme](docs/theme-graphic-design-v1.md), [Navigation](docs/bottom-navigation-standard-v1.md) และ [Smooth Animation](docs/global-ui-standard-smooth-animation.md)
+- เก็บงานค้างของแต่ละทีมไว้ และดำเนินการ Commit, Push, Merge หรือ Deploy เมื่อ Project Owner อนุมัติ
