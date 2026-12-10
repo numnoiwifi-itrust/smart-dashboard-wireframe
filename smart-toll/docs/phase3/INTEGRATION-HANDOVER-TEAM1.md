@@ -37,7 +37,7 @@ import {
 // dataMode: 'dev' (ข้อมูลผู้ใช้กรอก/นำเข้า) | 'mock' (สาธิต, แยก Storage key) | 'live' (ใช้เมื่อมีช่องทางที่ได้รับอนุญาตเท่านั้น)
 const engine = await createTollEngine({
   dataMode: 'dev',
-  storage: new WebStorageAdapter(localStorage) // prefix เริ่มต้น 'dashx.smarttoll.',
+  storage: new WebStorageAdapter(localStorage), // prefix เริ่มต้น 'dashx.smarttoll.'
 });
 
 // อ่านค่าการแจ้งเตือนจาก PWA (Rev.439) แบบอ่านอย่างเดียว — Engine ไม่เขียนกลับไปที่ key ของทีม 1
