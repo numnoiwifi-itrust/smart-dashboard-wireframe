@@ -1,6 +1,8 @@
-# Smart Toll Integration Starter Kit สำหรับทีม 1 (Phase 4)
+# Smart Toll Integration Starter Kit สำหรับทีม 1 (Phase 5)
 
-Engine `0.4.0-phase4` · Integration Contract `3.1` (เพิ่มจาก 3.0 แบบไม่กระทบของเดิม) · Zero dependency
+Engine `0.5.0-phase5` · Integration Contract `3.1` (Phase 5 ไม่เปลี่ยน Contract) · Zero dependency
+
+> **Phase 5 ใหม่:** ดู [INSTALL.md](INSTALL.md) (ติดตั้ง), [MIGRATION.md](MIGRATION.md) (ย้ายจาก Phase 4), [API-PHASE5.md](API-PHASE5.md) (API ใหม่ทั้งหมด), `quickstart-phase5.mjs` (ตัวอย่างที่รันได้) และ `share-target-sw.js` (Service Worker สำหรับ Web Share Target)
 
 > ชุดนี้เป็นตัวอย่างและเอกสารสำหรับเชื่อมต่อเท่านั้น ทีม 2 ไม่ได้แก้ไขโค้ดของ PWA, Hybrid Android หรือ Protected GAC Engine
 

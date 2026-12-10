@@ -54,7 +54,7 @@ async function connectAll(engine, acc) {
 }
 
 // ---------------- provider adapters ----------------
-test('engine version is Phase 4 (Phase 3 features retained)', () => assert.equal(ENGINE_VERSION, '0.4.0-phase4'));
+test('engine version is Phase 5 (Phase 3 features retained)', () => assert.equal(ENGINE_VERSION, '0.5.0-phase5'));
 
 test('Provider classes: data types per provider', () => {
   const p = createPhase3Providers();

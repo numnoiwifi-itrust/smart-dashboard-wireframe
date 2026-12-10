@@ -45,3 +45,15 @@ export { parseProviderEmail, readMail, PROVIDER_MAIL_DOMAINS } from './phase4/pa
 export { parseExatCardList, EXAT_CARD_LIST_PROFILE } from './phase4/parsers/exat-card-list.js';
 export { parseExatUsageReport, EXAT_USAGE_PROFILE, EXAT_TYPE_MAP } from './phase4/parsers/exat-usage-report.js';
 export { extractPdfText } from './phase4/parsers/pdf-text.js';
+// ---- Phase 5 ----
+export { SmartStatementEngine, ImportStatus } from './phase5/statement-engine.js';
+export { DocType, sniffFormat, classifyText, readDocument } from './phase5/classifier.js';
+export { readZip, isZip } from './phase5/zip.js';
+export { readXlsx, excelSerialToIso, rowsToCsv } from './phase5/xlsx.js';
+export { readMailParts } from './phase5/mail.js';
+export { parseMPassStatement, parseMFlowBill, readGenericRows } from './phase5/parsers/provisional.js';
+export { ShareImporter, filesFromFormData, fromAndroidShare, webShareTargetManifest, SHARE_TARGET_ACTION, ACCEPTED_MIME } from './phase5/share.js';
+export { SmartInbox, fileSystemAccessFolder, hostFolder } from './phase5/smart-inbox.js';
+export { NotificationAccessManager, DEFAULT_ALLOWLIST, DropReason } from './phase5/notification-access.js';
+export { CompanionOutbox, CompanionHub, LoopbackTransport, HostBridgeTransport, RelayTransport, backoffMs, DEFAULT_BACKOFF } from './phase5/companion-sync.js';
+export { DataSourceManager, SourceKind, SOURCE_TRUST } from './phase5/data-source-manager.js';

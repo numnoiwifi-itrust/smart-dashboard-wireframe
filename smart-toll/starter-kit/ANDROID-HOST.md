@@ -60,3 +60,28 @@ class TollNotificationListener : NotificationListenerService() {
 
 - Session ของช่องทาง Authorized Web (ถ้าในอนาคตได้รับอนุญาต) ต้องเก็บใน Android Keystore หรือ EncryptedSharedPreferences ผ่าน SecretStore ของ Engine
 - Pairing secret ของ Companion ก็ต้องเก็บใน Keystore เช่นเดียวกัน
+
+---
+
+## Phase 5 เพิ่มเติม (สเปกเท่านั้น ยังไม่ได้ Build บนอุปกรณ์จริง)
+
+### 5.1 แชร์หลายไฟล์ในครั้งเดียว
+- เพิ่ม `ACTION_SEND_MULTIPLE` และชนิด `message/rfc822`, `text/csv`, `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`
+- อ่านแต่ละ `content://` URI ด้วยสิทธิ์ชั่วคราวที่แอปต้นทางให้มา แล้วส่ง `{ files:[{name,mime,base64}], text }` เข้า `ShareImporter.fromAndroid()` (สูงสุด 20 ไฟล์ ไฟล์ละไม่เกิน 20 MB)
+- ไม่คัดลอกไฟล์ไปเก็บไว้ที่อื่น
+
+### 5.2 Smart Inbox (โฟลเดอร์ที่ผู้ใช้เลือกเอง)
+- `ACTION_OPEN_DOCUMENT_TREE` ครั้งเดียว แล้ว `takePersistableUriPermission(uri, FLAG_GRANT_READ_URI_PERMISSION)` (อ่านอย่างเดียว)
+- Bridge: `list()` คืน `[{id: documentId, name, size, lastModified, mime}]` และ `read(id)` คืน base64
+- เรียก `inbox.scan()` ตอนเปิดแอปหรือกลับมาที่แอป **ไม่ใช้ WorkManager หรือ Scheduled Task**
+- ผู้ใช้ยกเลิกได้ที่หน้าตั้งค่า (`releasePersistableUriPermission` + `inbox.setEnabled(false)`)
+
+### 5.3 Notification Listener
+- ใช้ `nm.packageFilter()` เป็นตัวกรองฝั่ง Native ทุกครั้งที่เปลี่ยนการตั้งค่า
+- Package ของ M-Pass (`th.co.smarttraffic.mpass`) และ MFlowThai (`th.go.doh.mflow`) มาจากเว็บดัชนีแอปภายนอก ต้องตรวจบนเครื่องจริง (Settings > Apps) แล้วยืนยันด้วย `nm.setAppPackage()`
+- ห้ามส่งการแจ้งเตือนที่ไม่อยู่ใน Allowlist เข้า WebView เด็ดขาด
+
+### 5.4 Companion transport
+- มือถือกับกล่องอยู่ในรถคันเดียวกัน: ใช้ LAN / Wi-Fi Direct / Nearby Connections / Bluetooth แล้วห่อเป็น `HostBridgeTransport({ send(envelope) })`
+- เก็บ `pairingSecret` ใน Android Keystore (EncryptedSharedPreferences) ทั้งสองฝั่ง
+- เรียก `outbox.flush()` เมื่อเปิดแอปและเมื่อ `ConnectivityManager` แจ้งว่ามีเครือข่าย (ไม่ตั้งเวลาเอง)
