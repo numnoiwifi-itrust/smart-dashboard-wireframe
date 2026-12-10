@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="919" viewBox="0 0 1920 919" preserveAspectRatio="none"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="919" viewBox="0 0 1920 919" preserveAspectRatio="none">
+<defs>
 <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8dbe0"/><stop offset=".28" stop-color="#f3f4f6"/><stop offset=".76" stop-color="#f3f4f6"/><stop offset="1" stop-color="#d8dbe0"/></linearGradient>
 <linearGradient id="steel" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#d8dbe0"/><stop offset=".19" stop-color="#c5c9ce"/><stop offset=".36" stop-color="#fff"/><stop offset=".43" stop-color="#c5c9ce"/><stop offset=".7" stop-color="#d8dbe0"/><stop offset="1" stop-color="#c5c9ce"/></linearGradient>
 <linearGradient id="ray"><stop stop-color="#d71030" stop-opacity="0"/><stop offset=".19" stop-color="#d71030"/><stop offset=".35" stop-color="#fff"/><stop offset=".43" stop-color="#ff6d80"/><stop offset=".66" stop-color="#d71030"/><stop offset="1" stop-color="#d71030" stop-opacity="0"/></linearGradient>
@@ -6,10 +7,34 @@
 <pattern id="hex" width="27" height="23.4" patternUnits="userSpaceOnUse"><path d="M7 1H20L26 11.7 20 22.4H7L1 11.7Z" fill="none" stroke="#b3b8c1" stroke-width="1.4"/><path d="M7 1H20L26 11.7" fill="none" stroke="#fff" stroke-opacity=".3"/></pattern>
 <pattern id="brush" width="23" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0 .5H23M0 3.1H16M12 4.3H22" stroke="#fff" opacity=".22" stroke-width=".4"/></pattern>
 <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
-<mask id="topFade"><ellipse cx="80" cy="0" rx="570" ry="170" fill="url(#fade)"/></mask><mask id="rightFade"><ellipse cx="1900" cy="919" rx="520" ry="190" fill="url(#fade)"/></mask>
-<clipPath id="ribbons"><path d="M0 112Q165 82 318 0H1015Q610 27 0 184Z M0 919Q370 835 840 862Q1430 836 1920 720V919H1510Q1660 845 1920 770Q1100 1010 0 919Z"/></clipPath>
-<filter id="blur"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<linearGradient id="top-metal" x2="0" y2="1"><stop stop-color="#f9fafc"/><stop offset="1" stop-color="#e5e9ee"/></linearGradient>
+<linearGradient id="reflect"><stop stop-color="#ff2d4366"/><stop offset=".34" stop-color="#fff5"/><stop offset=".57" stop-color="#fff1"/><stop offset="1" stop-color="#ff0b2044"/></linearGradient>
+<linearGradient id="stripe-glow"><stop stop-color="#ff263900"/><stop offset=".28" stop-color="#ff172f"/><stop offset=".7" stop-color="#ff172f"/><stop offset="1" stop-color="#ff263900"/></linearGradient>
+<pattern id="carbon" width="12" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)"><path d="M0 0h6v5H0zM6 5h6v5H6z" fill="#7e909f"/><path d="M0 1h6M6 6h6" stroke="#fff" opacity=".14" stroke-width=".65"/></pattern>
+<pattern id="checks" width="46" height="34" patternUnits="userSpaceOnUse" patternTransform="skewX(-38) rotate(-18)"><path d="M0 0h23v17H0zM23 17h23v17H23z" fill="#7e909f"/></pattern>
+<mask id="top-texture"><ellipse cx="222" cy="6" rx="534" ry="129" fill="url(#fade)"/><ellipse cx="1836" cy="0" rx="181" ry="91" fill="url(#fade)"/></mask>
+<mask id="media-texture" maskUnits="userSpaceOnUse" x="1344" y="104" width="576" height="664"><ellipse cx="1920" cy="756" rx="300" ry="160" fill="url(#fade)"/><ellipse cx="1344" cy="757" rx="220" ry="120" fill="url(#fade)"/></mask>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<view id="header" viewBox="0 0 1920 84" preserveAspectRatio="none"/>
+<view id="media" viewBox="1344 104 576 664" preserveAspectRatio="none"/>
+<view id="footer" viewBox="0 865 1920 54" preserveAspectRatio="none"/>
 <rect width="1920" height="919" fill="url(#base)"/>
-<rect width="1920" height="919" fill="url(#hex)" mask="url(#topFade)"/><rect width="1920" height="919" fill="url(#hex)" mask="url(#rightFade)"/>
-<g clip-path="url(#ribbons)"><rect width="1920" height="919" fill="url(#steel)"/><rect width="1920" height="919" fill="url(#brush)"/></g>
-<g fill="none"><path d="M0 173Q240 128 328 72T1015 0M920 66Q1300 20 1570 0M0 911Q260 826 865 865T1920 733M970 919Q1425 894 1920 754" stroke="url(#ray)" stroke-width="13" filter="url(#blur)" opacity=".45"/><path d="M0 173Q240 128 328 72T1015 0M920 66Q1300 20 1570 0M0 911Q260 826 865 865T1920 733M970 919Q1425 894 1920 754" stroke="url(#ray)" stroke-width="2.8"/><path d="M0 146Q210 100 327 30L507 0M1360 919Q1690 812 1920 781" stroke="url(#ray2)" stroke-width="1.2"/><path d="M0 70H1920M0 866H1920" stroke="url(#ray)" stroke-width="1" opacity=".7"/></g></svg>
+<rect width="1920" height="84" fill="url(#top-metal)"/>
+<rect width="1920" height="84" fill="url(#hex)" mask="url(#top-texture)"/>
+<path d="M477 84 609 0h236L685 42 580 84z" fill="url(#steel)"/>
+<path d="M522 84 663 0h101L557 84z" fill="#ed1229"/>
+<path d="M542 84 720 0M556 84 757 0" fill="none" stroke="#fff5f8" stroke-width="2.7"/>
+<path d="M579 84 785 0h51L638 57z" fill="#3b4757" opacity=".8"/>
+<path d="M0 83H1920" fill="none" stroke="url(#reflect)"/>
+<rect x="1344" y="104" width="576" height="664" fill="url(#base)"/>
+<rect x="1344" y="104" width="576" height="664" fill="url(#carbon)" mask="url(#media-texture)" opacity=".6"/>
+<path d="M1460 768Q1670 752 1845 669L1920 611v157Z" fill="url(#checks)" opacity=".38"/>
+<path d="M1420 768Q1713 783 1920 668v100Z" fill="url(#steel)" opacity=".87"/>
+<path d="M1582 768Q1770 770 1920 679v18q-141 75-275 71Z" fill="#e91628"/>
+<path d="M1644 768Q1772 769 1920 696m-169 72q94-15 169-68" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path d="M1365 768Q1687 790 1910 685" fill="none" stroke="#fb2543" stroke-width="6" filter="url(#glow)" opacity=".43"/>
+<path d="M38 919Q281 890 467 864h163L416 896 280 919ZM1396 919l197-55h123l-126 55Z" fill="url(#steel)"/>
+<path d="M101 919Q268 893 542 864h50l-296 55ZM1473 919l167-55h47l-115 55Z" fill="#e8112a"/>
+<path d="M131 919Q263 904 560 864M1487 919l175-55" stroke="#fff" stroke-width="2.5" fill="none"/>
+</svg>

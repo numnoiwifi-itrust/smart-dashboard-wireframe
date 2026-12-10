@@ -3979,9 +3979,9 @@ body.car-fullscreen-lock{overflow:hidden}
 /* Rev.334 — approved Sport Performance, DX-HOME-UI-V1.0 / DX-THEME-UI-V1.0.
    Paint-only: no dimensions, typography metrics, border widths, layout or hit targets. */
 .shell:not(.admin) #demoFrame[data-skin="sport"][data-wallpaper="preset-sport"]{
- --sp-bg:#f3f4f6;--sp-ink:#20252c;--sp-muted:#505c6c;--sp-edge:#a9b2be;
+ --sp-bg:#eff2f6;--sp-ink:#172130;--sp-muted:#495666;--sp-edge:#b4becb;
  --sp-panel:linear-gradient(145deg,#f9fafbe8,#f0f2f5ed);
- --sp-card:linear-gradient(150deg,#ffffff,#e3e6eb);
+ --sp-card:linear-gradient(150deg,#fcfdff,#eff2f6 54%,#e4e9f0);
  --sp-control:linear-gradient(150deg,#ffffff,#e2e6eb);
  --sp-edge-hi:#fff;--sp-edge-red:#ef56708a;--sp-shade:#3443542e;
  --sp-accent:#b90d30;--sp-ring-track:#ccd0d6;
@@ -3990,9 +3990,9 @@ body.car-fullscreen-lock{overflow:hidden}
  --appearance-accent:var(--sp-accent);background-color:var(--sp-bg);color:var(--sp-ink);color-scheme:light;
 }
 .shell:not(.admin) #demoFrame[data-skin="sport"][data-wallpaper="preset-sport"][data-appearance="dark"]{
- filter:none;--sp-bg:#101115;--sp-ink:#f3f4f7;--sp-muted:#b5beca;--sp-edge:#626b78;
- --sp-panel:linear-gradient(150deg,#17191ed6,#101116ed);
- --sp-card:linear-gradient(150deg,#23262d,#121419);
+ filter:none;--sp-bg:#0a0e13;--sp-ink:#f5f7fb;--sp-muted:#b8c5d1;--sp-edge:#52616d;
+ --sp-panel:linear-gradient(150deg,#151e25e8,#090d11f2);
+ --sp-card:linear-gradient(150deg,#18232c,#10171e 55%,#0b1016);
  --sp-control:linear-gradient(150deg,#292e37,#15171d);
  --sp-edge-hi:#d7dde374;--sp-edge-red:#ff4b625b;--sp-shade:#0008;
  --sp-accent:#ff4c65;--sp-ring-track:#353b44;color-scheme:dark;
@@ -6355,6 +6355,138 @@ html .shell #demoFrame#demoFrame [data-dx427-note],html .shell #demoFrame#demoFr
 .shell.mobile #demoFrame #content .dx-account-v2,.shell.tablet.pad-portrait #demoFrame #content .dx-account-v2{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){#demoFrame #content .dx-account-v2{grid-template-columns:minmax(0,1fr)}}
 @container(max-width:350px){#demoFrame .dx-account-plans{grid-template-columns:minmax(0,1fr)}}
+</style><style id="dx456-responsive-navigation">
+.shell.mobile #demoFrame>#top>.top-right{gap:clamp(1px,1cqw,5px)}
+.shell.mobile #demoFrame>#top .mono-top-icon{width:clamp(23px,8cqw,27px)}
+.shell.mobile #demoFrame>#top,.shell.mobile #demoFrame>#top:has(>.clock-pos-left),.shell.mobile #demoFrame>#top:has(>.clock-pos-right){grid-template-columns:minmax(0,1fr) auto max-content}
+.shell.mobile #demoFrame>#top:not(:has(>.mono-clock)){grid-template-columns:minmax(0,1fr) 0 max-content}
+#demoFrame .topbar-ai-label{white-space:nowrap}
+.shell.mobile.battery-page #demoFrame{--dx456-phone-heading-size:calc(16px * var(--dashboard-text-scale,1))}
+.shell.mobile.battery-page #demoFrame#demoFrame .main>#heading{font-size:var(--dx456-phone-heading-size)!important;font-weight:700;line-height:24px!important;height:24px;min-height:24px;align-self:stretch}
+#demoFrame .dx456-notice-list{display:grid;gap:6px;margin:0;padding:0;list-style:none;min-width:0}
+#demoFrame .dx456-notice-card{display:grid;gap:4px;padding:8px;min-width:0}
+#demoFrame .dx456-notice-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
+#demoFrame .dx456-notice-time,#demoFrame .dx456-notice-table th:first-child,#demoFrame .dx456-notice-table td:first-child{white-space:nowrap;word-break:normal;font-variant-numeric:tabular-nums}
+#demoFrame .dx456-notice-card :is(p,strong){margin:0;min-width:0;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+#demoFrame .dx456-notice-card footer{display:flex;justify-content:flex-end}
+.shell.mobile #demoFrame .body:not(.route-snapshot) .main #content .tablewrap{max-width:100%;overflow-x:auto}
+.shell.mobile #demoFrame .body:not(.route-snapshot) .main #content .tablewrap :is(th,td){word-break:normal}
+.shell.mobile #demoFrame :is(.auto-notice-copy,.route-popup-title){min-width:0;word-break:normal;overflow-wrap:anywhere}
+#demoFrame .body:not(.route-snapshot) #content :is(.renewal-cost-section,.renewal-cost-section>h3,.renewal-cost-grid,.charge-compare-graph,.bh-full-chart,.dz285-chart):not(.ui-popup-inner *){background:transparent!important;box-shadow:none!important}
+#demoFrame .body:not(.route-snapshot) #content :is(.renewal-cost-section,.charge-compare-graph,.bh-full-chart,.dz285-chart):not(.ui-popup-inner *)::before,
+#demoFrame .body:not(.route-snapshot) #content :is(.renewal-cost-section,.charge-compare-graph,.bh-full-chart,.dz285-chart):not(.ui-popup-inner *)::after{background:transparent!important;box-shadow:none!important}
+</style><style id="dx456-sport-studio">
+#demoFrame[data-skin="sport"][data-appearance="light"]{
+ --sport-studio:url("./assets/themes/sport-studio-light.jpg");
+ --sport-header-art:url("./assets/themes/sport-performance-light.svg#header");
+ --sport-media-art:url("./assets/themes/sport-performance-light.svg#media");
+ --sport-studio-edge:#eff2f6cd;--sport-studio-scrim:#fff1;
+ --sport-nav-ink:#b5072a;--sport-selected:linear-gradient(155deg,#fff4f6,#ffd9e0 72%,#ffc0cd);
+ --sport-selected-border:#d82044;--sport-red-glow:#e0113d33;
+ --sport-track-fill:linear-gradient(180deg,#f9f5f7,#ffe9ed 56%,#ffd0da);
+ --sport-track-reflection:#ff496a62;--sport-track-edge:#ff426b;
+ --sport-track-highlight:#fff9;
+ --sport-nav-halo:#ec174342;--sport-nav-ray:#ff284f50;
+ --sport-nav-line:#ea1539;--sport-nav-bloom:#e500453d;
+}
+#demoFrame[data-skin="sport"][data-appearance="dark"]{
+ --sport-studio:url("./assets/themes/sport-studio-dark.jpg");
+ --sport-header-art:url("./assets/themes/sport-performance-dark.svg#header");
+ --sport-media-art:url("./assets/themes/sport-performance-dark.svg#media");
+ --sport-studio-edge:#0b1015e0;--sport-studio-scrim:#06080a1a;
+ --sport-selected:linear-gradient(155deg,#3b1e28,#180e16 65%,#360b17);
+ --sport-selected-border:#ee193c;--sport-red-glow:#ff254552;
+ --sport-track-fill:linear-gradient(180deg,#191d21,#28151a 66%,#420511);
+ --sport-track-reflection:#ff143f8a;--sport-track-edge:#ff113f;
+ --sport-track-highlight:#fff3;
+ --sport-nav-halo:#ff0b41a6;--sport-nav-ray:#ff1d43a6;
+ --sport-nav-ink:#fff2f4;--sport-nav-line:#ff1238;--sport-nav-bloom:#ff173e;
+}
+.shell #demoFrame[data-skin="sport"][data-appearance] .home7 .vehicle-combined>.dx439-showroom{
+ opacity:1;
+ background:linear-gradient(90deg,transparent 45%,var(--sport-studio-edge) 98%),
+  linear-gradient(180deg,var(--sport-studio-scrim),transparent 40%,transparent 80%,var(--sport-studio-edge)),
+  var(--sport-studio) 45% 57% / cover no-repeat!important;
+ /* Feather the backdrop on all four sides without masking the vehicle or gauges. */
+ --sport-studio-mask-x:linear-gradient(90deg,transparent,#000 11%,#000 72%,transparent);
+ --sport-studio-mask-y:linear-gradient(180deg,transparent,#000 16%,#000 83%,transparent);
+ -webkit-mask-image:var(--sport-studio-mask-x),var(--sport-studio-mask-y);
+ -webkit-mask-composite:source-in;
+ mask-image:var(--sport-studio-mask-x),var(--sport-studio-mask-y);
+ mask-composite:intersect;
+}
+#demoFrame[data-skin="sport"] .home7 .vehicle-combined>.dx439-showroom::after{background:radial-gradient(ellipse,#07080b72,transparent 68%)}
+#demoFrame[data-skin="sport"][data-appearance="dark"] .home7 .vehicle-combined>.dx439-showroom::after{background:radial-gradient(ellipse,#05060aaf,transparent 70%)}
+.shell #demoFrame[data-skin="sport"][data-appearance] .media-main-play{
+ background:var(--sport-selected);color:var(--sp-ink);border-color:var(--sport-selected-border);
+ box-shadow:inset 0 -1px 0 var(--sport-selected-border),0 0 7px var(--sport-red-glow);
+}
+/* The selected track catches a red reflection along the inside of its lower edge. */
+.shell:not(.admin) #demoFrame[data-skin="sport"][data-appearance] .media-queue .media-queue-row.current{
+ background:radial-gradient(ellipse at 44% 108%,var(--sport-track-reflection) 0%,transparent 69%),var(--sport-track-fill);
+ border-color:var(--sport-track-edge);color:var(--sp-ink);
+ box-shadow:inset 0 1px 0 var(--sport-track-highlight),inset 0 -1px 0 var(--sport-track-edge),
+  inset 0 0 0 1px var(--sport-track-reflection),inset 0 -5px 9px -6px var(--sport-track-edge),
+  0 0 6px var(--sport-red-glow);
+}
+.shell #demoFrame[data-skin="sport"][data-appearance] #content .home7 .drive-efficiency .dx413-period>button[aria-pressed="true"]{
+ background:var(--sport-selected)!important;border-color:var(--sport-selected-border)!important;
+ color:var(--sp-ink);box-shadow:inset 0 -1px 0 var(--sport-selected-border),0 0 7px var(--sport-red-glow)!important;
+}
+/* Red light follows the active navigation item. Its dimensions and focus ring are shared. */
+.shell:not(.admin) #demoFrame[data-skin="sport"][data-appearance]>#nav .mono-nav.on{
+ background:
+  radial-gradient(ellipse 68% 105% at 39% 108%,var(--sport-nav-halo),transparent 76%),
+  linear-gradient(136deg,transparent 5%,var(--sport-red-glow) 11%,var(--sport-nav-ray) 16%,transparent 19%)!important;
+ color:var(--sport-nav-ink)!important;
+ text-shadow:0 0 4px var(--sport-nav-bloom);
+}
+.shell:not(.admin) #demoFrame[data-skin="sport"][data-appearance]>#nav .mono-nav.on .line-icon{
+ filter:drop-shadow(0 0 2px var(--sport-nav-bloom));
+}
+.shell:not(.admin) #demoFrame[data-skin="sport"][data-appearance]>#nav .mono-nav.on::after{
+ background:var(--sport-nav-line);box-shadow:0 0 5px var(--sport-nav-bloom);
+}
+.shell #demoFrame[data-skin="sport"][data-appearance] :is(.ui-popup-inner,.auto-charge-screen .ac-status-popup){background-color:var(--sp-bg)}
+/* Decoration only. Keep the standard header, panel, navigation and OEM control boxes. */
+.shell:not(.admin) #demoFrame.frame[data-skin="sport"][data-appearance][data-wallpaper="preset-sport"]>#top{
+ background:var(--sport-header-art) center / 100% 100% no-repeat!important;
+}
+.shell:not(.admin).home-overview #demoFrame[data-skin="sport"][data-appearance][data-wallpaper="preset-sport"] #content .home7>.media-panel{
+ background:var(--sport-media-art) center / 100% 100% no-repeat!important;
+}
+.shell:not(.admin) #demoFrame[data-skin="sport"][data-appearance] .media-seek input{accent-color:var(--sport-selected-border)}
+.shell:not(.admin) #demoFrame[data-skin="sport"][data-appearance] .media-main-play{
+ border-color:var(--sport-selected-border);box-shadow:0 0 8px var(--sport-red-glow);
+}
+.shell:not(.mobile):not(.tablet):not(.admin) #demoBezel:not(.bezel-off):has(#demoFrame[data-skin="sport"][data-wallpaper="preset-sport"])::after{
+ content:"";position:absolute;inset:auto 1.4% 4px;block-size:clamp(6px,1vw,13px);
+ background:var(--sport-footer-art) center / 100% 100% no-repeat;pointer-events:none;
+}
+#demoBezel:has(#demoFrame[data-skin="sport"][data-appearance="light"]){--sport-footer-art:url("./assets/themes/sport-performance-light.svg#footer")}
+#demoBezel:has(#demoFrame[data-skin="sport"][data-appearance="dark"]){--sport-footer-art:url("./assets/themes/sport-performance-dark.svg#footer")}
+#demoFrame[data-skin="sport"][data-wallpaper="preset-sport"][data-appearance="light"] .home-map-art{
+ --map-land:#eeeff0;--map-water:#a3e2f4;--map-park:#b6ebcb;--map-route:#008bff;
+}
+#demoFrame[data-skin="sport"][data-wallpaper="preset-sport"][data-appearance="dark"] .home-map-art .map-route{
+ filter:drop-shadow(0 0 5px #1683ff);
+}
+</style><style id="dx456-expense-chart">
+/* Reuse the caption's space inside the existing card. The smartphone caption wrapped. */
+#demoFrame #expenseFitCanvas>.demo-section{padding-block-end:5px}
+#demoFrame #expenseFitCanvas .expense-chart-widget{margin-block-end:0}
+#demoFrame #expenseFitCanvas #expenseChartBody{
+ --expense-caption-space:calc(10.8px + 15.6px * var(--dashboard-text-scale,1));
+ height:calc(var(--expense-chart-height) + var(--expense-caption-space));
+ min-height:calc(var(--expense-chart-height) + var(--expense-caption-space));
+}
+.shell.mobile #demoFrame #expenseFitCanvas #expenseChartBody{
+ --expense-caption-space:calc(12.8px + 31.2px * var(--dashboard-text-scale,1));
+}
+#demoFrame #expenseFitCanvas #expenseChartBody :is(.expense-vertical,.expense-pie-layout){padding-block-end:0}
+#demoFrame #expenseFitCanvas #expenseChartBody .expense-vertical{padding-block-start:0}
+#demoFrame #expenseFitCanvas #expenseChartBody :is(.expense-axis,.expense-column-scroll){padding-block-start:1.55em}
+#demoFrame #expenseFitCanvas #expenseChartBody .expense-column-scroll{box-sizing:border-box;margin-block-start:0}
 </style></head><body><section id="dxAccountStartup" aria-label="Dash X"><h1>Dash X</h1><p id="dxAccountStartupStatus" role="status">กำลังตรวจสอบบัญชี Dash X</p><button type="button" onclick="dxAccountRetry()">ลองใหม่</button> <button type="button" onclick="dxAccountOpenDemo()">เปิดโหมดทดสอบ</button></section><div class="shell" id="shell"><div class="toolbar"><div><h1 id="dxCurrentRevision">DASH X / Monochrome Real UI</h1><small>Monochrome line UI • Adjustable display • 1920 × 976 reference</small></div><div class="actions" id="modes"></div></div><div class="demo-workspace" id="demoWorkspace"><nav class="demo-rail" aria-label="เครื่องมือ Demo"><button id="demoDrawerToggle" onclick="toggleDemoDrawer()" aria-controls="demoDrawer" aria-expanded="false" title="ตั้งค่าขนาดจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1M5.5 12h1"/></svg><span>Display</span></button><button id="demoDriveToggle" onclick="openDemoDriving()" aria-controls="demoDrawer" aria-expanded="false" title="จำลองการขับรถ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0M12 12l4-4M7 16h10"/></svg><span>Drive</span></button><button id="demoRegionToggle" onclick="openDemoRegion()" aria-controls="demoDrawer" aria-expanded="false" title="จำลองประเทศที่ซื้อ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>Region</span></button><button id="demoCalibrationToggle" onclick="openDemoCalibration()" aria-controls="demoDrawer" aria-expanded="false" title="ปรับเทียบขนาดจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13 5 5-13 13zM9 10l2 2m2-6 2 2m-10 6 2 2"/></svg><span>Calibrate</span></button><button id="demoRightToggle" onclick="openDemoCharging()" aria-controls="demoRightDrawer" aria-expanded="false" title="เครื่องมือจำลองการชาร์จ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg><span>Charge</span></button><button id="demoAlertToggle" onclick="openDemoNotice()" aria-controls="demoRightDrawer" aria-expanded="false" title="เครื่องมือทดสอบแจ้งเตือน"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alert</span></button></nav><aside class="demo-drawer" id="demoDrawer" aria-label="เครื่องมือจำลองจอรถ" hidden><div class="demo-drawer-head"><strong id="demoDrawerTitle">Display Controls</strong><button onclick="toggleDemoDrawer(false)" title="ซ่อนเครื่องมือ" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="phone-size-controls" id="phoneSizeControls"><div class="demo-size-head"><strong>จำลองขนาด Smartphone</strong><span id="phoneSizeStatus" aria-live="polite"></span><span id="phoneActiveStatus"></span></div><div class="demo-size-row"><button id="phoneReal-android" onclick="setPhoneReal('android')">Samsung Galaxy S26 Ultra – Real Size</button><small>รวมขอบ 7.81 × 16.36 ซม.</small><button id="phoneReal-iphone" onclick="setPhoneReal('iphone')">iPhone 18 Pro Max – Real Size</button><small>รวมขอบ 7.80 × 16.34 ซม.</small><label>กว้างรวมขอบ (ซม.)<input id="phoneWidthCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('width')"></label><label>สูงรวมขอบ (ซม.)<input id="phoneHeightCm" type="number" min="1" step="0.01" onchange="phoneSizeFromFields('height')"></label><label>ย่อ / ขยาย<input id="phoneSizeSlider" type="range" min="180" max="600" step="1" oninput="setPhoneWidth(Number(this.value))"></label><button onclick="fitPhoneFrame()">พอดีหน้าต่าง</button><button onclick="resetPhoneFrame()">คืนขนาดอัตโนมัติ</button><small>ลากมุมขวาล่างได้ · ย่อ / ขยายทั้ง UI · ช่องซม. รวมกรอบ ไม่รวมเคส</small></div><details class="demo-calibration"><summary>ปรับเทียบขนาดจริงด้วยไม้บรรทัด</summary><p>วัดเส้น 10 ซม. ด้วยไม้บรรทัดจริง กรอกค่าที่วัดได้ ก่อนกดปรับเทียบ</p><div class="demo-ruler-wrap"><div id="phoneRuler" class="demo-ruler">10 cm (มาตรฐาน CSS)</div></div><div class="demo-size-row"><label>ความยาวที่วัดได้ (ซม.)<input type="number" id="phoneMeasured" min="1" max="100" step="0.1" value="10"></label><button onclick="calibrateDemo('phone')">ปรับเทียบ</button><button onclick="resetDemoCalibration()">คืนค่ามาตรฐาน</button><small id="phoneCalibrationStatus"></small></div></details></section><section class="demo-size-controls" id="demoSizeControls" aria-label="จำลองขนาดจอรถ">
 <div class="demo-size-head"><strong>จำลองขนาดจอรถ</strong><span id="demoSizeStatus" aria-live="polite"></span><span id="demoOuterStatus"></span></div>
 <div class="demo-size-row"><label>กว้าง (ซม.)<input id="demoWidthCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('width')"></label><label>สูง (ซม.)<input id="demoHeightCm" type="number" min="1" step="0.1" onchange="demoSizeFromFields('height')"></label><label><input id="demoLock" type="checkbox" checked onchange="setDemoLock(this.checked)">ล็อกสัดส่วน</label><button id="htRealPreset" onclick="setDemoPreset('ht-real')">HYPTEC HT – Real Size</button><small>จอ 32 × 18 ซม. · กรอบ 34 × 20 ซม. · 16:9</small><button id="car13Preset" type="button" onclick="setDemoPreset('car13')">Car Display 13-inch — 16:10</button><small>28 × 17.5 cm · 30 × 19 cm · 1920 × 1200 / 1280 × 800</small><button onclick="setDemoPreset('ht')">HT (ค่าเดิมโดยประมาณ)</button><button onclick="setDemoPreset('reference')">1920 × 976</button><button onclick="fitDemoFrame()">พอดีจอ</button></div>
@@ -6364,7 +6496,7 @@ html .shell #demoFrame#demoFrame [data-dx427-note],html .shell #demoFrame#demoFr
 <small>ลากมุมขวาล่างเพื่อปรับขนาด · ขนาดที่แสดงไม่รวมขอบจอ · หน่วยซม. เป็นค่าประมาณก่อนปรับเทียบ · CSS px ไม่ใช่ความละเอียดฮาร์ดแวร์</small>
 <div class="demo-size-row" id="purchaseRegionControls"><strong>Purchase Region Simulator</strong><label>ประเทศของ Google Play Account<select id="purchaseRegionSelect" onchange="setPurchaseRegion(this.value)"><option value="TH">Thailand (THB)</option><option value="US">United States (USD)</option><option value="GB">United Kingdom (GBP)</option><option value="DE">Germany (EUR)</option><option value="JP">Japan (JPY)</option><option value="MY">Malaysia (MYR)</option><option value="SG">Singapore (SGD)</option></select></label><div id="purchaseRegionPreview"></div><small>ไทยและ USD ใช้ราคาที่อนุมัติแล้ว · ประเทศอื่นเป็นราคาจำลอง · ไม่เปลี่ยนสิทธิ์เดิมหรือประเทศบัญชีจริง</small></div><div class="demo-size-row" id="driveSimulator"><strong>จำลองการขับรถ</strong><label>เลขไมล์เริ่มต้น (km)<input id="driveStartOdo" type="number" min="0" max="10000000" step="0.1" value="85000"></label><div class="drive-sim-buttons"><button id="driveApplyOdo" onclick="setDrivingStartOdo()">ตั้งเลขไมล์</button><button id="driveResetOdo" onclick="resetDrivingOdo()">Reset เป็น 0</button></div><label>ความเร็ว (km/h)<input id="driveSpeed" type="number" min="1" max="200" step="1" value="60"></label><label>พลังงาน (kWh/100 km)<input id="driveConsumption" type="number" min="1" max="100" step="0.1" value="15"></label><label>อัตราเร่งเวลา<select id="driveTimeScale"><option value="1">1× เวลาจริง</option><option value="60" selected>60×</option><option value="600">600×</option></select></label><div class="drive-sim-buttons"><button id="dz276Ignition" aria-pressed="false" onclick="dz276IgnitionToggle()">สตาร์ทรถ · ON</button><small id="dz276IgnitionStatus">Ignition OFF · จำลอง</small></div><label>ช่วงเวลาพื้นหลัง (จำลอง)<select onchange="dz276Phase=this.value"><option value="auto">อัตโนมัติ</option><option value="morning">เช้า</option><option value="day">กลางวัน</option><option value="evening">เย็น</option><option value="night">กลางคืน</option></select></label><label>ต้นทางจำลอง<input id="dz277Origin" value="บ้าน"></label><label>จุดหมายจำลอง<input id="dz277Destination" value="สำนักงาน"></label><button onclick="dz277Arrival()">จำลองถึงจุดหมาย · GPS ≤100 m</button><button onclick="stopDrivingSimulator();dz277Finish()">จอดสิ้นสุดการเดินทาง</button><small id="dz277Status">Trip Simulator</small><div class="drive-sim-buttons"><button id="driveStart" onclick="startDrivingSimulator()">เริ่มวิ่ง</button><button id="driveStop" onclick="stopDrivingSimulator()" disabled>หยุด</button></div><div class="drive-sim-readout"><span>ODO</span><strong id="driveOdoReadout">85,000 km</strong><span>SOC</span><strong id="driveSocReadout">78%</strong><span>ระยะทางรอบนี้</span><strong id="driveDistanceReadout">0 km</strong><span>พลังงานรอบนี้</span><strong id="driveEnergyReadout">0 kWh</strong></div><small id="driveStatus" role="status">หยุดอยู่</small><small>ข้อมูลตั้งต้นเท่านั้น · 60× = 1 วินาทีเท่ากับ 1 นาที · แบตเตอรี่จำลอง 80 kWh · Reset เฉพาะเลขไมล์ ไม่คืนพลังงาน</small></div></section></aside><aside class="demo-drawer demo-simulation-drawer" id="demoRightDrawer" aria-label="เครื่องมือจำลองการชาร์จและแจ้งเตือน" hidden><div class="demo-drawer-head"><strong id="demoRightTitle">Charge Controls</strong><button onclick="toggleDemoRightDrawer(false)" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="demo-size-controls"><div class="demo-size-row" id="chargeSimulator"><strong>จำลองสถานะการชาร์จ</strong><label>ประเภท<select id="acDemoType"><option>DC</option><option>Home AC</option><option>Public AC</option></select></label><label>เป้าหมาย (%)<input id="acDemoTarget" type="number" min="1" max="100" step="1" value="100"></label><label>อัตราเร่งเวลาจำลอง<select id="acDemoScale"><option value="1" selected>1× เวลาจริง</option><option value="60">60× ทดสอบเร็ว</option></select></label><button id="acDemoStart" onclick="startAutoCharge()">เริ่มชาร์จ</button><button id="acDemoPlug" onclick="simulateChargePlug()">เสียบหัวชาร์จ (จำลอง)</button><button id="acDemoStop" onclick="stopAutoChargeSimulator()" disabled>หยุดชาร์จ</button><button id="acDemoEnd" onclick="disconnectAutoCharge()" disabled>ถอดหัวชาร์จ</button><span id="acDemoStatus" aria-live="polite"></span><small>1× นับวินาทีตามเวลาจริง · 60× สำหรับทดสอบเร็ว</small></div><div class="demo-size-row" id="noticeSimulator"><strong>ทดสอบแจ้งเตือนอัตโนมัติ</strong><label for="noticeScenario">เหตุการณ์</label><select id="noticeScenario"><option value="tire">แรงดันลมยางต่ำ</option><option value="battery">แบตเตอรี่ 12V ผิดปกติ</option><option value="soc">แบตเตอรี่หลักเหลือน้อย</option><option value="service">ใกล้ถึงรอบเช็กระยะ</option><option value="rotation">ใกล้ถึงรอบสลับยาง</option><option value="replacement">ถึงรอบตรวจ / เปลี่ยนยาง</option><option value="renewal">ใกล้ครบกำหนดต่ออายุ</option></select><button onclick="simulateNotice()">ส่งสัญญาณแจ้งเตือน</button><span id="noticeTestStatus" aria-live="polite"></span></div></section></aside><div class="demo-stage" id="demoStage"><div class="demo-frame-wrap" id="demoFrameWrap"><div class="car-display-bezel" id="demoBezel"><i class="phone-physical-button phone-volume" aria-hidden="true"></i><i class="phone-physical-button phone-power" aria-hidden="true"></i><i class="phone-physical-button phone-action" aria-hidden="true"></i><i class="phone-physical-button phone-camera-control" aria-hidden="true"></i><button class="air-exit-full" onclick="toggleAirFullscreen()" aria-label="Exit Full Screen">Exit Full Screen</button><div id="phoneViewport" class="phone-viewport"><div class="frame" id="demoFrame"><button type="button" class="mono-top-icon car-fullscreen-overlay-exit" onclick="toggleCarFullscreen()" aria-label="Exit Full Screen" title="Exit Full Screen">⤢</button><div class="phone-status" aria-hidden="true"><span>11:01</span><span class="phone-system-icons"><svg viewBox="0 0 16 12"><path d="M1 10V7m4 3V5m4 5V3m4 7V1"/></svg><svg viewBox="0 0 16 12"><path d="M1 4q7-6 14 0M4 7q4-4 8 0m-5 3h2"/></svg><svg viewBox="0 0 18 12"><rect x="1" y="2" width="14" height="8" rx="2"/><path d="M16 4v4"/><rect x="3" y="4" width="10" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span></div><div class="top" id="top"></div><div class="body"><nav class="side" id="side"></nav><div id="settingsSidebarHandle" class="settings-sidebar-handle" role="separator" tabindex="0" aria-label="ปรับความกว้างเมนูตั้งค่า" aria-orientation="vertical" aria-controls="side" aria-valuemin="120" aria-valuemax="350" aria-valuenow="180"></div><main class="main"><div id="routePopupBar" class="route-popup-bar" hidden><strong id="routePopupTitle"></strong><button onclick="closeRoutePopup()" aria-label="ปิดหน้าต่างรายละเอียด">×</button></div><h2 id="heading">Home</h2><div class="tabs" id="tabs"></div><div id="content"></div><div class="screen-pager hide" id="screenPager"><button onclick="screenPage(-1)" id="screenPrev" aria-label="หน้าก่อนหน้า">‹</button><span id="screenPageLabel" aria-live="polite"></span><button onclick="screenPage(1)" id="screenNext" aria-label="หน้าถัดไป">›</button></div></main></div><nav class="nav" id="nav"></nav><div class="phone-gesture" aria-hidden="true"></div><section class="auto-charge-screen" id="autoChargeScreen" aria-label="สถานะการชาร์จ" onclick="if(event.target===this)minimizeAutoChargePopup()" hidden></section><section class="auto-notice" id="autoNotice" role="status" aria-live="polite" hidden></section></div></div><div id="vehicleOemBar" data-preview-only="true" aria-hidden="true" title="OEM vehicle control bar — preview only; exclude from APK and skins"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h5l6-5v18l-6-5H4z"/><path d="M19 11q5 5 0 10M22 7q9 9 0 18M25 3q13 13 0 26"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h15v24H7zM8 4l10 4v16L8 28M14 14v4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23h16l4-14c.8-2.7.1-5-2-5.5-1.8-.4-3.2 1-3.4 2.8l-1.4 11.5H6.5A2.6 2.6 0 0 0 4 20.4zM4 23v3h18l3-9"/></svg><svg class="oem-recirculation" viewBox="0 0 48 32" aria-hidden="true"><path d="M2 17.5 5 14l8-1.5L20 8h13l7 4.6 5 1.3 1 5.4-3 2.6h-6l-3-2H14l-3 2H5l-3-2z"/><path d="M34 15H21q-5 0-5-3.5M17 9l-3 3 3 3"/><path d="M23 8v4.5h10"/></svg><svg class="oem-defrost" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8q14-5 28 0l-5.4 16H7.4z"/><path d="M10 29v-6q-3-4 0-8v-3m-2.4 2.7L10 12l2.4 2.7M16 29v-7q-3-4 0-8v-3m-2.4 2.7L16 11l2.4 2.7M22 29v-6q-3-4 0-8v-3m-2.4 2.7L22 12l2.4 2.7"/></svg><span class="oem-temp"><svg class="oem-cool" viewBox="0 0 32 32" aria-hidden="true"><path d="m20 7-9 9 9 9"/></svg><b>24.0<span class="oem-degree">°C</span></b><svg class="oem-warm" viewBox="0 0 32 32" aria-hidden="true"><path d="m12 7 9 9-9 9"/></svg></span><span class="oem-fan"><span><svg class="oem-fan-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2.2"/><path d="M15 13.8c-5.2-2.4-6.2-7.7-2.9-9.1 3.3-1.5 5.2 2.1 3.9 6.8l-.3 2.2M18 15c2.4-5.2 7.7-6.2 9.1-2.9 1.5 3.3-2.1 5.2-6.8 3.9l-2.2-.3M17 18.2c5.2 2.4 6.2 7.7 2.9 9.1-3.3 1.5-5.2-2.1-3.9-6.8l.3-2.2M14 17c-2.4 5.2-7.7 6.2-9.1 2.9-1.5-3.3 2.1-5.2 6.8-3.9l2.2.3"/></svg>4</span><small>A/C</small></span><span class="oem-temp"><svg class="oem-cool" viewBox="0 0 32 32" aria-hidden="true"><path d="m20 7-9 9 9 9"/></svg><b>24.0<span class="oem-degree">°C</span></b><svg class="oem-warm" viewBox="0 0 32 32" aria-hidden="true"><path d="m12 7 9 9-9 9"/></svg></span><svg class="oem-parking" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h20v16H3zM23 12l6-4v16l-6-4M9 21V11h4a3 3 0 0 1 0 6H9"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h20v15H6zM10 14V9a6 6 0 0 1 12 0v5M16 19v5"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7 2 3v9h-4v-4H7v4H3v-9zM5 13h22M7 18h5m8 0h5M11 21h10"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx=".4"/><rect x="18" y="5" width="9" height="9" rx=".4"/><rect x="5" y="18" width="9" height="9" rx=".4"/><rect x="18" y="18" width="9" height="9" rx=".4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 4l11 11v13h-8v-9h-6v9H5z"/></svg></div></div><button class="demo-resize-corner" id="demoResizeCorner" aria-label="ลากเพื่อย่อหรือขยายกรอบหน้าจอ" title="ลากเพื่อปรับขนาด"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 19L19 5M11 19L19 11M17 19L19 17" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="phone-model-caption" id="phoneModelCaption"></div></div></div></div><div class="foot">Dash X PWA · GAC Cloud แบบอ่านอย่างเดียว · การชำระเงินและแจ้งเตือนเป็นการจำลอง • GPS ใช้เฉพาะค้นหาสถานีชาร์จเมื่อได้รับอนุญาต • ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ • ข้อมูลอื่นรวมถึงประวัติชาร์จเก็บระหว่างเปิดหน้าเว็บ • การชาร์จอัตโนมัติใช้สัญญาณและอัตราเร่งเวลาจำลอง</div></div><div class="dialog hide" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle"><div><h3 id="dialogtitle"></h3><p id="dialogtext"></p><button onclick="closeDialog()">ปิด</button></div></div><div class="dialog hide" id="aiStatusPopup" role="dialog" aria-modal="true" aria-labelledby="aiStatusTitle"><div><h3 id="aiStatusTitle"></h3><p id="aiStatusText" aria-live="polite"></p><small>สถานะจำลองเท่านั้น</small><div class="ai-status-popup-actions"><button type="button" onclick="openAiStatusSettings()">ตั้งค่า AI Assistant</button><button type="button" onclick="closeAiStatusPopup()">ปิด</button></div></div></div><div class="dialog hide" id="todayPopup" role="dialog" aria-modal="true" aria-labelledby="todayPopupTitle"><div class="today-popup-card"><div class="popup-heading"><h3 id="todayPopupTitle">TODAY · ระยะทางวันนี้</h3><button type="button" onclick="closeTodayPopup()" aria-label="ปิด">×</button></div><div class="today-popup-kpis"><div><small>TODAY</small><strong data-drive-metric="today">—</strong></div><div><small>ENERGY USED</small><strong data-drive-metric="energy">—</strong></div><div><small>EFFICIENCY · kWh/100 km</small><strong data-drive-metric="efficiency">—</strong></div><div><small>COST/KM · บาท/km</small><strong data-drive-metric="cost">—</strong></div></div><small id="todayResetInfo"></small><div id="todayResetActions"><button type="button" onclick="dz278OpenTrips()">ประวัติการเดินทาง</button><button type="button" id="todayResetButton" onclick="requestTodayReset()">Reset TODAY</button></div><div id="todayResetConfirm" hidden><p>เริ่มนับระยะทางและพลังงานรอบใหม่หรือไม่? เก็บยอดก่อน Reset ไว้ในประวัติของวัน ไม่เปลี่ยน ODO หรือ SOC</p><div class="today-popup-buttons"><button type="button" onclick="cancelTodayReset()">ยกเลิก</button><button type="button" onclick="confirmTodayReset()">ยืนยัน Reset</button></div></div></div></div><div class="dialog hide" id="phoneCallPopup" role="dialog" aria-modal="true" aria-labelledby="phoneCallTitle"><div><div class="popup-heading"><h3 id="phoneCallTitle">ยืนยันการโทรออก</h3><button type="button" onclick="hideUiPopup($('phoneCallPopup'))" aria-label="ปิด">×</button></div><strong id="phoneCallCompany"></strong><small id="phoneCallLabel"></small><div id="phoneCallNumber" class="phone-call-number"></div><p>เปิดแอปโทรศัพท์เพื่อโทรออก อุปกรณ์และ SIM ต้องรองรับการโทรด้วยเสียง</p><div class="actions phone-call-actions"><button type="button" onclick="hideUiPopup($('phoneCallPopup'))">ยกเลิก</button><button type="button" class="on" id="phoneCallConfirm" onclick="confirmPhoneCall()">โทรออก</button></div></div></div><div class="dialog hide" id="chargeConfirmPopup" role="dialog" aria-modal="true" aria-labelledby="chargeConfirmTitle"><div><div class="popup-heading"><h3 id="chargeConfirmTitle">ชาร์จเสร็จ · ยืนยันค่าใช้จ่าย</h3><button type="button" onclick="hideUiPopup($('chargeConfirmPopup'))" aria-label="ยืนยันภายหลัง">×</button></div><div id="chargeConfirmFields"></div></div></div><div class="dialog hide" id="warrantyEditor" role="dialog" aria-modal="true" aria-labelledby="warrantyEditorTitle"><div><div class="popup-heading"><h3 id="warrantyEditorTitle">เพิ่มรายการรับประกัน</h3><button type="button" onclick="hideUiPopup($('warrantyEditor'))" aria-label="ปิด">×</button></div><div id="warrantyEditorFields"></div><div class="actions"><button type="button" onclick="hideUiPopup($('warrantyEditor'))">ยกเลิก</button><button type="button" class="on" id="warrantySaveButton" onclick="saveWarrantyRecord()">บันทึก</button></div></div></div><div class="dialog hide" id="warrantyEvidenceDialog" role="dialog" aria-modal="true" aria-labelledby="warrantyEvidenceTitle"><div><div class="popup-heading"><h3 id="warrantyEvidenceTitle">รูปหลักฐานการรับประกัน</h3><button type="button" onclick="hideUiPopup($('warrantyEvidenceDialog'))" aria-label="ปิด">×</button></div><div id="warrantyEvidenceFields"></div><div class="actions"><button type="button" onclick="hideUiPopup($('warrantyEvidenceDialog'))">ยกเลิก</button><button type="button" id="warrantyEvidenceSave" class="on" onclick="saveAutoWarrantyEvidence()">บันทึก</button></div></div></div><div class="dialog hide" id="warrantyPhotoPreview" role="dialog" aria-modal="true" aria-labelledby="warrantyPhotoTitle"><div><div class="popup-heading"><h3 id="warrantyPhotoTitle"></h3><button type="button" onclick="hideUiPopup($('warrantyPhotoPreview'))" aria-label="ปิด">×</button></div><img id="warrantyPhotoImage" alt="รูปหลักฐานการรับประกัน"><div id="warrantyPhotoNav" class="warranty-photo-nav" hidden><button type="button" id="warrantyPhotoPrev" onclick="stepWarrantyCardGallery(-1)" aria-label="รูปก่อนหน้า">‹</button><span id="warrantyPhotoPosition"></span><button type="button" id="warrantyPhotoNext" onclick="stepWarrantyCardGallery(1)" aria-label="รูปถัดไป">›</button></div></div></div><div class="dialog hide" id="vehicleInfoDialog" role="dialog" aria-modal="true" aria-labelledby="vehicleInfoTitle"><div class="vi-wrap"><div class="vi-head"><div><h3 id="vehicleInfoTitle">ข้อมูลรถยนต์</h3><small id="vehicleInfoModel"></small></div><button type="button" onclick="hideUiPopup($('vehicleInfoDialog'))" aria-label="ปิด">×</button></div><div id="vehicleInfoBody"></div><div class="vi-foot" id="vehicleInfoFoot"></div></div></div><div class="dialog hide" id="vehicleDialog" role="dialog" aria-modal="true" aria-labelledby="vehicleDialogTitle"><div><h3 id="vehicleDialogTitle">เลือกยี่ห้อ / รุ่นรถ</h3><div id="vehicleDialogFields"></div><div class="actions"><button onclick="saveVehicle('popup')">ใช้รถที่เลือก</button><button onclick="closeVehicleDialog()">ยกเลิก</button></div></div></div><div class="dialog hide" id="mediaDialog" role="dialog" aria-modal="true" aria-labelledby="mediaDialogTitle"><div><h3 id="mediaDialogTitle">เลือกแอป Media</h3><div id="mediaDialogApps"></div><div class="actions" id="mediaDialogActions"></div></div></div><dialog id="weatherDialog" class="weather-dialog" aria-labelledby="weatherTitle"><div class="weather-head"><strong id="weatherTitle">สภาพอากาศและ PM2.5</strong><button onclick="closeWeather()">ปิด</button></div><div id="weatherDetails"></div></dialog><div class="dialog hide" id="selectPopup" role="dialog" aria-modal="true" aria-labelledby="selectPopupTitle"><div><div class="popup-heading"><h3 id="selectPopupTitle">เลือกข้อมูล</h3><button onclick="hideUiPopup($('selectPopup'))" aria-label="ปิด">×</button></div><div class="popup-choices" id="selectPopupChoices"></div></div></div><div class="dialog hide" id="datePopup" role="dialog" aria-modal="true" aria-labelledby="datePopupTitle"><div><div class="popup-heading"><h3 id="datePopupTitle">เลือกวันที่</h3><button onclick="hideUiPopup($('datePopup'))" aria-label="ปิด">×</button></div><div id="datePopupBody"></div></div></div><div id="accountAuthPopup" class="hide" aria-labelledby="accountAuthTitle"><div class="account-auth-top"><button type="button" class="account-auth-close" aria-label="ปิด" onclick="appAccountCancel()">×</button><h2 id="accountAuthTitle"></h2></div><div id="accountAuthBody"></div></div><script>
 /* Rev.365: explicit data workspaces; preserve legacy GPS and user settings. */
-const DX365_REV=455,dx365ModeKey='dash-x-data-mode-v1';
+const DX365_REV=456,dx365ModeKey='dash-x-data-mode-v1';
 document.title='Dash X — Monochrome Real UI Rev.'+DX365_REV;
 document.getElementById('dxCurrentRevision').textContent='DASH X / Monochrome Real UI Rev.'+DX365_REV;
 function dx365InitialMode(){try{const saved=localStorage.getItem(dx365ModeKey);if(saved==='demo'||saved==='live')return saved;const gps=JSON.parse(localStorage.getItem('dash-x-gps-odo-v1')||'{}'),routine=JSON.parse(localStorage.getItem('dash-z-276-preferences')||'{}');return Object.values(gps).some(x=>x?.enabled)||routine.routineMode==='live'&&routine.learn?'live':'demo'}catch(e){return 'demo'}}
@@ -6455,7 +6587,7 @@ function dx365UpdateText(){return dx365UpdateVersion>DX365_REV?'มี Rev.'+dx3
 function dx365PaintUpdate(){const e=document.getElementById('dx365UpdateStatus');if(e)e.textContent=dx365UpdateText()}
 async function dx365CheckUpdate(manual=false){if(!navigator.onLine)return;try{const r=await fetch('./version.json',{cache:'no-store'});if(!r.ok)throw Error('version');const v=await r.json();if(Number.isInteger(v.revision)&&v.revision>DX365_REV)dx365UpdateVersion=v.revision;dx365PaintUpdate();if(dx365PwaRegistration)await dx365PwaRegistration.update().catch(()=>{});if(manual)dialog('Dash X',dx365UpdateText())}catch(e){if(manual)dialog('Dash X','ตรวจสอบเวอร์ชันไม่สำเร็จ · ใช้เวอร์ชันเดิมต่อได้')}}
 function dx365ApplyUpdate(manual=false){if(dx365UpdateBusy||dx365UpdateVersion<=DX365_REV)return;if(!manual&&(!dx365SafeAuto()||dx378Playing()))return;if(dx365Live&&mode==='car'&&!dx365Parked())return;if(driveState.running||autoChargeSession||autoChargeSummary||dxOdoRecord()?.active||dx365Live&&dx365GpsFresh()&&dx365GpsSpeed>=0.8)return;try{const key='dx365-reload-'+dx365UpdateVersion;if(sessionStorage.getItem(key)&&!manual)return;sessionStorage.setItem(key,'1');if(dx365Live&&!dxOdoSave())return;dx365UpdateBusy=true;dx365PwaRegistration?.waiting?.postMessage({type:'DX_ACTIVATE'});location.reload()}catch(e){dx365UpdateBusy=false}}
-function dx365ApplyManual(){if(dx365UpdateVersion<=DX365_REV){dialog('Dash X','ยังไม่พบเวอร์ชันใหม่');return}if(dx365Live&&mode==='car'&&!dx365Parked()){dialog('Dash X','รอยืนยันว่ารถจอดแล้ว หรือเปิดแอปใหม่เมื่อจอดปลอดภัย');return}if(!confirm('ยืนยันว่าจอดรถแล้ว บันทึกข้อมูลเรียบร้อย และต้องการเปิดเวอร์ชันใหม่?'))return;dx365ApplyUpdate(true)}
+function dx365ApplyManual(){if(dx365UpdateVersion<=DX365_REV){dialog('Dash X','ยังไม่พบเวอร์ชันใหม่');return}if(dx365Live&&mode==='car'&&!dx365Parked()){dialog('Dash X','รอยืนยันว่ารถจอดแล้ว หรือเปิดแอปใหม่เมื่อจอดปลอดภัย');return}if(!confirm(localeLookup('ยืนยันว่าจอดรถแล้ว บันทึกข้อมูลเรียบร้อย และต้องการเปิดเวอร์ชันใหม่?')))return;dx365ApplyUpdate(true)}
 async function dx365Install(){if(dx365InstallPrompt){const p=dx365InstallPrompt;dx365InstallPrompt=null;await p.prompt();await p.userChoice;return}dialog('ติดตั้ง Dash X','เปิดผ่าน Chrome → เมนู ⋮ → ติดตั้งแอป / เพิ่มลงในหน้าจอหลัก')}
 function dx365PwaInit(){window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dx365InstallPrompt=e});if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{dx365PwaRegistration=r;dx365CheckUpdate()}).catch(()=>{});else dx365CheckUpdate();window.addEventListener('online',()=>dx365CheckUpdate());document.addEventListener('visibilitychange',()=>{if(!document.hidden)dx365CheckUpdate()});setInterval(()=>dx365CheckUpdate(),60000);setInterval(()=>dx365ApplyUpdate(),5000)}
 
@@ -6486,9 +6618,11 @@ const demoHistory273={"daily":{"[\"[\\\"HYPTEC\\\",\\\"HYPTEC HT\\\"]\",\"2024-1
 const dx362SeedKey='dash-x-seed-history-disabled-v1';
 let dx362SeedEnabled=!dx365Live;try{dx362SeedEnabled=!dx365Live&&dxStorage.getItem(dx362SeedKey)!=='yes'}catch(e){}
 if(!dx362SeedEnabled){for(const k of ['charges','service','tires','renewCurrent','renewHistory','other','soh','warranty'])demoHistory273[k]=[];demoHistory273.daily={};demoHistory273.bat=null;demoHistory273.used=0;demoHistory273.grid=0;}
-function dx362ClearSeed(){if(!dx362SeedEnabled)return;if(!confirm('ล้างข้อมูลตั้งต้นย้อนหลัง 24 เดือนทั้งหมดในเบราว์เซอร์นี้? รายการที่บันทึกเองและประวัติ GPS จะไม่ถูกลบ'))return;try{dxStorage.setItem(dx362SeedKey,'yes')}catch(e){alert('ไม่สามารถบันทึกการตั้งค่าในเครื่องได้');return}location.reload()}
+function dx362ClearSeed(){if(!dx362SeedEnabled)return;if(!confirm(localeLookup('ล้างข้อมูลตั้งต้นย้อนหลัง 24 เดือนทั้งหมดในเบราว์เซอร์นี้? รายการที่บันทึกเองและประวัติ GPS จะไม่ถูกลบ')))return;try{dxStorage.setItem(dx362SeedKey,'yes')}catch(e){alert(localeLookup('ไม่สามารถบันทึกการตั้งค่าในเครื่องได้'));return}location.reload()}
 function dx362OpenData(){dialog('แหล่งข้อมูล','ข้อมูลตั้งต้น 24 เดือนเป็นข้อมูลสร้างขึ้น ไม่ใช่ค่าตรวจวัดจริง; ข้อมูลบันทึกเองและ GPS จริงแยกเก็บในเครื่อง');}
-function dx362DataPanel(){return '<div data-dx362-preserve><strong>แหล่งข้อมูลและประวัติ</strong><p>ข้อมูลตั้งต้น 24 เดือน: '+(dx362SeedEnabled?'เปิดใช้งาน (ข้อมูลสร้างขึ้น ไม่ใช่ค่าตรวจวัดรถจริง)':'ล้างแล้ว')+'</p><p>ข้อมูลใหม่: รายการบันทึกเอง / Simulator / GPS จริง แยกแหล่งที่มา; ยังไม่เชื่อม OBD หรือ Cloud จริง</p><p>เก็บในเบราว์เซอร์นี้เท่านั้น; ประวัติรายวันเดิมที่เคยบันทึกลงเครื่องแล้วจะเก็บไว้ เนื่องจากอาจมีข้อมูลที่แก้ไขเอง</p>'+ (dx362SeedEnabled?act('ล้างเฉพาะข้อมูลตั้งต้น','dx362ClearSeed()'):'')+'</div>'}
+function dx362DataPanel(){
+ return dx362SeedEnabled?'<div data-dx362-preserve>'+act('ล้างเฉพาะข้อมูลตั้งต้น','dx362ClearSeed()')+'</div>':'';
+}
 
 let mode='car',phonePlatform='android',tabletSize='13',tabletOrientation='landscape',tabletLayout='30:70',mobileScrollKey='',page='Home',sub='ภาพรวม',layout='30:70',charges=[...demoHistory273.charges],expenses=[],renewals=[...demoHistory273.renewCurrent],sync='ยังไม่ได้เข้าสู่ระบบ',alertDays='60, 30, 15, 7, 1'; const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
 function btn(s,act,on=false){return `<button class="${on?'on':''}" onclick="${act}">${esc(s)}</button>`}function setPage(p,s){if(p==='Renewal'&&s==='ประเทศ'){p='Settings';s='ทั่วไป'}if(p==='Charging'&&s==='ตั้งค่าราคาชาร์จ'){p='Settings';s='รถของฉัน'}if(p==='Charging'&&s==='สถานะการชาร์จ')s='บันทึกการชาร์จ';if(s==='เปรียบเทียบ AC / DC'){p='Charging';s='เปรียบเทียบการชาร์จ'}dxAccountFocusLicense=p==='Settings'&&s===settingsLicenseRoute;if(dxAccountFocusLicense)s='Account & Cloud';const aliases={'ยี่ห้อ / รุ่นรถ':'รถของฉัน','Auto Charging Mode':'รถของฉัน','โหมดชาร์จอัตโนมัติ':'รถของฉัน','Charging Settings':'รถของฉัน','ตั้งค่าราคาชาร์จ':'รถของฉัน','ทั่วไป / รถ':'ทั่วไป','ภาษา / หน่วย':'ทั่วไป','OBD / BMS':'Devices','12V Sensor':'Devices','Vehicle Cloud':'Devices','บัญชี / Sync':'Account & Cloud'};if(p==='Settings'&&mode!=='admin'&&aliases[s])s=aliases[s];if(!menu[mode]?.[p])return false;page=p;sub=p==='Battery Health'&&['SOH ย้อนหลัง','Cycle / AC / DC'].includes(s)?'HV ภาพรวม':menu[mode][p].includes(s)?s:menu[mode][p][0];return true}
@@ -6669,7 +6803,7 @@ function saveCharge(button){
  const form=button?.closest('.charge-review-form');if(!form)return;
  const isDraft=dx418ChargeDraft?.id===form.dataset.chargeId,c=isDraft?dx418ChargeDraft:chargeAllRows().find(x=>x.id===form.dataset.chargeId),v=chargeFormValues(form),cost=chargeAmount(v.rate,v.energy,v.fee,v.actual);
  if(!c||c.vehicleKey!==chargeVehicleKey()||form.dataset.receiptLoading==='yes'||!batteryDateValid(v.date)||!['Home AC','Public AC','DC'].includes(v.type)||cost===null||c.source==='manual'&&!dx418ManualValid(v)){dialog('ตรวจสอบข้อมูล','กรอกวันที่ ราคา พลังงาน และค่าใช้จ่ายให้ถูกต้อง');return}
- if(isDraft&&chargeVehicleRows().some(x=>x.date===v.date&&x.type===v.type&&Math.abs(x.energy-v.energy)<0.01)&&!confirm('พบรายการชาร์จวันเดียวกันและพลังงานใกล้เคียงกัน ยืนยันว่าเป็นคนละรายการหรือไม่?'))return;
+ if(isDraft&&chargeVehicleRows().some(x=>x.date===v.date&&x.type===v.type&&Math.abs(x.energy-v.energy)<0.01)&&!confirm(localeLookup('พบรายการชาร์จวันเดียวกันและพลังงานใกล้เคียงกัน ยืนยันว่าเป็นคนละรายการหรือไม่?')))return;
  const record={...c,...v,cost,savedAt:Date.now(),confirmed:true,stationEdited:form.dataset.stationEdited==='yes'||!!c.stationEdited,estimated:v.actual===null};
  const next=[record,...charges.filter(x=>x.id!==c.id)],pending=pendingCharges.filter(x=>x.id!==c.id);
  if(!chargePersist(next,pending)){dialog('บันทึกไม่สำเร็จ','ตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์');return}
@@ -6710,7 +6844,7 @@ function saveExpense(){if(!input('edate')||!input('amount').trim()||!Number.isFi
 const insuranceDirectory=[["กรุงเทพประกันภัย","02-285-8888","1620"],["กรุงไทยพานิชประกันภัย","02-624-1111","02-624-1111"],["กลางคุ้มครองผู้ประสบภัยจากรถ (พ.ร.บ.)","1791","1791"],["คุ้มภัยโตเกียวมารีน","02-257-8000","02-257-8080"],["เคดับบลิวไอ ประกันภัย","02-624-1000","02-624-1000"],["จรัญประกันภัย","02-276-1024","02-276-1327"],["เจนเนอราลี่ ประกันภัย","1394",""],["เจมาร์ท ประกันภัย","02-099-0555","02-099-0555"],["ชับบ์สามัคคี (รวม LMG)","1758","1758"],["ซมโปะ ประกันภัย","1536","1536"],["ซันเดย์ ประกันภัย","02-022-1111","02-022-1111"],["ทิพยประกันภัย","1736","1736"],["ทูนประกันภัย","1183","1183"],["เทเวศประกันภัย","1291","1291"],["ไทยพัฒนาประกันภัย","02-253-4141","02-253-4141"],["ไทยไพบูลย์ประกันภัย","1525","1525"],["ไทยวิวัฒน์ประกันภัย","1231","1231"],["ไทยเศรษฐกิจประกันภัย","1352","1352"],["ธนชาตประกันภัย","1519","1519"],["นวกิจประกันภัย","1748","1748"],["บางกอกสหประกันภัย","02-233-6920","02-233-1998"],["ฟอลคอนประกันภัย","1534","1534"],["มิตซุย สุมิโตโม","02-679-6165","02-081-4699"],["มิตรแท้ประกันภัย","02-640-7777","1741"],["เมืองไทยประกันภัย","1484","1484"],["รู้ใจประกันภัย","02-080-9191","02-080-9194"],["วิริยะประกันภัย","1557","1557"],["สหมงคลประกันภัย","02-687-7777","02-687-7777"],["อลิอันซ์ อยุธยา ประกันภัย","1292","1292"],["อินชัวร์เวิร์ส","02-842-9899","02-842-9899"],["อินทรประกันภัย","02-636-5656","02-631-1314"],["เอ็มเอสไอจี ประกันภัย","02-007-9000","1259"],["เออร์โกประกันภัย (ไทยศรี / นำสิน)","1219","1219"],["เอไอจี ประกันภัย","02-649-1999","02-649-1999"],["แอกซ่าประกันภัย","02-118-8111","02-118-8111"],["ไอแคร์ประกันภัย (พ.ร.บ.)","02-105-4689","02-105-4689"],["ไอโออิ กรุงเทพ ประกันภัย","02-780-8000","1429"]];
 // Logo references: TGIA company member directory, pages 1–3.
 const insuranceLogos={"กรุงเทพประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20190801025655-1.jpg","กรุงไทยพานิชประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140924041333.jpg","กลางคุ้มครองผู้ประสบภัยจากรถ (พ.ร.บ.)":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140924041538.jpg","คุ้มภัยโตเกียวมารีน":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200213101849.jpg","เคดับบลิวไอ ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/KWI.jpg","จรัญประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/8_charan.jpg","เจนเนอราลี่ ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20161102031624.jpg","เจมาร์ท ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20180502090956.jpg","ชับบ์สามัคคี (รวม LMG)":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20171212103924.jpg","ซมโปะ ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200213101544.jpg","ซันเดย์ ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200519100011.jpg","ทิพยประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929101537.jpg","ทูนประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200205032333.jpg","เทเวศประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929102047.jpg","ไทยพัฒนาประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929102859.jpeg","ไทยไพบูลย์ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/NewLogo-%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%95%E0%B8%B8%E0%B8%A3%E0%B8%B1%E0%B8%AA.png","ไทยวิวัฒน์ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/07/image2_20200407084944-1.jpg","ไทยเศรษฐกิจประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200213101429.jpg","ธนชาตประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929104914-scaled.jpg","นวกิจประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929105345.jpg","บางกอกสหประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929110734.jpg","ฟอลคอนประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20170425113400.png","มิตซุย สุมิโตโม":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200205032716.jpg","มิตรแท้ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200205033334.jpg","เมืองไทยประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929114026.jpg","รู้ใจประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/07/%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B1%E0%B8%A2.jpg","วิริยะประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/%E0%B8%A7%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%A2%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%A0%E0%B8%B1%E0%B8%A2-1.jpg","สหมงคลประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20161103013928.png","อลิอันซ์ อยุธยา ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20190503092426.jpg","อินชัวร์เวิร์ส":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20180207020737.jpg","อินทรประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20190221021152.jpg","เอ็มเอสไอจี ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929012638.jpg","เออร์โกประกันภัย (ไทยศรี / นำสิน)":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20181105040724.jpg","เอไอจี ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20200205032928.jpg","แอกซ่าประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929013914.png","ไอแคร์ประกันภัย (พ.ร.บ.)":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20140929112553.jpg","ไอโออิ กรุงเทพ ประกันภัย":"https://www.tgia.org/wp-content/uploads/2025/06/image2_20191001113235.jpg"};
-function insurerLogo(name){const url=insuranceLogos[name];return '<span class="insurer-logo">'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+'<span class="insurer-logo-fallback" '+(url?'hidden':'')+'>'+esc(name.slice(0,2))+'</span></span>'}
+function insurerLogo(name){const url=insuranceLogos[name];return '<span class="insurer-logo">'+(url?'<img src="'+esc(url)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">':'')+'<span class="insurer-logo-fallback" translate="no" aria-hidden="true" '+(url?'hidden':'')+'>'+esc(name.slice(0,2))+'</span></span>'}
 function insurerContact(name){return insuranceDirectory.find(x=>x[0]===name)}
 function dialableNumber(number){const raw=String(number||'').trim();if(!/^\+?[0-9()\s-]+$/.test(raw))return '';const clean=raw.replace(/[^0-9+]/g,'');return /^\+?[0-9]{3,15}$/.test(clean)?clean:''}
 function phoneLink(number,company='',label='เบอร์ติดต่อ'){
@@ -6827,10 +6961,10 @@ function orderedInsuranceContacts(directory,records,query){
 }
 function insuranceDirectoryRows(query){
  const list=orderedInsuranceContacts(renewalCountry==='TH'?insuranceDirectory:[],currentRenewals(),query);
- return list.length?list.map(x=>'<section class="insurance-entry'+(x.kinds.length?' insurance-selected':'')+'">'+(x.kinds.length?'<div class="insurance-selected-label">'+esc(x.kinds.includes('ประกันภัย')?'บริษัทประกันภัยของรถคันนี้':'บริษัท พ.ร.บ. ของรถคันนี้')+(x.kinds.length>1?' · พ.ร.บ.':'')+'</div>':'')+'<div class="insurance-heading">'+insurerLogo(x.name)+'<strong>'+esc(x.name)+'</strong></div>'+insurerTel('Call Center',x.phone,x.name)+insurerTel('แจ้งเคลม',x.claim,x.name)+'</section>').join(''):'<p>ไม่พบรายชื่อ กรุณาตรวจสอบกับกรมธรรม์หรือเว็บไซต์สมาคม</p>';
+ return list.length?list.map(x=>'<section class="insurance-entry'+(x.kinds.length?' insurance-selected':'')+'">'+(x.kinds.length?'<div class="insurance-selected-label">'+esc(x.kinds.includes('ประกันภัย')?'บริษัทประกันภัยของรถคันนี้':'บริษัท พ.ร.บ. ของรถคันนี้')+(x.kinds.length>1?' · พ.ร.บ.':'')+'</div>':'')+'<div class="insurance-heading">'+insurerLogo(x.name)+'<strong translate="no">'+esc(x.name)+'</strong></div>'+insurerTel('Call Center',x.phone,x.name)+insurerTel('แจ้งเคลม',x.claim,x.name)+'</section>').join(''):'<p>ไม่พบรายชื่อ กรุณาตรวจสอบกับกรมธรรม์หรือเว็บไซต์สมาคม</p>';
 }
-function insurerFormFields(){if(renewalCountry!=='TH')return '<label>บริษัทประกันภัย<input id="company" type="text"></label><input id="companyOther" type="hidden"><label>Call Center<input id="rphone" type="tel"></label><label>เบอร์แจ้งเคลม<input id="renewClaimPhone" type="tel"></label>';return '<label>บริษัทประกันภัย<select id="company" onchange="updateInsurerPhone()"><option value="">เลือกบริษัท</option>'+insuranceDirectory.map(x=>'<option>'+esc(x[0])+'</option>').join('')+'<option>อื่น ๆ</option></select></label><label id="insurerOtherLabel" hidden>ชื่อบริษัทอื่น<input id="companyOther" type="text"></label><label>Call Center<input id="rphone" type="tel" readonly placeholder="เลือกบริษัทเพื่อแสดงเบอร์"></label><div id="insurerClaimPreview"></div>'}
-function updateInsurerPhone(){const name=input('company'),r=insurerContact(name);$('insurerOtherLabel').hidden=name!=='อื่น ๆ';$('rphone').value=r?.[1]||'';$('insurerClaimPreview').innerHTML=r?'<div class="insurance-heading">'+insurerLogo(r[0])+'<strong>'+esc(r[0])+'</strong></div>'+insurerTel('แจ้งเคลม',r[2],r[0]):''}
+function insurerFormFields(){if(renewalCountry!=='TH')return '<label>บริษัทประกันภัย<input id="company" type="text"></label><input id="companyOther" type="hidden"><label>Call Center<input id="rphone" type="tel"></label><label>เบอร์แจ้งเคลม<input id="renewClaimPhone" type="tel"></label>';return '<label>บริษัทประกันภัย<select id="company" onchange="updateInsurerPhone()"><option value="">เลือกบริษัท</option>'+insuranceDirectory.map(x=>'<option translate="no" value="'+esc(x[0])+'">'+esc(x[0])+'</option>').join('')+'<option>อื่น ๆ</option></select></label><label id="insurerOtherLabel" hidden>ชื่อบริษัทอื่น<input id="companyOther" type="text"></label><label>Call Center<input id="rphone" type="tel" readonly placeholder="เลือกบริษัทเพื่อแสดงเบอร์"></label><div id="insurerClaimPreview"></div>'}
+function updateInsurerPhone(){const name=input('company'),r=insurerContact(name);$('insurerOtherLabel').hidden=name!=='อื่น ๆ';$('rphone').value=r?.[1]||'';$('insurerClaimPreview').innerHTML=r?'<div class="insurance-heading">'+insurerLogo(r[0])+'<strong translate="no">'+esc(r[0])+'</strong></div>'+insurerTel('แจ้งเคลม',r[2],r[0]):''}
 
 const renewalInsuranceClasses=['ประกันชั้น 1','ประกันชั้น 2+','ประกันชั้น 2','ประกันชั้น 3+','ประกันชั้น 3','อื่น ๆ'];
 function renewalKindField(){
@@ -6851,7 +6985,7 @@ function renewalCostSummary(){
  const totals=types.map(kind=>records.reduce((sum,r)=>{const amount=Number(r.amount);return sum+(r.kind===kind&&Number.isFinite(amount)&&amount>=0?amount:0)},0));
  return '<section class="renewal-cost-section"><h3>ค่าใช้จ่ายต่ออายุสะสม</h3><div class="grid renewal-cost-grid">'+types.map((kind,i)=>card(renewalKindText(kind),renewalAmount(totals[i]))).join('')+card('รวมทั้งหมด',renewalAmount(totals.reduce((a,b)=>a+b,0)))+'</div></section>';
 }
-function saveRenew(){if(!input('rdate')||!input('ramount').trim()||!Number.isFinite(n('ramount'))||n('ramount')<0){dialog('ตรวจสอบข้อมูล','กรอกวันหมดอายุและค่าใช้จ่ายที่ถูกต้อง');return}const k=input('rkind'),insuranceClass=k==='ประกันภัย'?input('renewInsuranceClass').trim():'';if(k==='ประกันภัย'&&(!insuranceClass||(renewalCountry==='TH'&&!renewalInsuranceClasses.includes(insuranceClass)))){dialog('ตรวจสอบข้อมูล','กรุณาเลือกประเภทประกันภัย');return}if(n('ramount')>0&&!recordExpense({date:batteryToday(),country:renewalCountry,currency:renewalCurrency(),kind:k,insuranceClass,amount:n('ramount'),description:k==='ภาษีรถยนต์'?'':(input('company')==='อื่น ๆ'?input('companyOther').trim():input('company').trim()),source:'การต่ออายุ'}))return;const old=currentRenewals().find(r=>r.kind===k);if(old)demo.renewHistory.unshift({...old,renewed:input('rdate')});renewals=renewals.filter(r=>r.kind!==k||renewalRecordCountry(r)!==renewalCountry);renewals.unshift({country:renewalCountry,currency:renewalCurrency(),kind:k,insuranceClass,date:input('rdate'),company:k==='ภาษีรถยนต์'?'':(input('company')==='อื่น ๆ'?input('companyOther').trim():input('company').trim()),policy:k==='ภาษีรถยนต์'?'':input('policy'),phone:k==='ภาษีรถยนต์'?'':input('rphone').trim(),claimPhone:k==='ภาษีรถยนต์'?'':($('renewClaimPhone')?.value.trim()||''),amount:n('ramount')});const saved=persistRenewals();if(saved)playDashSound('success');go('Renewal','รายการต่ออายุ');if(!saved)dialog('บันทึกประวัติต่ออายุไม่สำเร็จ','ค่าใช้จ่ายบันทึกแล้ว แต่ไม่สามารถเก็บกำหนดต่ออายุถาวรได้')}function doSync(){if(dx365Live){dialog('Cloud Sync','ยังไม่เชื่อม Cloud จริง · ข้อมูลอยู่ในเครื่อง');return}if(mode!=='admin'&&!appAccount.provider){dialog('ยังไม่มีบัญชี','เพิ่มบัญชี Dash X ก่อนจำลอง Sync');return}sync='จำลอง Sync สำเร็จ — ข้อมูลชุดเดียวกัน';render()}function render(){if(!dxAccountReconcile())return;dx418Remember();const ledgerScroll=isExpenseLedgerPage()?($('expenseLedgerScroll')?.scrollTop||0):0;clearWarrantyCardPhotos();closeTransientUiPopups();const nextScrollKey=mode+'|'+page+'|'+sub,keepMobileScroll=(mode==='mobile'||mode==='tablet'||page==='Service'||page==='Renewal'||(page==='Settings'&&['ทั่วไป','Devices'].includes(sub)))&&mobileScrollKey===nextScrollKey?$('content').scrollTop:0;resetScreenPagination();checkNoticeReminders();let mm=menu[mode];$('shell').classList.toggle('mobile',mode==='mobile');$('shell').classList.toggle('tablet',mode==='tablet');$('shell').classList.toggle('pad-air5',mode==='tablet'&&tabletSize==='air5');$('shell').classList.toggle('pad-air5-bezel',mode==='tablet'&&tabletSize==='air5'&&air5Bezel);$('shell').classList.toggle('pad-11',mode==='tablet'&&tabletSize==='11');$('shell').classList.toggle('pad-portrait',mode==='tablet'&&tabletOrientation==='portrait');$('shell').classList.toggle('phone-android',mode==='mobile'&&phonePlatform==='android');$('shell').classList.toggle('phone-iphone',mode==='mobile'&&phonePlatform==='iphone');$('shell').classList.toggle('admin',mode==='admin');$('shell').classList.toggle('settings-page',page==='Settings');$('shell').classList.toggle('settings-fit',mode==='car'&&page==='Settings'&&sub!=='การแสดงผล');$('shell').classList.toggle('display-page',mode!=='mobile'&&page==='Settings'&&sub==='การแสดงผล');$('shell').classList.toggle('battery-page',page==='Battery Health');$('shell').classList.toggle('car-charging-page',mode==='car'&&page==='Charging');$('shell').classList.toggle('car-expense-page',mode==='car'&&page==='Expense');$('shell').classList.toggle('car-nearby-charge',mode==='car'&&isNearbyChargingPage());$('shell').classList.toggle('apps-page',page==='Apps');$('shell').classList.toggle('expense-overview',page==='Expense'&&sub==='ภาพรวมค่าใช้จ่าย');$('shell').classList.toggle('expense-ledger-page',isExpenseLedgerPage());$('shell').classList.toggle('expense-tco-page',isExpenseTcoPage());$('shell').classList.toggle('charge-compare-fit',mode==='car'&&isChargeComparePage());$('shell').classList.toggle('charge-record-view',page==='Charging'&&['บันทึกการชาร์จ','ประวัติการชาร์จ'].includes(sub));$('shell').classList.toggle('charge-record-fit',mode==='car'&&page==='Charging'&&sub==='บันทึกการชาร์จ');$('shell').classList.toggle('service-scroll-page',page==='Service'||page==='Renewal');$('shell').classList.toggle('service-estimate-page',isServiceEstimatePage());$('shell').classList.toggle('warranty-page',isWarrantyPage());if(!isWarrantyPage())$('shell').classList.remove('warranty-scroll-mode');$('shell').classList.toggle('renewal-country-page',page==='Renewal');$('shell').classList.toggle('insurance-directory-page',isInsuranceDirectoryPage());$('shell').classList.toggle('emergency-directory-page',isEmergencyDirectoryPage());$('shell').classList.toggle('trip-page',page==='Trip');$('shell').classList.toggle('trip-summary-page',page==='Trip'&&sub==='สรุปการเดินทาง');$('shell').classList.toggle('trip-history-page',page==='Trip'&&sub==='ประวัติการเดินทาง');$('shell').classList.toggle('home-page',page==='Home');$('shell').classList.toggle('home-overview',page==='Home'&&sub==='ภาพรวม');$('shell').classList.toggle('route-popup',!!routeReturn);$('shell').classList.toggle('expense-entry-popup',!!routeReturn&&page==='Expense'&&sub==='บันทึกค่าใช้จ่าย');applyDemoFrame();dx340Sync();applyTextScale();applyDashboardTheme();$('phoneModelCaption').innerHTML=mode==='tablet'?'<strong>'+(tabletSize==='air5'?'iPad Air 5 · 10.9″':'iPad Pro '+tabletSize+'″')+'</strong><small>'+(tabletSize==='air5'?'2360 × 1640':tabletSize==='11'?'2420 × 1668':'2752 × 2064')+' px · '+(tabletOrientation==='landscape'?'แนวนอน':'แนวตั้ง')+'</small>':mode!=='mobile'?'':phonePlatform==='android'?'<strong>Samsung Galaxy S26 Ultra</strong><small>6.9″ · 1440 × 3120 px · Android</small>':'<strong>iPhone 18 Pro Max</strong><small>6.9″ · 1320 × 2868 px · iOS</small>';$('modes').innerHTML=[['car','จอรถยนต์'],['android','Galaxy S26 Ultra'],['iphone','iPhone 18 Pro Max'],['ipadair5','iPad Air 5'],['admin','Admin']].map(([m,l])=>btn(l,`setMode('${m}')`,mode==='mobile'?m===phonePlatform:mode==='tablet'?m==='ipad'+tabletSize:mode===m)).join('')+(mode==='car'?'<button type="button" id="carFullscreenToolbar" aria-pressed="'+carFullscreenActive()+'" onclick="toggleCarFullscreen()">'+(carFullscreenActive()?'Exit Full Screen':'Full Screen')+'</button>':'')+(mode==='tablet'&&tabletSize==='air5'?btn(air5Bezel?'ปิดขอบจอ':'เปิดขอบจอ','toggleAirBezel()',air5Bezel)+btn('Full Screen','toggleAirFullscreen()'):'')+(mode==='tablet'?(tabletSize==='air5'?'':btn(tabletOrientation==='landscape'?'หมุนแนวตั้ง':'หมุนแนวนอน','rotateTablet()'))+(tabletOrientation==='landscape'?btn('Layout '+tabletLayout,'cycleTabletLayout()'):''):'');$('top').innerHTML=monoTop();$('side').innerHTML=mode==='admin'?Object.keys(mm).map(p=>btn(p,`go('${p}')`,p===page)).join(''):page==='Settings'&&mode!=='mobile'?settingsMenu(mode).map(s=>btn(settingsMenuLabel(s),`goMain('Settings','${s}')`,s===sub)).join(''):'';$('heading').textContent=page;$('tabs').innerHTML=((routeReturn&&(isInsuranceDirectoryPage()||isEmergencyDirectoryPage()||page==='Service'&&['สลับยาง / เปลี่ยนยาง','เปลี่ยนแบตเตอรี่ 12V'].includes(sub)))||page==='Home'||page==='Media'||page==='Navigation'||page==='Apps'||(mode!=='admin'&&page==='Settings'))?'':((mode==='car'||mode==='mobile')&&['Service','Renewal'].includes(page)?carGroupedTabs():mm[page].map(s=>btn(s,`goMain('${page}','${s}')`,s===sub)).join(''));let nav=mode==='admin'?['Overview','Users','Licenses','Compatibility','Sales','Support']:mode==='mobile'?['Home','Trip','Battery Health','Charging','Expense','Renewal']:mode==='car'?['Home','Trip','Battery Health','Charging','Expense','Service','Media','Apps']:['Home','Battery Health','Charging','Expense','Service','Renewal','Media','Navigation','Apps','Settings'];$('nav').innerHTML=nav.map(p=>monoNav(p)).join('');$('content').innerHTML=page==='Battery Health'?'<div class="bh-fit-canvas" id="bhFitCanvas">'+content()+'</div>':mode==='car'&&page==='Settings'&&sub!=='การแสดงผล'?'<div class="settings-fit-canvas" id="settingsFitCanvas">'+content()+'</div>':content();if(mode==='car'&&page==='Home'&&sub==='ภาพรวม')bindSplitHandles();$('content').scrollTop=keepMobileScroll;if(mode==='mobile'&&page==='Settings'&&mobileScrollKey!==nextScrollKey){const index=settingsMenu('mobile').indexOf(sub),root=$('content'),target=root.querySelector('[data-settings-index="'+index+'"]');if(index>0&&target){if(sub==='Account & Cloud')dxAccountScrollTo(target);else root.scrollTop=target.getBoundingClientRect().top-root.getBoundingClientRect().top+root.scrollTop;}}$('content').scrollLeft=0;if(isExpenseLedgerPage()&&$('expenseLedgerScroll'))$('expenseLedgerScroll').scrollTop=ledgerScroll;mobileScrollKey=(mode==='mobile'||mode==='tablet'||page==='Service'||page==='Renewal'||(page==='Settings'&&['ทั่วไป','Devices'].includes(sub)))?nextScrollKey:'';const activeTab=$('tabs').querySelector('.on');if(activeTab&&!(mode!=='admin'&&page==='Settings')&&page!=='Home'){const tabs=$('tabs');tabs.scrollLeft=Math.max(0,activeTab.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-activeTab.offsetWidth)/2);}if(page==='Renewal'&&sub==='เพิ่มรายการต่ออายุ')updateRenewInsuranceClass();if(page==='Charging'&&sub==='บันทึกการชาร์จ')calc();cleanDisplay($('content'));syncRoutePopup();applyLocaleMetadata();localizeUi($('shell'));fitAdaptiveNumberInputs($('content'));fitCardText();dx419InitSoc();if(page==='Media')fitMediaCenter();else if(page==='Settings'&&sub==='การแสดงผล')fitDisplayPage();else if(page==='Battery Health')fitBatteryPage();else if(mode==='car'&&page==='Settings')fitSettingsPage();else if(page==='Apps')fitAndroidAppsPage();else if(page==='Navigation')fitNavigationPage();else if(page==='Expense'&&sub==='ภาพรวมค่าใช้จ่าย'||isChargeComparePage())fitExpenseOverview();else initScreenPagination();if(isWarrantyPage())hydrateWarrantyCardPhotos();updateAutoChargeDisplay();updateNoticeDisplay();if(isEmergencyDirectoryPage()||(page==='Renewal'&&!renewalCountryManual&&sub!=='เพิ่มรายการต่ออายุ'))maybeDetectEmergencyCountry();maybeStartNearbyCharging();if(dxAccountFocusLicense)dxAccountRevealLicense()}
+function saveRenew(){if(!input('rdate')||!input('ramount').trim()||!Number.isFinite(n('ramount'))||n('ramount')<0){dialog('ตรวจสอบข้อมูล','กรอกวันหมดอายุและค่าใช้จ่ายที่ถูกต้อง');return}const k=input('rkind'),insuranceClass=k==='ประกันภัย'?input('renewInsuranceClass').trim():'';if(k==='ประกันภัย'&&(!insuranceClass||(renewalCountry==='TH'&&!renewalInsuranceClasses.includes(insuranceClass)))){dialog('ตรวจสอบข้อมูล','กรุณาเลือกประเภทประกันภัย');return}if(n('ramount')>0&&!recordExpense({date:batteryToday(),country:renewalCountry,currency:renewalCurrency(),kind:k,insuranceClass,amount:n('ramount'),description:k==='ภาษีรถยนต์'?'':(input('company')==='อื่น ๆ'?input('companyOther').trim():input('company').trim()),source:'การต่ออายุ'}))return;const old=currentRenewals().find(r=>r.kind===k);if(old)demo.renewHistory.unshift({...old,renewed:input('rdate')});renewals=renewals.filter(r=>r.kind!==k||renewalRecordCountry(r)!==renewalCountry);renewals.unshift({country:renewalCountry,currency:renewalCurrency(),kind:k,insuranceClass,date:input('rdate'),company:k==='ภาษีรถยนต์'?'':(input('company')==='อื่น ๆ'?input('companyOther').trim():input('company').trim()),policy:k==='ภาษีรถยนต์'?'':input('policy'),phone:k==='ภาษีรถยนต์'?'':input('rphone').trim(),claimPhone:k==='ภาษีรถยนต์'?'':($('renewClaimPhone')?.value.trim()||''),amount:n('ramount')});const saved=persistRenewals();if(saved)playDashSound('success');go('Renewal','รายการต่ออายุ');if(!saved)dialog('บันทึกประวัติต่ออายุไม่สำเร็จ','ค่าใช้จ่ายบันทึกแล้ว แต่ไม่สามารถเก็บกำหนดต่ออายุถาวรได้')}function doSync(){if(dx365Live){dialog('Cloud Sync','ยังไม่เชื่อม Cloud จริง · ข้อมูลอยู่ในเครื่อง');return}if(mode!=='admin'&&!appAccount.provider){dialog('ยังไม่มีบัญชี','เพิ่มบัญชี Dash X ก่อนจำลอง Sync');return}sync='จำลอง Sync สำเร็จ — ข้อมูลชุดเดียวกัน';render()}function render(){if(!dxAccountReconcile())return;dx418Remember();const ledgerScroll=isExpenseLedgerPage()?($('expenseLedgerScroll')?.scrollTop||0):0;clearWarrantyCardPhotos();closeTransientUiPopups();const nextScrollKey=mode+'|'+page+'|'+sub,keepMobileScroll=(mode==='mobile'||mode==='tablet'||page==='Service'||page==='Renewal'||(page==='Settings'&&['ทั่วไป','Devices'].includes(sub)))&&mobileScrollKey===nextScrollKey?$('content').scrollTop:0;resetScreenPagination();checkNoticeReminders();let mm=menu[mode];$('shell').classList.toggle('mobile',mode==='mobile');$('shell').classList.toggle('tablet',mode==='tablet');$('shell').classList.toggle('pad-air5',mode==='tablet'&&tabletSize==='air5');$('shell').classList.toggle('pad-air5-bezel',mode==='tablet'&&tabletSize==='air5'&&air5Bezel);$('shell').classList.toggle('pad-11',mode==='tablet'&&tabletSize==='11');$('shell').classList.toggle('pad-portrait',mode==='tablet'&&tabletOrientation==='portrait');$('shell').classList.toggle('phone-android',mode==='mobile'&&phonePlatform==='android');$('shell').classList.toggle('phone-iphone',mode==='mobile'&&phonePlatform==='iphone');$('shell').classList.toggle('admin',mode==='admin');$('shell').classList.toggle('settings-page',page==='Settings');$('shell').classList.toggle('settings-fit',mode==='car'&&page==='Settings'&&sub!=='การแสดงผล');$('shell').classList.toggle('display-page',mode!=='mobile'&&page==='Settings'&&sub==='การแสดงผล');$('shell').classList.toggle('battery-page',page==='Battery Health');$('shell').classList.toggle('car-charging-page',mode==='car'&&page==='Charging');$('shell').classList.toggle('car-expense-page',mode==='car'&&page==='Expense');$('shell').classList.toggle('car-nearby-charge',mode==='car'&&isNearbyChargingPage());$('shell').classList.toggle('apps-page',page==='Apps');$('shell').classList.toggle('expense-overview',page==='Expense'&&sub==='ภาพรวมค่าใช้จ่าย');$('shell').classList.toggle('expense-ledger-page',isExpenseLedgerPage());$('shell').classList.toggle('expense-tco-page',isExpenseTcoPage());$('shell').classList.toggle('charge-compare-fit',mode==='car'&&isChargeComparePage());$('shell').classList.toggle('charge-record-view',page==='Charging'&&['บันทึกการชาร์จ','ประวัติการชาร์จ'].includes(sub));$('shell').classList.toggle('charge-record-fit',mode==='car'&&page==='Charging'&&sub==='บันทึกการชาร์จ');$('shell').classList.toggle('service-scroll-page',page==='Service'||page==='Renewal');$('shell').classList.toggle('service-estimate-page',isServiceEstimatePage());$('shell').classList.toggle('warranty-page',isWarrantyPage());if(!isWarrantyPage())$('shell').classList.remove('warranty-scroll-mode');$('shell').classList.toggle('renewal-country-page',page==='Renewal');$('shell').classList.toggle('insurance-directory-page',isInsuranceDirectoryPage());$('shell').classList.toggle('emergency-directory-page',isEmergencyDirectoryPage());$('shell').classList.toggle('trip-page',page==='Trip');$('shell').classList.toggle('trip-summary-page',page==='Trip'&&sub==='สรุปการเดินทาง');$('shell').classList.toggle('trip-history-page',page==='Trip'&&sub==='ประวัติการเดินทาง');$('shell').classList.toggle('home-page',page==='Home');$('shell').classList.toggle('home-overview',page==='Home'&&sub==='ภาพรวม');$('shell').classList.toggle('route-popup',!!routeReturn);$('shell').classList.toggle('expense-entry-popup',!!routeReturn&&page==='Expense'&&sub==='บันทึกค่าใช้จ่าย');applyDemoFrame();dx340Sync();applyTextScale();applyDashboardTheme();$('phoneModelCaption').innerHTML=mode==='tablet'?'<strong>'+(tabletSize==='air5'?'iPad Air 5 · 10.9″':'iPad Pro '+tabletSize+'″')+'</strong><small>'+(tabletSize==='air5'?'2360 × 1640':tabletSize==='11'?'2420 × 1668':'2752 × 2064')+' px · '+(tabletOrientation==='landscape'?'แนวนอน':'แนวตั้ง')+'</small>':mode!=='mobile'?'':phonePlatform==='android'?'<strong>Samsung Galaxy S26 Ultra</strong><small>6.9″ · 1440 × 3120 px · Android</small>':'<strong>iPhone 18 Pro Max</strong><small>6.9″ · 1320 × 2868 px · iOS</small>';$('modes').innerHTML=[['car','จอรถยนต์'],['android','Galaxy S26 Ultra'],['iphone','iPhone 18 Pro Max'],['ipadair5','iPad Air 5'],['admin','Admin']].map(([m,l])=>btn(l,`setMode('${m}')`,mode==='mobile'?m===phonePlatform:mode==='tablet'?m==='ipad'+tabletSize:mode===m)).join('')+(mode==='car'?'<button type="button" id="carFullscreenToolbar" aria-pressed="'+carFullscreenActive()+'" onclick="toggleCarFullscreen()">'+(carFullscreenActive()?'Exit Full Screen':'Full Screen')+'</button>':'')+(mode==='tablet'&&tabletSize==='air5'?btn(air5Bezel?'ปิดขอบจอ':'เปิดขอบจอ','toggleAirBezel()',air5Bezel)+btn('Full Screen','toggleAirFullscreen()'):'')+(mode==='tablet'?(tabletSize==='air5'?'':btn(tabletOrientation==='landscape'?'หมุนแนวตั้ง':'หมุนแนวนอน','rotateTablet()'))+(tabletOrientation==='landscape'?btn('Layout '+tabletLayout,'cycleTabletLayout()'):''):'');$('top').innerHTML=monoTop();$('side').innerHTML=mode==='admin'?Object.keys(mm).map(p=>btn(p,`go('${p}')`,p===page)).join(''):page==='Settings'&&mode!=='mobile'?settingsMenu(mode).map(s=>btn(settingsMenuLabel(s),`goMain('Settings','${s}')`,s===sub)).join(''):'';$('heading').textContent=page==='Battery Health'&&mode==='mobile'?'สุขภาพแบตเตอรี่':page;$('tabs').innerHTML=((routeReturn&&(isInsuranceDirectoryPage()||isEmergencyDirectoryPage()||page==='Service'&&['สลับยาง / เปลี่ยนยาง','เปลี่ยนแบตเตอรี่ 12V'].includes(sub)))||page==='Home'||page==='Media'||page==='Navigation'||page==='Apps'||(mode!=='admin'&&page==='Settings'))?'':((mode==='car'||mode==='mobile')&&['Service','Renewal'].includes(page)?carGroupedTabs():mm[page].map(s=>dxNavigationTab(s,`goMain('${page}','${s}')`,s===sub)).join(''));const nav=dxNavigationState();$('nav').innerHTML=nav.destinations.map(p=>monoNav(p,nav.active)).join('');$('content').innerHTML=page==='Battery Health'?'<div class="bh-fit-canvas" id="bhFitCanvas">'+content()+'</div>':mode==='car'&&page==='Settings'&&sub!=='การแสดงผล'?'<div class="settings-fit-canvas" id="settingsFitCanvas">'+content()+'</div>':content();if(mode==='car'&&page==='Home'&&sub==='ภาพรวม')bindSplitHandles();$('content').scrollTop=keepMobileScroll;if(mode==='mobile'&&page==='Settings'&&mobileScrollKey!==nextScrollKey){const index=settingsMenu('mobile').indexOf(sub),root=$('content'),target=root.querySelector('[data-settings-index="'+index+'"]');if(index>0&&target){if(sub==='Account & Cloud')dxAccountScrollTo(target);else root.scrollTop=target.getBoundingClientRect().top-root.getBoundingClientRect().top+root.scrollTop;}}$('content').scrollLeft=0;if(isExpenseLedgerPage()&&$('expenseLedgerScroll'))$('expenseLedgerScroll').scrollTop=ledgerScroll;mobileScrollKey=(mode==='mobile'||mode==='tablet'||page==='Service'||page==='Renewal'||(page==='Settings'&&['ทั่วไป','Devices'].includes(sub)))?nextScrollKey:'';dxRevealActiveTab();if(page==='Renewal'&&sub==='เพิ่มรายการต่ออายุ')updateRenewInsuranceClass();if(page==='Charging'&&sub==='บันทึกการชาร์จ')calc();cleanDisplay($('content'));syncRoutePopup();applyLocaleMetadata();localizeUi($('shell'));fitAdaptiveNumberInputs($('content'));fitCardText();dx419InitSoc();if(page==='Media')fitMediaCenter();else if(page==='Settings'&&sub==='การแสดงผล')fitDisplayPage();else if(page==='Battery Health')fitBatteryPage();else if(mode==='car'&&page==='Settings')fitSettingsPage();else if(page==='Apps')fitAndroidAppsPage();else if(page==='Navigation')fitNavigationPage();else if(page==='Expense'&&sub==='ภาพรวมค่าใช้จ่าย'||isChargeComparePage())fitExpenseOverview();else initScreenPagination();if(isWarrantyPage())hydrateWarrantyCardPhotos();updateAutoChargeDisplay();updateNoticeDisplay();if(isEmergencyDirectoryPage()||(page==='Renewal'&&!renewalCountryManual&&sub!=='เพิ่มรายการต่ออายุ'))maybeDetectEmergencyCountry();maybeStartNearbyCharging();if(dxAccountFocusLicense)dxAccountRevealLicense()}
 function legacyContent(){
 if(sub==='บันทึกการชาร์จ')return chargingRecordPage();
 if(sub==='ประวัติการชาร์จ')return chargeHistoryPage();
@@ -7105,7 +7239,7 @@ function refreshExpenseCostKm(){
  const root=$('content');if(!root||page!=='Expense'||sub!=='ภาพรวมค่าใช้จ่าย')return;
  let changed=false;
  for(const el of root.querySelectorAll('[data-expense-per-km]')){const v=expensePerKm(Number(el.dataset.expensePerKm));if(el.textContent!==v){smoothNumber(el,v,800,!!(driveState.running||autoChargeSession));changed=true}}
- const odo=root.querySelector('[data-expense-odo]'),v='ยอดสะสมที่บันทึก (THB) ÷ ODO '+num(demo.odo)+' km';
+ const odo=root.querySelector('[data-expense-odo]'),v=localeLookup('ยอดสะสมที่บันทึก (THB) ÷ ODO '+num(demo.odo)+' km');
  if(odo&&odo.textContent!==v){odo.textContent=v;changed=true}
  const gps=root.querySelector('[data-gps-expense]');if(gps){const g=dxOdoExpenseText();if(gps.textContent!==g){gps.textContent=g;changed=true}}
  if(changed)scheduleCardTextFit();
@@ -7161,8 +7295,8 @@ function expenseOverviewPage(){
  return panel('Expense overview',expenseCostCards()+expenseChartPicker(d,'฿'))
 }
 function expenseChartPicker(data,unit){
- const missing=data.rows.filter(x=>x.value===null).length;
- return '<div class="expense-chart-widget"><div class="expense-chart-head"><strong>ประวัติค่าใช้จ่าย · ตามวันที่บันทึก</strong><div class="expense-chart-options" role="group" aria-label="รูปแบบกราฟ">'+Object.entries(expenseChartTypes).map(([v,l])=>'<button type="button" data-expense-chart="'+v+'" class="'+(v===expenseChartType?'on':'')+'" aria-pressed="'+(v===expenseChartType)+'" onclick="setExpenseChartType(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div class="expense-period-row"><small>'+esc(data.start+' – '+data.end)+'</small><div class="expense-chart-options" role="group" aria-label="ช่วงเวลา">'+Object.entries(expensePeriods).map(([v,l])=>'<button type="button" class="'+(v===expensePeriod?'on':'')+'" aria-pressed="'+(v===expensePeriod)+'" onclick="setExpensePeriod(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div id="expenseChartBody">'+expenseChartMarkup(expenseChartType==='pie'?data.categories:data.rows,unit)+'</div><small>— ไม่มีรายการบันทึก · '+missing+'/'+data.rows.length+' · '+esc('รวมตามช่วงวันที่ของรายการ')+(data.preview?' · รวมข้อมูลทดสอบ':'')+(expenseChartType==='pie'?' · สัดส่วนตามประเภทตลอดช่วงเวลา':'')+'</small></div>'
+ const caption=data.preview?'รวมข้อมูลทดสอบ':'ประวัติค่าใช้จ่าย';
+ return '<div class="expense-chart-widget"><div class="expense-chart-head"><strong>ประวัติค่าใช้จ่าย · ตามวันที่บันทึก</strong><div class="expense-chart-options" role="group" aria-label="รูปแบบกราฟ">'+Object.entries(expenseChartTypes).map(([v,l])=>'<button type="button" data-expense-chart="'+v+'" class="'+(v===expenseChartType?'on':'')+'" aria-pressed="'+(v===expenseChartType)+'" onclick="setExpenseChartType(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div class="expense-period-row"><small>'+esc(data.start+' – '+data.end)+'</small><div class="expense-chart-options" role="group" aria-label="ช่วงเวลา">'+Object.entries(expensePeriods).map(([v,l])=>'<button type="button" class="'+(v===expensePeriod?'on':'')+'" aria-pressed="'+(v===expensePeriod)+'" onclick="setExpensePeriod(\''+v+'\')">'+esc(l)+'</button>').join('')+'</div></div><div id="expenseChartBody" role="group" aria-label="'+esc(caption)+'">'+expenseChartMarkup(expenseChartType==='pie'?data.categories:data.rows,unit)+'</div></div>'
 }
 function setExpenseChartType(v){if(!Object.hasOwn(expenseChartTypes,v))return;expenseChartType=v;try{dxStorage.setItem(expenseChartStorage,v)}catch(e){}render()}
 function setExpensePeriod(v){if(!Object.hasOwn(expensePeriods,v))return;expensePeriod=v;try{dxStorage.setItem(expensePeriodStorage,v)}catch(e){}render()}
@@ -7640,8 +7774,8 @@ function dz298GeneralCard(title,body){
  'ประเทศและภูมิภาค':['general-country','M3 12h18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','ประเทศที่จดทะเบียนและประเทศปัจจุบัน','Registration and current country'],
  'การเริ่มต้นแอป':['general-startup','M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10 17h4M10 8l5 3-5 3z','โหมดการทำงานและหน้าเริ่มต้น','App mode and startup preferences'],
  'หน่วยการวัด':['general-units','M3 16 16 3l5 5L8 21zM7 12l3 3m1-7 3 3m1-7 3 3','ระยะทาง อุณหภูมิ พลังงาน และสกุลเงิน','Distance, temperature, energy and currency'],
- 'เสียงและระบบ':['general-system','M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12','เสียงแจ้งเตือน ข้อมูลในเครื่อง และคืนค่า','Sound, local data and reset'],
- 'ระบบและข้อมูล':['general-system','M4 5h16v14H4zM8 9h8m-8 4h8m-8 3h4','ข้อมูลในเครื่องและการคืนค่า','Local data and reset'],
+ 'เสียงและระบบ':['general-system','M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12','',''],
+ 'ระบบและข้อมูล':['general-system','M4 5h16v14H4zM8 9h8m-8 4h8m-8 3h4','',''],
  'Smart Daily Briefing':['general-briefing','M4 5h16v16H4zM8 3v4m8-4v4M4 9h16M8 13h3m2 0h3m-8 4h6','ตั้งค่าสรุปข้อมูลประจำวันและเสียงอ่าน','Daily briefing and voice preferences'],
  'Smart Routine':['general-routine','M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z','เรียนรู้เส้นทางและสถานที่ประจำ','Routine routes and favorite places'],
  'Smart Launcher':['general-launcher','M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','ตั้งค่าหน้าจอหลักและแอปโปรด','Home screen and favorite apps'],
@@ -7838,7 +7972,7 @@ function dx418Volume(el,preview=false){const label=$('dx418VolumeLabel');if(labe
 function dashSoundPreview(){if(mode!=='car')return;const kind=$('dashSoundPreviewType')?.value||'tap';playDashSound(kind,true,dashSoundPrefsFromForm())}
 function saveDashSounds(auto=false){if(mode!=='car')return;const next=dashSoundPrefsFromForm();try{dxStorage.setItem(dashSoundKey,JSON.stringify(next))}catch(e){dialog('บันทึกไม่สำเร็จ','ไม่สามารถจัดเก็บการตั้งค่าเสียง');return}dashSounds=next;if(auto)return;render();dialog('บันทึกเรียบร้อย','บันทึกการตั้งค่าเสียงแล้ว')}
 function resetDashSounds(){if(mode!=='car')return true;try{dxStorage.removeItem(dashSoundKey)}catch(e){dialog('บันทึกไม่สำเร็จ','ไม่สามารถคืนค่าการตั้งค่าเสียง');return false}dashSounds={...dashSoundDefaults};return true}
-function dashSoundSettings(){if(mode!=='car')return '';const options=Object.entries(dashSoundLabels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');return '<div class="dash-sound-settings">'+form([pick('dashSoundStyle','รูปแบบเสียง',dashSoundStyles,dashSounds.style),'<label>ระดับเสียง <span class="dx421-volume-field"><output id="dx418VolumeLabel" for="dashSoundVolume">'+dashSounds.volume+'%</output><input id="dashSoundVolume" type="range" min="0" max="100" step="1" value="'+dashSounds.volume+'" oninput="dx418Volume(this)" onchange="dx418Volume(this,true)"></span></label>',...Object.entries(dashSoundLabels).map(([k,v])=>pick('dashSound_'+k,v,['เปิด','ปิด'],dashSounds[k]?'เปิด':'ปิด')),'<label>เลือกเสียงทดลองฟัง<select id="dashSoundPreviewType">'+options+'</select></label>'])+'<div class="actions"><button type="button" data-sound-preview onclick="dashSoundPreview()">ทดลองฟัง</button></div><small class="muted">เสียงทำงานหลังสัมผัสครั้งแรก · ทดลองฟังเมื่อจอดรถ</small></div>'}
+function dashSoundSettings(){if(mode!=='car')return '';const options=Object.entries(dashSoundLabels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');return '<div class="dash-sound-settings">'+form([pick('dashSoundStyle','รูปแบบเสียง',dashSoundStyles,dashSounds.style),'<label>ระดับเสียง <span class="dx421-volume-field"><output id="dx418VolumeLabel" for="dashSoundVolume">'+dashSounds.volume+'%</output><input id="dashSoundVolume" type="range" min="0" max="100" step="1" value="'+dashSounds.volume+'" oninput="dx418Volume(this)" onchange="dx418Volume(this,true)"></span></label>',...Object.entries(dashSoundLabels).map(([k,v])=>pick('dashSound_'+k,v,['เปิด','ปิด'],dashSounds[k]?'เปิด':'ปิด')),'<label>เลือกเสียงทดลองฟัง<select id="dashSoundPreviewType">'+options+'</select></label>'])+'<div class="actions"><button type="button" data-sound-preview onclick="dashSoundPreview()">ทดลองฟัง</button></div></div>'}
 function bindDashSounds(){
  const unlock=e=>{if(e.isTrusted&&mode==='car')unlockDashAudio()};
  document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
@@ -7978,7 +8112,7 @@ const dxAccountCloudIcon='<svg class="line-icon" viewBox="0 0 24 24" fill="none"
 const dxAccountDeviceIcon='<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 17h2"/></svg>';
 const dxAccountShieldIcon='<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.3 2.8 7.8 7.5 10 4.7-2.2 7.5-5.7 7.5-10V6Z"/><path d="m9 12 2 2 4-4"/></svg>';
 let dxAccountInstallation=null;
-const dxAccountT=(th,en)=>uiLocale==='en'?en:th;
+const dxAccountT=(th,en)=>uiLocale==='th'?th:localeTextFor(en);
 function dxAccountEmbedded(){
  const agent=navigator.userAgent;
  return window.top!==window.self||/\bwv\b|FBAN|FBAV|Instagram|Line\//i.test(agent)||
@@ -8438,8 +8572,8 @@ function clockSettingsPanel(){
 }
 
 function topBarVisibilityPanel(){
- const rows=[['weather','สภาพอากาศ'],['air','PM2.5'],...(mode==='car'?[['ratio','สัดส่วนหน้าจอ / Layout']]:[]),['notifications','ไอคอนแจ้งเตือน'],['aiStatus','แสดงไอคอน AI Assistant บน Top Bar'],...(mode==='car'?[['themeToggle','ไอคอน Dark / Light / Auto']]:[]),['settings','ไอคอนตั้งค่า']];
- return panel('ไอคอนบน Top Bar','<div class="topbar-visibility-grid">'+rows.map(([key,label])=>'<label class="topbar-visibility-item"><span>'+esc(label)+'</span><input type="checkbox" role="switch" aria-label="'+esc(label)+'" '+(topBarVisible(key)?'checked':'')+' onchange="setTopBarVisibility(\''+key+'\',this.checked)"></label>').join('')+'</div>'+clockSettingsPanel());
+ const rows=[['weather','สภาพอากาศ'],['air','PM2.5'],...(mode==='car'?[['ratio','สัดส่วนหน้าจอ / Layout']]:[]),['notifications','ไอคอนแจ้งเตือน'],['aiStatus','AI Assistant'],...(mode==='car'||mode==='mobile'?[['themeToggle','ไอคอน Dark / Light / Auto']]:[]),['settings','ไอคอนตั้งค่า']];
+ return panel('ไอคอนบน Top Bar','<div class="topbar-visibility-grid">'+rows.map(([key,label])=>'<label class="topbar-visibility-item"><span'+(key==='aiStatus'?' class="topbar-ai-label" translate="no"':'')+'>'+esc(label)+'</span><input type="checkbox" role="switch" aria-label="'+esc(label)+'" '+(topBarVisible(key)?'checked':'')+' onchange="setTopBarVisibility(\''+key+'\',this.checked)"></label>').join('')+'</div>'+clockSettingsPanel());
 }
 
 const weatherPositionKey='smart-dashboard-weather-position-v1';
@@ -8483,7 +8617,7 @@ function themeThumb(kind){const dark=kind==='Dark',auto=kind==='Auto';return '<s
 function setDashboardSkin(value){if(!dashboardSkins.includes(value))return;const p=dashboardPresets[value];demo.skin=value;demo.theme=value==='Luxury Gold'?'Dark':(dashboardThemes.includes(demo.theme)?demo.theme:p.theme);demo.themeColor=p.color;demo.wallpaper=p.wallpaper;storeDashboardTheme();applyDashboardTheme();for(const el of document.querySelectorAll('[data-skin-choice]')){const selected=el.dataset.skinChoice===value;el.classList.toggle('chosen',selected);el.setAttribute('aria-pressed',String(selected))}syncDashboardThemeControls();if(mode==='car'&&page==='Settings')fitSettingsPage()}
 function skinThumb(kind){if(['Liquid Glass','Luxury','Carbon','Luxury Gold'].includes(kind)){const palette={'Liquid Glass':['#264e83','#74c3e8','#e0f5ff','#d4efff'],'Luxury':['#253f58','#759fbf','#e5f4ff','#c9e3f6'],'Luxury Gold':['#101010','#59452b','#e8c68c','#f4dcae'],'Carbon':['#181b20','#4a535f','#929ca7','#c6ced7']}[kind],id='skin-preview-'+kind.toLowerCase().replace(/ /g,'-');return '<svg class="theme-preview-svg" viewBox="0 0 160 88" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="1" y2="1"><stop stop-color="'+palette[0]+'"/><stop offset="1" stop-color="'+palette[1]+'"/></linearGradient></defs><rect x="2" y="2" width="156" height="84" rx="7" fill="url(#'+id+')" stroke="'+palette[2]+'"/><path d="M5 18h150 M5 73h150" stroke="'+palette[2]+'" opacity=".65"/><g fill="'+palette[3]+'" fill-opacity=".2" stroke="'+palette[2]+'" stroke-width="1.2"><rect x="7" y="22" width="56" height="47" rx="6"/><rect x="67" y="22" width="86" height="47" rx="6"/></g><g fill="none" stroke="'+palette[2]+'" stroke-width="1.3"><path d="M17 43 A12 12 0 1 1 40 43 M13 53h44 M13 61h44 M73 60l22-25 22 14 28-17 M14 79h16 M46 79h16 M78 79h16 M110 79h16"/></g><text x="28" y="40" font-size="9" font-weight="700" text-anchor="middle" fill="'+palette[2]+'">78%</text></svg>'}const sport=kind==='Sport',minimal=kind==='Minimal',r=sport?2:minimal?4:8,stroke=minimal?'#bbb':'#666',w=sport?2:1;return '<svg class="theme-preview-svg" viewBox="0 0 160 88" aria-hidden="true"><rect x="2" y="2" width="156" height="84" rx="'+r+'" fill="#fff" stroke="'+stroke+'" stroke-width="'+w+'"/><path d="M4 18h152 M4 73h152" stroke="'+stroke+'"/><g fill="'+(minimal?'#fff':'#f5f5f5')+'" stroke="'+stroke+'" stroke-width="'+w+'"><rect x="7" y="22" width="56" height="47" rx="'+r+'"/><rect x="67" y="22" width="86" height="47" rx="'+r+'"/></g><path d="M17 43 A12 12 0 1 1 40 43" fill="none" stroke="#333" stroke-width="'+(sport?4:2)+'"/><text x="28" y="40" font-size="'+(sport?10:8)+'" font-weight="700" text-anchor="middle" fill="#333">78%</text><path d="M13 53h44 M13 61h44 M73 60l22-25 22 14 28-17" fill="none" stroke="'+stroke+'" stroke-width="'+w+'"/><path d="M14 79h16 M46 79h16 M78 79h16 M110 79h16" stroke="#777" stroke-width="'+w+'"/></svg>'}
 function dashboardPresetThumb(k){if(k==='Minimal'){const dark=effectiveDashboardTheme()==='Dark',bg=dark?'#171717':'#f1f2f3',card=dark?'#252525':'#fff',edge=dark?'#434343':'#dedfe1',ink=dark?'#f0f0f0':'#202124',accent=dark?'#77b5f2':'#2b72b9';return '<svg class="theme-preview-svg" viewBox="0 0 200 108" aria-hidden="true"><rect x="1" y="1" width="198" height="106" rx="5" fill="'+bg+'" stroke="'+edge+'"/><g fill="'+card+'" stroke="'+edge+'"><rect x="6" y="20" width="57" height="65" rx="3"/><rect x="65" y="20" width="78" height="65" rx="3"/><rect x="145" y="20" width="49" height="65" rx="3"/></g><g fill="'+ink+'" font-size="8"><text x="7" y="13">Dash X</text><text x="100" y="13" text-anchor="middle">06:30</text><text x="34" y="53" text-anchor="middle" font-size="11">78%</text><text x="34" y="76" text-anchor="middle">435 km</text></g><circle cx="34" cy="49" r="18" fill="none" stroke="'+accent+'" stroke-width="3" stroke-dasharray="88 25"/><g fill="none" stroke="'+edge+'"><path d="M68 71l23-35 20 16 29-24M68 35l26 18 46 23M69 56l70-12"/><path d="M150 63h39l-4-10-6-6h-16l-8 7z"/><circle cx="158" cy="64" r="3"/><circle cx="182" cy="64" r="3"/></g><path d="M6 90h188" stroke="'+edge+'"/><g stroke="'+ink+'" stroke-width="2"><path d="M13 98h18m22 0h18m22 0h18m22 0h18m22 0h13"/></g></svg>'}const p=k==='Sport'&&effectiveDashboardTheme()==='Light'?{...dashboardPresets[k],base:'#f4f5f7',accent:'#c51e35'}:dashboardPresets[k],id='preset-preview-'+k.toLowerCase().replace(/ /g,'-'),fg=k==='Arctic White'||(k==='Sport'&&effectiveDashboardTheme()==='Light')?'#22252a':'#f1f6ff',svg=k==='Luxury Gold'?luxuryGoldWallpaperSvg:dashboardPresetWallpaper(p.wallpaper),url='data:image/svg+xml,'+encodeURIComponent(svg);return '<svg class="theme-preview-svg" viewBox="0 0 200 108" aria-hidden="true"><rect x="1" y="1" width="198" height="106" rx="8" fill="'+p.base+'"/><image href="'+url+'" width="200" height="108" preserveAspectRatio="none"/><rect x="2" y="2" width="196" height="104" rx="8" fill="none" stroke="'+p.accent+'" opacity=".7"/><g fill="'+p.base+'" fill-opacity=".75" stroke="'+p.accent+'" stroke-opacity=".52"><rect x="7" y="21" width="57" height="65" rx="5"/><rect x="68" y="21" width="75" height="65" rx="5"/><rect x="147" y="21" width="46" height="65" rx="5"/></g><text x="8" y="13" fill="'+fg+'" font-size="8" font-weight="700">Dash X</text><text x="99" y="13" text-anchor="middle" fill="'+fg+'" font-size="7">06:30</text><circle cx="35" cy="48" r="17" fill="none" stroke="'+p.accent+'" stroke-width="4" stroke-dasharray="83 24" transform="rotate(90 35 48)"/><text x="35" y="51" text-anchor="middle" fill="'+fg+'" font-size="10" font-weight="700">78%</text><text x="35" y="75" text-anchor="middle" fill="'+fg+'" font-size="8">435 km</text><g stroke="'+p.accent+'" fill="none"><path d="M72 76l28-35 20 15 18-26M72 32l29 26 38 20M74 55l64-14" opacity=".38"/><path d="M75 77l25-35 20 14 17-26" stroke-width="2"/><path d="M151 61h38l-3-9-6-6h-15l-8 7z" fill="'+fg+'" fill-opacity=".25"/><circle cx="159" cy="62" r="3"/><circle cx="182" cy="62" r="3"/></g><path d="M8 92h184" stroke="'+p.accent+'" opacity=".4"/><g stroke="'+fg+'" stroke-width="2"><path d="M13 99h18m22 0h18m22 0h18m22 0h18m22 0h13"/></g></svg>'}
-function dashboardSkinChoices(){return '<div class="appearance-choice-grid skin-choice-grid dx325-theme-grid">'+dashboardSkins.map(k=>{const selected=demo.skin===k;return '<button type="button" class="appearance-choice '+(selected?'chosen':'')+'" data-skin-choice="'+k+'" aria-pressed="'+selected+'" onclick="setDashboardSkin(\''+k+'\')">'+dashboardPresetThumb(k)+'<strong>'+dashboardPresets[k].label+'</strong>'+(k==='Luxury Gold'?'<small>🔒 Luxury Gold</small>':'')+'</button>'}).join('')+'</div>'}
+function dashboardSkinChoices(){return '<div class="appearance-choice-grid skin-choice-grid dx325-theme-grid">'+dashboardSkins.map(k=>{const selected=demo.skin===k;return '<button type="button" class="appearance-choice '+(selected?'chosen':'')+'" data-skin-choice="'+k+'" aria-pressed="'+selected+'" onclick="setDashboardSkin(\''+k+'\')">'+dashboardPresetThumb(k)+'<strong translate="no">'+dashboardPresets[k].label+'</strong>'+(k==='Luxury Gold'?'<small>🔒 Luxury Gold</small>':'')+'</button>'}).join('')+'</div>'}
 function setDashboardWallpaper(value){if(luxuryWallpaperLocked())return;if(!Object.hasOwn(dashboardWallpapers,value))return;demo.wallpaper=value;storeDashboardTheme();applyDashboardTheme();for(const el of document.querySelectorAll('[data-wallpaper-choice]')){const selected=el.dataset.wallpaperChoice===value;el.classList.toggle('chosen',selected);el.setAttribute('aria-pressed',String(selected))}}
 function dashboardWallpaperChoices(){syncLuxuryWallpaper();return '<h3>ภาพพื้นหลัง / Wallpaper <small class="luxury-wallpaper-lock" '+(luxuryWallpaperLocked()?'':'hidden')+'>🔒 Luxury Gold</small></h3><div class="wallpaper-choice-grid">'+Object.entries(dashboardWallpapers).map(([k,label])=>{const selected=(demo.wallpaper||'none')===k;const thumb=k==='luxurygold'?'<span class="wallpaper-thumb" style="background-image:url(data:image/svg+xml,'+encodeURIComponent(luxuryGoldWallpaperSvg).replace(/'/g,'%27')+')"></span>':dashboardWallpaperImages[k]?'<span class="wallpaper-thumb" style="background-image:url(data:image/webp;base64,'+dashboardWallpaperImages[k]+')"></span>':'<span class="wallpaper-thumb none"></span>';return '<button type="button" class="appearance-choice wallpaper-choice '+(selected?'chosen':'')+'" data-wallpaper-choice="'+k+'" aria-pressed="'+selected+'" '+(luxuryWallpaperLocked()?'disabled':'')+' onclick="setDashboardWallpaper(\''+k+'\')">'+thumb+'<strong>'+esc(label)+'</strong></button>'}).join('')+'</div>'}
 function themeModeIcon(kind){const paths={Light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',Dark:'<path d="M20.5 14.3A9 9 0 0 1 9.7 3.5a9 9 0 1 0 10.8 10.8Z"/>',Auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>'};return '<svg class="theme-mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[kind]+'</svg>'}
@@ -9299,7 +9433,7 @@ const serviceGroups=[
  {label:'ช่วยเหลือฉุกเฉิน',p:'Renewal',routes:['เบอร์ฉุกเฉิน / สายด่วน']}
 ];
 function openServiceGroup(i){const g=serviceGroups[i];if(!g)return;if(g.routes.includes('Call Center')||g.routes.includes('เบอร์ฉุกเฉิน / สายด่วน')){go(g.p,g.routes[0]);return}if(routeReturn)closeRoutePopup(false);closeAllUiPopups();goMain(g.p,g.routes[0])}
-function carGroupedTabs(){return serviceGroups.map((g,i)=>btn(g.label,'openServiceGroup('+i+')',page===g.p&&g.routes.includes(sub))).join('')}
+function carGroupedTabs(){const current=dxNavigationState().group;return serviceGroups.map((g,i)=>dxNavigationTab(g.label,'openServiceGroup('+i+')',g===current)).join('')}
 function serviceScheduleGrouped(){
  const p=serviceProfile(),rounds=serviceProfileRounds(p),odo=dxGacServiceOdo(),next=odo===null?null:serviceNextRound(p,odo),previous=next===null?null:rounds.filter(x=>x<next).at(-1)??0;
  const left=next===null?null:Math.max(0,next-odo),progress=next!==null&&next>previous?Math.max(0,Math.min(100,(odo-previous)/(next-previous)*100)):null;
@@ -9330,7 +9464,36 @@ function renewalGroupedOverview(){
  return '<div class="service-group-page dx419-renewal">'+renewalCostSummary()+header+'<div class="service-category-grid">'+tiles+'</div>'+'<details name="dx419-renewal-details" class="demo-section service-group-details"><summary>รายละเอียดกรมธรรม์และรายการต่ออายุ</summary>'+table(['ประเภท','วันหมดอายุ','บริษัท','กรมธรรม์','เบอร์ติดต่อ','ค่าใช้จ่าย'],records.map(x=>[renewalKindLabel(x),x.date,x.company||'—',x.policy||'—',x.phone||'—',renewalAmount(x.amount)]),4,2)+'</details><details name="dx419-renewal-details" class="demo-section service-group-details"><summary>ประวัติการต่ออายุ</summary>'+(history.length?table(['ประเภท','วันหมดอายุเดิม','วันหมดอายุใหม่','เบอร์ติดต่อเดิม','ค่าใช้จ่ายเดิม'],history.map(x=>[renewalKindLabel(x),x.date,x.renewed,x.phone||'—',renewalAmount(x.amount)]),3):note('ยังไม่มีประวัติการต่ออายุ'))+'</details></div>';
 }
 
-function monoNav(p){const current=routeReturn?.page||page,active=mode==='car'?({Renewal:'Service',Navigation:'Home'}[current]||current):current;const label=p==='Trip'?(uiLocale==='en'?'Trip':'เดินทาง'):mode==='car'?({'Battery Health':'แบตเตอรี่',Service:'บริการ'}[p]||p):p;return '<button class="mono-nav '+(p===active?'on':'')+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" onclick="goMain(\''+p+'\')">'+monoIcon(navIcons[p])+'<span class="nav-label">'+esc(label)+'</span></button>'}
+const dxNavigationDestinations={
+ car:['Home','Trip','Battery Health','Charging','Expense','Service','Media','Apps'],
+ mobile:['Home','Trip','Battery Health','Charging','Expense','Renewal'],
+ tablet:['Home','Battery Health','Charging','Expense','Service','Renewal','Media','Navigation','Apps','Settings'],
+ admin:['Overview','Users','Licenses','Compatibility','Sales','Support']
+};
+const dxNavigationParents={
+ car:{Renewal:'Service',Navigation:'Home'},
+ mobile:{Service:'Renewal',Navigation:'Home'},
+ tablet:{Trip:'Home'}
+};
+function dxNavigationState(){
+ const destinations=dxNavigationDestinations[mode],parents=dxNavigationParents[mode]||{};
+ const visibleParent=p=>p&&(destinations.includes(p)?p:parents[p]);
+ return {destinations,active:visibleParent(page)||visibleParent(routeReturn?.page),group:serviceGroups.find(g=>g.p===page&&g.routes.includes(sub))};
+}
+function dxRevealActiveTab(){
+ const container=$('tabs'),target=container.querySelector('[aria-current="page"]');
+ if(!target||container.clientWidth>=container.scrollWidth)return;
+ const box=container.getBoundingClientRect(),item=target.getBoundingClientRect(),scale=box.width/container.offsetWidth||1;
+ const offset=item.left<box.left?item.left-box.left:item.right>box.right?item.right-box.right:0;
+ if(offset)container.scrollLeft+=offset/scale;
+}
+function dxNavigationTab(label,action,selected){
+ return '<button type="button" class="'+(selected?'on':'')+'"'+(selected?' aria-current="page"':'')+' onclick="'+action+'">'+esc(label)+'</button>';
+}
+function monoNav(p,active){
+ const label=p==='Trip'?'เดินทาง':mode==='car'?({'Battery Health':'แบตเตอรี่',Service:'บริการ'}[p]||p):p;
+ return '<button class="mono-nav '+(p===active?'on':'')+'"'+(p===active?' aria-current="page"':'')+' title="'+esc(label)+'" aria-label="'+esc(label)+'" onclick="goMain(\''+p+'\')">'+monoIcon(navIcons[p])+'<span class="nav-label">'+esc(label)+'</span></button>';
+}
 
 const brandLogoAssets={
  'HYPTEC':'https://upload.wikimedia.org/wikipedia/commons/c/c9/Hyptec_2024_logo.png',
@@ -9380,9 +9543,12 @@ function refreshWeather(){
  
 /* Quick Dark / Light / Auto cycle, with active-mode icon and Auto A indicator. */
 function dashboardThemeToggleIcon(){const dark=effectiveDashboardTheme()==='Dark',auto=demo.theme==='Auto'&&demo.skin!=='Luxury Gold';const shape=dark?'<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';return '<svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(auto?'<g transform="translate(0.5 0.5) scale(0.74)">'+shape+'</g><path d="M15 22l3.5-8 3.5 8M16.4 19h4.2" stroke-width="1.8"/>':shape)+'</svg>'}
-function dashboardThemeToggleLabel(){const current=demo.skin==='Luxury Gold'?'Dark':demo.theme;const next={Dark:'Light',Light:'Auto',Auto:'Dark'}[current]||'Dark';return current+' mode · Switch to '+next+' mode'}
-function dashboardThemeToggleButton(){const label=dashboardThemeToggleLabel();return '<button type="button" id="dashboardThemeToggle" class="mono-top-icon" title="'+label+'" aria-label="'+label+'" onclick="toggleDashboardThemeQuick()">'+dashboardThemeToggleIcon()+'</button>'}
-function syncDashboardThemeToggle(){const el=$('dashboardThemeToggle');if(!el)return;const label=dashboardThemeToggleLabel();el.innerHTML=dashboardThemeToggleIcon();el.title=label;el.setAttribute('aria-label',label)}
+function dashboardThemeToggleLabel(){
+ const locked=demo.skin==='Luxury Gold',current=locked?'Dark':demo.theme,next={Dark:'Light',Light:'Auto',Auto:'Dark'}[current]||'Dark';
+ return locked?localeLookup('Dark mode · Locked by Luxury Gold'):localeLookup(current+' mode')+' · '+localeLookup('Switch to '+next+' mode');
+}
+function dashboardThemeToggleButton(){const label=esc(dashboardThemeToggleLabel());return '<button type="button" id="dashboardThemeToggle" class="mono-top-icon" title="'+label+'" aria-label="'+label+'"'+(demo.skin==='Luxury Gold'?' aria-disabled="true"':'')+' onclick="toggleDashboardThemeQuick()">'+dashboardThemeToggleIcon()+'</button>'}
+function syncDashboardThemeToggle(){const el=$('dashboardThemeToggle');if(!el)return;const label=dashboardThemeToggleLabel();el.innerHTML=dashboardThemeToggleIcon();el.title=label;el.setAttribute('aria-label',label);el.toggleAttribute('aria-disabled',demo.skin==='Luxury Gold');if(demo.skin==='Luxury Gold')el.setAttribute('aria-disabled','true')}
 function toggleDashboardThemeQuick(){if(demo.skin==='Luxury Gold')return;setDashboardTheme(({Dark:'Light',Light:'Auto',Auto:'Dark'})[demo.theme]||'Dark')}
 
 function monoTop(){
@@ -9391,7 +9557,7 @@ function monoTop(){
  const air=topBarVisible('air')?'<button id="airTopButton" class="env-top-item" onclick="openWeather()" aria-label="PM2.5 และคุณภาพอากาศ">'+airTop()+'</button>':'';
  const meta='<div class="mono-top-meta'+(mode==='car'&&demo.brand==='HYPTEC'?' hyptec-separated':'')+'"'+((mode==='car'||mode==='mobile')&&!topBarVisible('settings')?' role="button" tabindex="0" title="ตั้งค่า" aria-label="ตั้งค่า" onclick="goMain(\'Settings\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goMain(\'Settings\')}"':'')+'>'+vehicleBrandLogo()+(mode==='car'&&demo.brand==='HYPTEC'?'<span class="brand-logo-separator" aria-hidden="true"></span>':'')+'<span class="mono-top-name">'+esc(demo.vehicle)+'</span></div>';
  const pos=clockPrefs().clockPosition,clock=clockPrefs().clock?'<div id="dashboardClock" class="mono-clock clock-pos-'+pos+'">'+esc(clockText())+'</div>':'';
- const controls='<div class="top-right"><button class="dx365-mode" onclick="goMain(\'Settings\',\'ทั่วไป\')" title="'+(dx365Live?'ข้อมูลจริง':'โหมดทดสอบ · ข้อมูลไม่ใช่ค่าที่วัดจากรถจริง')+' · Rev.'+DX365_REV+'" aria-label="'+(dx365Live?'ข้อมูลจริง':'โหมดทดสอบ')+'">'+(dx365Live?'LIVE':'TEST')+'</button>'+aiTopStatusIcons()+(autoChargeSession?'<button type="button" id="topChargeStatus" onclick="restoreAutoChargePopup()" title="กำลังชาร์จ" aria-label="กำลังชาร์จ">'+'<span class="dx439-battery" aria-hidden="true">'+monoIcon('bolt')+'</span></button>':'')+(mode==='car'&&page==='Home'&&topBarVisible('ratio')?'<div class="ratio-group">'+splitRatioButtons()+'</div>':'')+(topBarVisible('notifications')?'<button id="notificationBell" class="mono-top-icon" aria-label="แจ้งเตือน" title="แจ้งเตือน" onclick="go(\'Notifications\')">'+monoIcon('bell')+'<span id="notificationBadge" hidden></span></button>':'')+(mode==='car'&&topBarVisible('themeToggle')?dashboardThemeToggleButton():'')+(topBarVisible('settings')?'<button class="mono-top-icon" aria-label="ตั้งค่า" title="ตั้งค่า" onclick="goMain(\'Settings\')">'+monoIcon('settings')+'</button>':'')+'</div>';
+ const controls='<div class="top-right">'+aiTopStatusIcons()+(autoChargeSession?'<button type="button" id="topChargeStatus" onclick="restoreAutoChargePopup()" title="กำลังชาร์จ" aria-label="กำลังชาร์จ">'+'<span class="dx439-battery" aria-hidden="true">'+monoIcon('bolt')+'</span></button>':'')+(mode==='car'&&page==='Home'&&topBarVisible('ratio')?'<div class="ratio-group">'+splitRatioButtons()+'</div>':'')+(topBarVisible('notifications')?'<button id="notificationBell" class="mono-top-icon" aria-label="แจ้งเตือน" title="แจ้งเตือน" onclick="go(\'Notifications\')">'+monoIcon('bell')+'<span id="notificationBadge" hidden></span></button>':'')+((mode==='car'||mode==='mobile')&&topBarVisible('themeToggle')?dashboardThemeToggleButton():'')+(topBarVisible('settings')?'<button class="mono-top-icon" aria-label="ตั้งค่า" title="ตั้งค่า" onclick="goMain(\'Settings\')">'+monoIcon('settings')+'</button>':'')+'</div>';
  if(mode!=='car')return '<div class="mono-top-left">'+meta+((weather||air)?'<div class="environment-strip">'+weather+air+'</div>':'')+'</div>'+clock+controls;
  const left=weatherPosition==='left'?weather+air:weatherPosition==='split'?weather:'';
  const right=weatherPosition==='right'?weather+air:weatherPosition==='split'?air:'';
@@ -9508,31 +9674,352 @@ Object.assign(uiLocalePacks.en,{'ประวัติการเปลี่�
 Object.assign(uiLocalePacks.en,{'พบตำแหน่งแล้ว':'Location acquired','กำลังค้นหาตำแหน่ง':'Locating','ยังไม่พบตำแหน่ง':'Location unavailable','รอตำแหน่ง GPS':'Waiting for GPS','ไม่สามารถค้นหาได้ กรุณาลองใหม่ หรือเปิด Google Maps':'Search unavailable. Retry or open Google Maps','ไม่สามารถค้นหาได้ กรุณาลองใหม่':'Search unavailable. Try again','สถานีชาร์จใกล้ที่สุด':'Nearest charging stations','เรียงจากระยะทางใกล้ที่สุด':'Nearest first','ระบบขออนุญาตตำแหน่งก่อนส่งพิกัดไปค้นหา Overpass และเปิด Google Maps เมื่อกดนำทาง':'Location permission is requested before searching Overpass. Directions open Google Maps.','ระยะทางเส้นตรง · ไม่ยืนยันหัวชาร์จว่าง ราคา หรือเวลาเปิดบริการ ·':'Straight-line distance · Availability, prices and hours not verified ·'});
 Object.assign(uiLocalePacks.en,{'แผนที่ตำแหน่งปัจจุบัน':'Current location map','รอรับพิกัด GPS':'Waiting for GPS coordinates','เปิดตำแหน่งใน Google Maps':'Open location in Google Maps','อนุญาต GPS เพื่อค้นหาสถานี · OpenStreetMap / Overpass · เปิดแผนที่ด้วย Google Maps':'Allow GPS to display the map and find stations · OpenStreetMap / Overpass'});
 Object.assign(uiLocalePacks.en,{'เปรียบเทียบค่าเดินทาง EV / รถน้ำมัน':'EV / ICE travel cost comparison','ข้อมูลการใช้งานและรถเปรียบเทียบ':'Driving data and reference vehicle','ระยะทางที่บันทึก':'Recorded distance','พลังงานที่ใช้':'Energy used','ต้นทุน EV ต่อ km':'EV cost per km','ต้นทุนรถน้ำมันต่อ km':'ICE cost per km','ตั้งค่ารถน้ำมันอ้างอิง':'Reference ICE settings','ราคาน้ำมัน (บาท/ลิตร)':'Fuel price (THB/L)','อัตราสิ้นเปลือง (km/L)':'Fuel economy (km/L)','ใช้ราคาน้ำมันอ้างอิงที่ตั้งไว้กับทุกช่วงเวลา · ไม่ใช่ราคาน้ำมันสด':'Reference fuel price applies to all periods; not live pricing','ผลเปรียบเทียบอัตโนมัติ':'Automatic comparison','ยอดประหยัดค่าเดินทางโดยประมาณ':'Estimated travel savings','EV มีค่าใช้จ่ายสูงกว่าโดยประมาณ':'Estimated extra EV cost','รถยนต์ไฟฟ้า (EV)':'Electric vehicle (EV)','รถยนต์น้ำมัน (ICE)':'Fuel vehicle (ICE)','ยังไม่มีระยะทางที่บันทึก':'No recorded distance','มีการใช้ราคาชาร์จที่ตั้งไว้เมื่อไม่มีประวัติ':'Configured charging tariff used where history is unavailable','อ้างอิงต้นทุนเฉลี่ยจากรายการชาร์จที่ยืนยัน':'Average cost from confirmed charging sessions','เปรียบเทียบเฉพาะค่าเดินทางในระยะทางเดียวกัน · ต้นทุนไฟโดยประมาณจากพลังงานที่ใช้ ไม่ใช่ยอดจ่ายจริงตามรอบชาร์จ':'Same distance, travel energy costs only. Estimated consumption cost, not actual charging payments.'});
-function localeTextFor(t){if(uiLocale==='th')return uiLocalePacks.th[t]||t;const en=uiLocalePacks.en[t]||t;return internationalPacks[uiLocale]?.[en]||en}
-
+/* Rev.456 — UI copy only. Product names, IDs and user-entered values stay unchanged. */
+const dx456English={
+ "ไอคอนบน Top Bar": "Top bar icons",
+ "ไอคอน Dark / Light / Auto": "Appearance icon",
+ "ไอคอนแจ้งเตือน": "Notification icon",
+ "ไอคอนตั้งค่า": "Settings icon",
+ "สัดส่วนหน้าจอ / Layout": "Screen split",
+ "สภาพอากาศตามตำแหน่ง": "Local weather",
+ "PM2.5 และคุณภาพอากาศ": "PM2.5 and air quality",
+ "ค่าใช้จ่ายต่ออายุสะสม": "Lifetime renewal expenses",
+ "ดู Call Center ทุกบริษัท": "Insurance call centers",
+ "ช่วยเหลือฉุกเฉิน": "Emergency assistance",
+ "กำลังตรวจสอบบัญชี Dash X": "Checking your Dash X account",
+ "ลองใหม่": "Retry",
+ "เปิดโหมดทดสอบ": "Open test mode",
+ "ยังตรวจสอบบัญชีไม่ได้ · ลองใหม่หรือเปิดโหมดทดสอบ": "Account could not be verified · Retry or open test mode",
+ "เริ่มระบบจดจำบัญชีไม่ได้ · ตรวจอินเทอร์เน็ตแล้วลองใหม่": "Unable to restore the account · Check the connection and retry",
+ "แยกพื้นที่ข้อมูลทดสอบและข้อมูลจริง · ประวัติ GPS เดิมยังอยู่ · รายการเก่าที่แยกแหล่งไม่ได้อยู่ในพื้นที่ทดสอบ · ข้อมูลรถที่ยังไม่เชื่อมจะแสดง —": "Test and Live data are stored separately. GPS history is preserved. Older records with unknown sources stay in Test mode. Unavailable vehicle data is shown as —.",
+ "ตรวจเวอร์ชันอัตโนมัติ · หากไม่ยืนยันว่าจอดรถ จะใช้เวอร์ชันใหม่เมื่อเปิดแอปครั้งถัดไป · บัญชี Google จดจำบนเบราว์เซอร์นี้ · Google Calendar อาจต้องอนุญาตใหม่": "Version checks run automatically. If parking cannot be confirmed, the update applies the next time you open the app. This browser remembers your Google account. Calendar may require new consent.",
+ "ประวัติการแจ้งเตือน": "Notification history",
+ "แจ้งเตือนสำคัญ": "Important notification",
+ "ยังไม่มีการแจ้งเตือน": "No notifications",
+ "ยังไม่ได้อ่าน": "Unread",
+ "อ่านแล้ว": "Read",
+ "ทำเครื่องหมายว่าอ่านทั้งหมด": "Mark all as read",
+ "เวลา": "Time",
+ "สำคัญ": "Important",
+ "รวมทั้งหมด": "Grand total",
+ "ระบุจำนวนวันตั้งแต่ 0 ถึง 365 คั่นด้วย comma": "Enter comma-separated days between 0 and 365",
+ "ยังตรวจสอบสิทธิ์ไม่ได้": "License status unavailable",
+ "การซิงก์": "Sync",
+ "ซิงก์ล่าสุด": "Last sync",
+ "สำรองล่าสุด": "Last backup",
+ "สิทธิ์การใช้งาน Dash X": "Dash X license",
+ "ประวัติสุขภาพแบตเตอรี่ HV และ 12V": "HV and 12V battery health history",
+ "ไม่มีข้อมูล": "No data",
+ "ภาพรวมค่าใช้จ่ายต่ออายุ": "Renewal expense overview",
+ "ตั้งค่าการแสดงผล": "Display settings",
+ "ข้อมูลจากรถยนต์": "Vehicle data",
+ "รายปีประหยัด": "Yearly savings",
+ "เดือนก่อนหน้า": "Previous month",
+ "เดือนถัดไป": "Next month",
+ "ล้างวันที่": "Clear date",
+ "จอดรถและจบการเดินทางหรือการชาร์จก่อนเปลี่ยนบัญชี": "Park and finish the trip or charging session before changing accounts.",
+ "บัญชีเดียวสำหรับทุกอุปกรณ์": "One account for every device",
+ "ตรวจสอบข้อมูล": "Check input",
+ "กรอกวันหมดอายุและค่าใช้จ่ายที่ถูกต้อง": "Enter a valid expiry date and amount",
+ "กรุณาเลือกประเภทประกันภัย": "Select a type of insurance",
+ "ยังไม่มีข้อมูลจริง": "Live data unavailable"
+};
+Object.assign(dx456English,{"ตัวอย่าง": "Demo", "ข้อมูลตั้งต้น": "Demo data", "SOC ก่อน / หลัง": "SOC before / after", "ชาร์จ Home AC": "Home AC charging", "ชาร์จ Public AC": "Public AC charging", "ชาร์จ DC": "DC charging", "นาที": "min", "ชม.": "h", "เดินทาง": "Trip", "ล้างรถ / วัสดุสิ้นเปลือง (Demo)": "Car wash / consumables (demo)", "สลับยาง (Demo)": "Tire rotation (demo)", "ยาง EV 4 เส้น (Demo)": "4 EV tires (demo)", "ต่ออายุ (ตัวอย่าง)": "Renewal (demo)", "ผู้รับประกัน": "Warranty provider", "วันที่เริ่มรับประกัน": "Warranty start date", "เลขไมล์สิ้นสุด (km)": "Ending odometer (km)", "สำนักงาน → บ้าน": "Office → Home", "บ้าน → สำนักงาน": "Home → Office", "ศูนย์การค้า → บ้าน": "Mall → Home", "บ้าน → ศูนย์การค้า": "Home → Mall"});
+Object.assign(dx456English,{
+ "แหล่งข้อมูลและประวัติ": "Data sources and history",
+ "ล้างเฉพาะข้อมูลตั้งต้น": "Clear demo records only",
+ "ข้อมูลตั้งต้น 24 เดือน: เปิดใช้งาน (ข้อมูลสร้างขึ้น ไม่ใช่ค่าตรวจวัดรถจริง)": "24 months of generated demo records enabled",
+ "ข้อมูลใหม่: รายการบันทึกเอง / Simulator / GPS จริง แยกแหล่งที่มา; ยังไม่เชื่อม OBD หรือ Cloud จริง": "New records distinguish manual entry, simulator and live GPS. OBD and Cloud are unavailable.",
+ "สถานะ GPS": "GPS status",
+ "ผู้ให้บริการ AI": "AI providers",
+ "ตั้งเป็น AI หลัก": "Use as primary AI",
+ "อนุญาตส่งข้อมูลรถเมื่อถาม AI": "Allow vehicle data in AI requests",
+ "อนุญาตสั่งงานและตอบด้วยเสียง": "Enable voice commands and responses",
+ "AI หลัก": "Primary AI",
+ "ตั้งค่า Gateway": "Set up gateway",
+ "ล้างการเชื่อมต่อ": "Clear connection",
+ "เปิดผู้ช่วย AI": "Open AI Assistant",
+ "ยังไม่ได้เชื่อม Google Calendar": "Google Calendar is disconnected",
+ "สภาพอากาศ": "Weather",
+ "ผู้ให้บริการจำลอง": "Demo provider",
+ "ตรวจสอบกับบริษัท": "Verify with the provider",
+ "ครบกำหนดวันนี้": "Due today",
+ "ถึงกำหนดวันนี้": "Due today",
+ "จำนวนรายการ": "Record count",
+ "บันทึกงานดูแลยาง": "Log tire service",
+ "ผู้รับประกันจำลอง": "Demo warranty provider",
+ "เลขไมล์ปัจจุบัน": "Current odometer",
+ "ประมาณการ (THB)": "Estimate (THB)",
+ "ค่าแรงตรวจเช็ก": "Inspection labor",
+ "ระบบ HV / BMS": "HV / BMS",
+ "เบรก / ยาง / ช่วงล่าง": "Brakes / tires / suspension",
+ "ระบบหล่อเย็น": "Cooling system",
+ "สรุปราคา": "Price summary",
+ "เส้นทางตัวอย่าง · ไม่ใช่พิกัด GPS จริง": "Demo route · GPS coordinates are illustrative",
+ "ความเร็วเฉลี่ย": "Average speed",
+ "แบตเตอรี่ก่อน / หลัง": "Battery before / after",
+ "ดูแลยางตามระยะ": "Scheduled tire service",
+ "สลับยาง": "Tire rotation",
+ "ตรวจประเมิน / เปลี่ยนยาง": "Inspect / replace tires",
+ "เปลี่ยนยางทั้งชุด": "Replace all tires",
+ "กำหนดครั้งถัดไป": "Next due",
+ "ตามเลขไมล์": "By odometer",
+ "ตามเวลา": "By time",
+ "ตารางประวัติ": "History table",
+ "แบตเตอรี่หลัก (HV)": "High-voltage battery (HV)",
+ "แบตคงเหลือ (SOC)": "State of charge (SOC)",
+ "จำนวนรอบแบตเตอรี่": "Battery cycles",
+ "จำนวนครั้งชาร์จ AC / DC (ประวัติในแอป)": "AC / DC sessions (app history)",
+ "แรงดันเซลล์": "Cell voltage",
+ "ความต่างสูงสุด-ต่ำสุด": "Maximum–minimum difference",
+ "ช่วงที่วัดได้ (แกนแสดงตัวอย่าง ไม่ใช่เกณฑ์ปลอดภัย)": "Measured range (illustrative chart scale)",
+ "อุณหภูมิแบตเตอรี่": "Battery temperature",
+ "ค่าเฉลี่ยตัวอย่าง": "Demo average",
+ "ตรวจสอบตัวอย่าง": "Inspect demo data",
+ "ชนิดแบตเตอรี่": "Battery type",
+ "+ เพิ่มรายการชาร์จ": "+ Add charging session",
+ "ยังไม่มีรอบชาร์จของรถคันนี้": "No charging sessions for this vehicle",
+ "หลังถอดหัวชาร์จ ระบบจะบันทึกข้อมูลและเปิดหน้าตรวจสอบค่าใช้จ่ายอัตโนมัติ": "Unplugging saves the session and opens expense review automatically",
+ "ยังไม่เชื่อม OBD / BMS": "OBD / BMS disconnected",
+ "ตรวจหาสถานีอัตโนมัติจาก GPS": "Find charging stations automatically using GPS",
+ "รายการรอยืนยันยังไม่รวมในยอดค่าใช้จ่ายสะสม": "Pending expenses are excluded from the running total",
+ "เปิดแอปเพื่อใช้ตำแหน่งจากอุปกรณ์": "Open the app to use device location",
+ "เปิด Google Maps": "Open Google Maps",
+ "ยังไม่มีผลการค้นหา": "No search results",
+ "ค่าใช้จ่ายรวม (THB)": "Total expenses (THB)",
+ "TCO · ต้นทุนการครอบครองรถยนต์": "TCO · Vehicle ownership costs",
+ "ต้นทุนสะสม": "Accumulated costs",
+ "ต้นทุนต่อ km": "Cost per km",
+ "ข้อมูลการครอบครอง": "Ownership details",
+ "ราคาซื้อรถ (บาท)": "Purchase price (THB)",
+ "มูลค่าปัจจุบัน (บาท)": "Current value (THB)",
+ "วันที่เริ่มครอบครอง": "Purchase date",
+ "เลขไมล์เมื่อเริ่มครอบครอง (km)": "Odometer at purchase (km)",
+ "ดอกเบี้ยที่จ่ายแล้ว (บาท; เงินสดกรอก 0)": "Interest paid (THB; enter 0 for cash purchase)",
+ "ระยะทางตั้งแต่ซื้อ": "Distance since purchase",
+ "มูลค่าคงเหลือ": "Residual value",
+ "โครงสร้างต้นทุน": "Cost breakdown",
+ "รอข้อมูลต้นทุนที่ครบถ้วน": "Waiting for complete cost data",
+ "ค่าเสื่อมราคา": "Depreciation",
+ "ค่าใช้จ่ายที่บันทึก": "Recorded expenses",
+ "ดอกเบี้ยสินเชื่อ": "Loan interest",
+ "ประมาณการ TCO": "Estimated TCO",
+ "ประมาณการอีก 3 / 5 / 10 ปี (สมมติฐาน)": "3 / 5 / 10-year projection (assumptions)",
+ "ค่าใช้งานต่อปี (บาท)": "Annual running costs (THB)",
+ "อัตราค่าเสื่อมต่อปี (%)": "Annual depreciation (%)",
+ "ดอกเบี้ยต่อปี (บาท)": "Annual interest (THB)",
+ "ระยะทางต่อปี (km)": "Annual distance (km)",
+ "ต้นทุนเพิ่ม": "Incremental cost",
+ "ต้นทุนรวม": "Total cost",
+ "บาท/km": "THB/km",
+ "รายงาน PDF / พิมพ์": "Print / PDF report",
+ "แจ้งเตือนสลับยาง": "Tire rotation reminder",
+ "แจ้งเตือนตรวจ / เปลี่ยนยาง": "Tire inspection / replacement reminder",
+ "เตือนล่วงหน้า (km)": "Lead distance (km)",
+ "ประวัติยาง": "Tire service history",
+ "วันที่เปลี่ยน": "Replacement date",
+ "เลขไมล์ตอนเปลี่ยน (km)": "Odometer at replacement (km)",
+ "ยี่ห้อแบตเตอรี่": "Battery brand",
+ "หมดประกัน": "Warranty expired",
+ "ระดับวิกฤต": "Critical",
+ "ควรตรวจสอบ": "Inspection recommended",
+ "ประวัติข้อผิดพลาด": "Fault history",
+ "ตรวจสอบรถยนต์": "Inspect vehicle",
+ "ประวัติการตรวจสอบ": "Inspection history",
+ "ยังไม่ได้ตรวจสอบ": "Not yet inspected",
+ "รูปหลักฐาน": "Supporting photos",
+ "ค่าใช้จ่าย (THB)": "Expenses (THB)",
+ "ข้อความ": "Message",
+ "ระดับเสียง": "Volume",
+ "แสดงอัตโนมัติ": "Show automatically",
+ "ปิดอัตโนมัติ": "Close automatically",
+ "อ่านสรุปด้วยเสียง": "Read the briefing aloud",
+ "จัดการแอปโปรด": "Manage favorite apps",
+ "แสดง Popup อัตโนมัติ": "Show popup automatically",
+ "ขนาดข้อความ / Text size": "Text size",
+ "คืนค่า": "Restore",
+ "+ เพิ่มรายการ": "+ Add record",
+ "บาท": "THB"
+});
+Object.assign(dx456English,{
+ "รายละเอียดการเดินทาง": "Trip details",
+ "ช่วงที่วัดได้": "Measured range",
+ "เมื่อเปิดใช้งาน ระบบจะขอสิทธิ์ตำแหน่งและส่งพิกัดขณะเริ่มชาร์จไปค้นหาสถานีผ่าน OpenStreetMap / Overpass": "When enabled, the app requests location permission and uses the charging start location to find stations through OpenStreetMap / Overpass.",
+ "ยอดสะสมที่บันทึก (THB)": "Recorded total (THB)",
+ "ข้อมูลรถยนต์": "Vehicle information",
+ "นำแอปออก": "Remove app",
+ "ไฟล์จำลอง": "Demo file",
+ "จำลอง": "simulated",
+ "ประกัน": "Warranty",
+ "รวมข้อมูลตั้งต้นและรายการที่บันทึกจริง": "Includes demo and recorded data",
+ "ข้อมูลชาร์จที่ยืนยันแล้วแสดงอัตโนมัติ ไม่ต้องบันทึกซ้ำ": "Confirmed charges appear automatically. No duplicate entry is needed.",
+ "เปรียบเทียบเฉพาะค่าไฟฟ้าและค่าน้ำมันในระยะทางเท่ากัน ไม่รวมประกันภัย ภาษี พ.ร.บ. บำรุงรักษา ค่าเสื่อมราคา และค่าใช้จ่ายอื่น ๆ": "Compares electricity and fuel costs for the same distance. Excludes insurance, vehicle tax, compulsory insurance, maintenance, depreciation, and other expenses.",
+ "ค่าไฟประเมินจากพลังงานที่ใช้ ไม่ใช่ยอดจ่ายตามรอบชาร์จ": "Electricity cost is estimated from energy consumed, rather than the charging bill.",
+ "ค่าเสื่อมราคา + ค่าใช้จ่ายจริงที่ระบุรถและช่วงเวลา + ดอกเบี้ยที่จ่ายแล้ว ไม่รวมเงินต้นซ้ำ": "Depreciation, recorded expenses for the vehicle and period, and paid interest. The principal is counted once.",
+ "มูลค่ารถและประมาณการเป็นข้อมูลที่ผู้ใช้กำหนด": "Vehicle values and projections are entered by the user.",
+ "หากข้อมูลไม่ครบให้แสดง —": "Missing data appears as —.",
+ "ประเมินค่าใช้จ่ายตามรอบระยะ": "Service interval cost estimate",
+ "ตัวอย่างสำหรับทดสอบระบบ": "Demo data for testing",
+ "ยังไม่ยืนยันตามคู่มือและราคาผู้ผลิต": "Check current prices and the manufacturer's manual.",
+ "ตัวอย่างสำหรับทดสอบระบบ ไม่ใช่ข้อมูลผู้ผลิต": "Demo data from the app.",
+ "บันทึกเปลี่ยนแบตเตอรี่": "Log battery replacement",
+ "ทั้งหมด": "All",
+ "ล่าสุด": "Latest",
+ "รอบ": "Interval",
+ "ตั้งค่าการแจ้งเตือน": "Notification settings",
+ "สลับยางทุก (km)": "Tire rotation interval (km)",
+ "ตรวจ / เปลี่ยนทุก (km)": "Tire inspection / replacement interval (km)",
+ "ค่าเริ่มต้นเพื่อทดสอบเท่านั้น ตั้งตามคู่มือรถ ขนาดยางและสภาพจริง ไม่ใช่ระยะบังคับเปลี่ยนยาง": "Demo defaults only. Use the manual, tire size and tire condition to choose the interval.",
+ "ยี่ห้อ / รุ่น / ขนาด / หมายเหตุ": "Brand / model / size / notes",
+ "ค่าใช้จ่าย (บาท) — ไม่บังคับ": "Expense (THB), optional",
+ "เปลี่ยนยางทั้งชุดเริ่มรอบสลับและเปลี่ยนใหม่ สลับยางไม่รีเซ็ตรอบเปลี่ยน": "Replacing the full set starts both intervals again. Rotating the tires keeps the replacement interval.",
+ "ทดสอบเลขไมล์ Demo": "Test demo odometer",
+ "ODO จำลอง (km)": "Demo odometer (km)",
+ "อัปเดต ODO จำลอง": "Update demo odometer",
+ "ข้อมูลเก็บในเบราว์เซอร์นี้ตามรถและชื่อ/ทะเบียน ยังไม่เชื่อม OBD หรือ Cloud จริง": "Records are stored in this browser by vehicle and name or registration. OBD and Cloud are disconnected.",
+ "บันทึกเปลี่ยนแบตเตอรี่ 12V": "Log 12V battery replacement",
+ "รุ่น / ขนาดแบตเตอรี่": "Battery model / size",
+ "ราคา (บาท) — ไม่บังคับ": "Price (THB), optional",
+ "ประกัน (เดือน) — ไม่บังคับ": "Warranty (months), optional",
+ "กลับไป Battery Health": "Back to Battery Health",
+ "ยี่ห้อ / รุ่น": "Brand / model",
+ "ราคา (บาท)": "Price (THB)",
+ "กดตรวจสอบเพื่อทดลองดูผลจำลอง": "Run a check to view demo results.",
+ "อ่านอย่างเดียว ไม่ลบรหัสหรือเขียนข้อมูล ECU / BMS": "Read-only. ECU and BMS codes and data are preserved.",
+ "รายการรับประกัน": "Warranty records",
+ "ประกันรถ (Demo)": "Vehicle warranty (demo)",
+ "เงื่อนไขจำลอง ไม่ใช่สิทธิ์จริง": "Sample terms. Verify actual coverage with the provider.",
+ "ประกันแบตเตอรี่ HV (Demo)": "HV battery warranty (demo)",
+ "ประกันยาง (Demo)": "Tire warranty (demo)",
+ "ร้านยางจำลอง": "Demo tire shop",
+ "ประกันฟิล์ม (Demo)": "Window film warranty (demo)",
+ "ร้านฟิล์มจำลอง": "Demo window film shop",
+ "จากประวัติเปลี่ยนแบตเตอรี่ 12V": "From 12V battery replacement history",
+ "ดูประวัติแบตเตอรี่": "View battery history",
+ "ประกันมอเตอร์ / กล่องควบคุม": "Motor / control unit warranty",
+ "เพิ่มข้อมูล": "Add record",
+ "ข้อมูลตามที่บันทึกในระบบ ไม่ใช่การยืนยันสิทธิ์จากผู้รับประกัน โปรดตรวจสอบเงื่อนไขจริง": "These are recorded details. Confirm actual coverage with the warranty provider.",
+ "โลโก้:": "Logos:",
+ "TGIA บริษัทสมาชิก": "TGIA member companies",
+ "ข้อมูลอ้างอิง 4 ธ.ค. 2569": "Reference as of 4 Dec 2026",
+ "โปรดตรวจสอบกับกรมธรรม์ก่อนใช้งานจริง": "Check your policy before calling.",
+ "ไม่รับรองว่าทุกเบอร์เปิด 24 ชม.": "24-hour service may vary by number.",
+ "ไม่รับรองว่าทุกเบอร์เปิด 24 h": "24-hour service may vary by number.",
+ "แหล่งเบอร์แจ้งเคลม": "Claims hotline directory",
+ "ประเทศที่จดทะเบียนอาจต่างจากตำแหน่งปัจจุบัน": "The country of registration may differ from your current location.",
+ "ตรวจหาประเทศอัตโนมัติผ่าน BigDataCloud โดยส่งพิกัดเมื่ออนุญาต": "BigDataCloud detects the country after you allow location sharing.",
+ "เก็บในเบราว์เซอร์นี้เท่านั้น; ประวัติรายวันเดิมที่เคยบันทึกลงเครื่องแล้วจะเก็บไว้ เนื่องจากอาจมีข้อมูลที่แก้ไขเอง": "Stored in this browser. Existing daily records are preserved because they may contain your edits.",
+ "เปิด Smart Daily Briefing": "Enable Smart Daily Briefing",
+ "เปลี่ยนภาพพื้นหลังตามเวลา": "Change wallpaper by time",
+ "ช่วงเช้า": "Morning",
+ "ช่วงกลางวัน": "Daytime",
+ "ช่วงเย็น / กลางคืน": "Evening / night",
+ "ยังไม่เชื่อมจริง": "Disconnected",
+ "ตั้งค่าที่ Account & Cloud": "Set up in Account & Cloud",
+ "อนุญาตปฏิทิน (จำลอง)": "Allow Calendar (demo)",
+ "ดูตัวอย่าง Popup": "Preview popup",
+ "ยังไม่ได้เปิด GPS": "GPS is off",
+ "ประวัติ GPS": "GPS history",
+ "หน้าจอหลัก": "Home screen",
+ "Launcher เดิม (จำลอง)": "Existing launcher (demo)",
+ "ตั้ง Dash X เป็น Launcher (จำลอง)": "Set Dash X as launcher (demo)",
+ "กลับสู่ Launcher เดิม": "Back to previous launcher",
+ "ต้องใช้ Android APK และสิทธิ์ระบบจริงเพื่อเปลี่ยน Default Home": "Changing the default Home app requires the Android APK and system permission.",
+ "อนุญาต Location จำลอง": "Allow demo location",
+ "เปิด Cloud Sync จำลอง": "Enable demo Cloud Sync",
+ "GPS และ Cloud จำลองเท่านั้น": "GPS and Cloud are simulated",
+ "ไม่ส่งข้อมูลออกจากเครื่อง": "Data stays on the device.",
+ "รายการรุ่นรถเป็นตัวอย่างเพื่อทดสอบ Wireframe ไม่ใช่รายการรับรองการเชื่อมต่อ OBD / BMS": "These vehicle models are for UI testing. OBD / BMS compatibility has not been verified.",
+ "จำลองค้นหาและเชื่อมต่อ OBD": "Simulate OBD search and connection",
+ "ข้อมูลจำลอง": "Demo data",
+ "จำลอง Scan / Connect": "Simulate scan / connect",
+ "เข้าสู่ระบบ Google ในบัญชีและ Cloud ก่อน": "Sign in with Google from Account & Cloud first",
+ "เปิด GAC Account": "Open GAC Account",
+ "อ่านข้อมูล / Sync": "Refresh vehicle data",
+ "ล้างข้อมูลบนหน้าจอ": "Clear displayed data",
+ "ตรวจล่าสุด": "Last checked",
+ "ยังไม่มี HTTP Status": "No HTTP status yet",
+ "HYPTEC HT Dashboard ผ่าน Cloud Bridge": "HYPTEC HT Dashboard via Cloud Bridge",
+ "ต้องมี Gateway ที่ยืนยันตัวตนแล้ว ไม่ใช่การล็อกอิน ChatGPT Plus หรือ Gemini โดยตรง": "Requires an authenticated gateway. ChatGPT Plus or Gemini accounts cannot sign in directly.",
+ "ไม่เก็บ token ใน localStorage": "Tokens are kept out of localStorage.",
+ "ไม่ส่งพิกัด ป้ายทะเบียน หรือข้อมูลบัญชี": "Location, registration plates and account details stay on the device.",
+ "ไม่ควบคุมรถ": "Vehicle controls are unavailable.",
+ "ใช้ขณะจอดรถ": "Use while parked.",
+ "ห้ามกรอกข้อมูลส่วนบุคคลจริง; เว็บไซต์ต้นแบบเป็นสาธารณะ": "This prototype is public. Enter sample data only.",
+ "เที่ยว": "trips",
+ "แท่ง": "Bars",
+ "เส้น": "Line",
+ "ตรวจสอบรายการและราคากับคู่มือหรือศูนย์บริการก่อนใช้งานจริง": "Check the schedule and prices with the manual or service center.",
+ "แจ้งเตือนล่วงหน้า": "Remind in advance",
+ "(จำลอง)": "(demo)",
+ "ยืนยันว่าจอดรถแล้ว บันทึกข้อมูลเรียบร้อย และต้องการเปิดเวอร์ชันใหม่?": "Confirm that the vehicle is parked and your data is saved before updating.",
+ "ล้างข้อมูลตั้งต้นย้อนหลัง 24 เดือนทั้งหมดในเบราว์เซอร์นี้? รายการที่บันทึกเองและประวัติ GPS จะไม่ถูกลบ": "Clear all 24 months of demo records in this browser? Your own records and GPS history will be kept.",
+ "คืนค่าทั่วไป โดยไม่ลบประวัติรถ?": "Reset general settings and keep your vehicle history?",
+ "ไม่สามารถบันทึกการตั้งค่าในเครื่องได้": "Unable to save settings on this device.",
+ "พบรายการชาร์จวันเดียวกันและพลังงานใกล้เคียงกัน ยืนยันว่าเป็นคนละรายการหรือไม่?": "A charge on the same day has a similar energy total. Save this as a separate session?",
+ "จำลองอนุญาตให้ Dash X อ่านนัดหมายปฏิทินเท่านั้น? ไม่มีการเข้าถึงบัญชีจริง": "Allow simulated calendar access? No real account will be accessed.",
+ "เปิด Google Maps และส่งจุดหมายที่เลือกหรือไม่?": "Open Google Maps and share the selected destination?",
+ "ล้างเฉพาะประวัติ Simulator ของรถนี้? ข้อมูลตัวอย่างจะยังคงอยู่": "Clear this vehicle's simulator history? Its demo records will be kept.",
+ "ตั้งเลขไมล์อ้างอิงจากหน้าปัดรถจริง และอนุญาตบันทึกการเดินทางจาก GPS ในเครื่องนี้?": "Use the odometer reading from the vehicle and allow this device to log GPS trips?",
+ "ข้อมูลตั้งต้น 24 เดือนเป็นข้อมูลสร้างขึ้น ไม่ใช่ค่าตรวจวัดจริง; ข้อมูลบันทึกเองและ GPS จริงแยกเก็บในเครื่อง": "The 24 months of demo records are generated. Manual records and actual GPS data are stored separately on this device.",
+ "ประกาศข้อมูล": "Data notice",
+ "แหล่งข้อมูล": "Data source",
+ "ข้อมูลในเครื่อง": "Local data",
+ "บางข้อความใช้ภาษาอังกฤษเมื่อคำแปลภาษาที่เลือกยังไม่ครบ": "Some labels use English when their translation is unavailable."
+});
+Object.assign(uiLocalePacks.en,dx456English);
+Object.assign(uiLocalePacks.th,Object.fromEntries(Object.entries(dx456English).map(([th,en])=>[en,th])),{"Light mode":"โหมดสว่าง","Dark mode":"โหมดมืด","Auto mode":"โหมดอัตโนมัติ","Switch to Light mode":"เปลี่ยนเป็นโหมดสว่าง","Switch to Dark mode":"เปลี่ยนเป็นโหมดมืด","Switch to Auto mode":"เปลี่ยนเป็นโหมดอัตโนมัติ","Dark mode · Locked by Luxury Gold":"โหมดมืด · ล็อกตามธีม Luxury Gold","Cell / Temperature":"ข้อมูลรายเซลล์ / อุณหภูมิ","Battery Health":"สุขภาพแบตเตอรี่","AI Assistant":"AI Assistant"});
+const dxProductThemeLabels=new Set(Object.values(dashboardPresets).map(p=>p.label));
 const localeTextOriginal=new WeakMap(),localeAttrOriginal=new WeakMap();
-function localeLookup(value){const raw=String(value??''),t=raw.trim();
- let translated=localeTextFor(t);if(translated===t){const at=t.indexOf(': ');if(at>0)translated=localeTextFor(t.slice(0,at))+': '+localeTextFor(t.slice(at+2));}
- if(translated===t&&uiLocale!=='th'){const m=t.match(/^(.+?)(\s+\d[\d.,]*\s*(?:km|kWh|%|V|A|°C|วัน|บาท|แห่ง|ครั้ง)?)(.*)$/);if(m&&localeTextFor(m[1])!==m[1])translated=localeTextFor(m[1])+m[2]+localeTextFor(m[3]);}
- if(uiLocale!=='th')translated=translated.replace(/(\d)\s*วัน/g,'$1 days').replace(/(\d)\s*แห่ง/g,'$1 stations').replace(/(\d)\s*ครั้ง/g,'$1 sessions').replace(/(\d)\s*บาท/g,'$1 THB').replace(/\/เดือน/g,'/month').replace(/\/ปี/g,'/year');
- if(!translated)return raw;return raw.replace(t,translated);
+
+function dxLocaleOwn(pack,key){
+ return pack&&Object.hasOwn(pack,key)?pack[key]:undefined;
+}
+function localeTextFor(t){
+ if(dxProductThemeLabels.has(t)||t==='AI Assistant')return t;
+ if(uiLocale==='th')return dxLocaleOwn(uiLocalePacks.th,t)??t;
+ const en=dxLocaleOwn(uiLocalePacks.en,t)??t;
+ return dxLocaleOwn(internationalPacks[uiLocale],en)??en;
+}
+function localeLookup(value){
+ const raw=String(value??''),t=raw.trim();
+ if(!t)return raw;
+ let translated=localeTextFor(t);
+ if(translated===t){
+  translated=t.split(/(\s*·\s*|\s+\|\s+|\s+—\s+|\s+÷\s+)/u).map((part,index)=>{
+   if(index%2)return part;
+   const whole=localeTextFor(part);
+   if(whole!==part)return whole;
+   if(part.startsWith('— '))return '— '+localeTextFor(part.slice(2));
+   const at=part.indexOf(': ');if(at>0)return localeTextFor(part.slice(0,at))+': '+localeTextFor(part.slice(at+2));
+   const number=part.match(/^(.+?)(\s+\d[\d.,]*\s*(?:km|kWh|%|V|A|°C|วัน|บาท|แห่ง|ครั้ง)?)(.*)$/u);
+   return number&&localeTextFor(number[1])!==number[1]?localeTextFor(number[1])+number[2]+localeTextFor(number[3]):part;
+  }).join('');
+ }
+ if(uiLocale!=='th'){
+  const units={วัน:'days',เดือน:'months',ปี:'years',แห่ง:'stations',ครั้ง:'sessions',รายการ:'records',เที่ยว:'trips',รอบ:'cycles',บาท:'THB','นาที':'min','ชม.':'h'};
+  translated=translated.replace(/(\d)\s*(วัน|เดือน|ปี|แห่ง|ครั้ง|รายการ|เที่ยว|รอบ|บาท|นาที|ชม\.)(?![\u0E01-\u0E3A\u0E40-\u0E4E])/gu,(_,digit,label)=>digit+' '+localeTextFor(units[label]));
+  translated=translated.replace(/ \(จำลอง\)/gu,' ('+localeTextFor('จำลอง')+')');
+  translated=translated.replace(/\/เดือน/gu,'/'+localeTextFor('month')).replace(/\/ปี/gu,'/'+localeTextFor('year'));
+ }
+ return raw.replace(t,translated);
 }
 function localizeUi(root){
  if(!root)return;
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
  while(n=walker.nextNode()){
-  const p=n.parentElement;if(!p||p.closest('svg,script,style,textarea,code,pre,#language,#languageCoverage'))continue;
+  const p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre,#language,#languageCoverage,[translate="no"]')||p.closest('svg')&&!p.closest('text,tspan,title,desc'))continue;
   const prev=localeTextOriginal.get(n),raw=prev&&n.nodeValue===prev.translated?prev.raw:n.nodeValue,next=localeLookup(raw);
   if(p.tagName==='OPTION'&&!p.hasAttribute('value')&&next!==raw)p.setAttribute('value',raw);
   if(n.nodeValue!==next)n.nodeValue=next;
   localeTextOriginal.set(n,{raw,translated:next});
  }
  const elements=[...(root.nodeType===1?[root]:[]),...root.querySelectorAll('[title],[aria-label],[placeholder]')];
- for(const el of elements){const prev=localeAttrOriginal.get(el)||{};for(const attr of ['title','aria-label','placeholder']){if(!el.hasAttribute(attr))continue;const current=el.getAttribute(attr),raw=prev[attr]&&current===prev[attr].translated?prev[attr].raw:current,next=localeLookup(raw);if(current!==next)el.setAttribute(attr,next);prev[attr]={raw,translated:next}}localeAttrOriginal.set(el,prev)}
+ for(const el of elements){const prev=localeAttrOriginal.get(el)||{};for(const attr of ['title','aria-label','placeholder']){if(!el.hasAttribute(attr)||el.closest('[translate="no"]'))continue;const current=el.getAttribute(attr),raw=prev[attr]&&current===prev[attr].translated?prev[attr].raw:current,next=localeLookup(raw);if(current!==next)el.setAttribute(attr,next);prev[attr]={raw,translated:next}}localeAttrOriginal.set(el,prev)}
 }
 function loadUiLanguage(){try{uiLocale=normalizeUiLanguage(dxStorage.getItem(uiLocaleStorageKey)||'th')}catch(e){}demo.language=uiLocale;applyLocaleMetadata()}
-function setDashboardLanguage(value){uiLocale=normalizeUiLanguage(value);demo.language=uiLocale;try{dxStorage.setItem(uiLocaleStorageKey,uiLocale)}catch(e){}applyLocaleMetadata();localizeUi($('shell'));fitCardText()}
-function observeUiLanguage(){const root=$('shell');root.addEventListener('change',e=>{if(e.target.id==='language'){setDashboardLanguage(e.target.value);render();localizeUi(root)}});
+function setDashboardLanguage(value){uiLocale=normalizeUiLanguage(value);demo.language=uiLocale;try{dxStorage.setItem(uiLocaleStorageKey,uiLocale)}catch(e){}applyLocaleMetadata();render();localizeUi($('dxAccountStartup'));fitCardText()}
+function observeUiLanguage(){const root=$('shell');root.addEventListener('change',e=>{if(e.target.id==='language'){setDashboardLanguage(e.target.value)}});
  if(typeof MutationObserver==='undefined')return;
  const observer=new MutationObserver(records=>{if(records.every(m=>{const el=m.target.nodeType===1?m.target:m.target.parentElement;return !!el?.closest('#dashboardClock,[data-ac-clock],[data-ac-ms],[data-ac-elapsed-metric]')||(m.type==='characterData'&&!!el?.closest('[data-smooth-display]'))}))return;localizeUi(root);scheduleCardTextFit()});observer.observe(root,{childList:true,characterData:true,subtree:true})
 }
@@ -10065,7 +10552,15 @@ if(!noticeCurrent){const idx=noticeQueue.findIndex(n=>n.level==='urgent'||(charg
 const n=noticeCurrent;if(!n||(charging&&n.level!=='urgent'&&n.category!=='charging')){el.hidden=true;clearTimeout(noticeTimer);noticeTimer=null;return}
 el.hidden=false;if(mode==='car'&&!dashNoticePlayed.has(n.id)){dashNoticePlayed.add(n.id);if(!n.soundHandled)playDashSound(n.level==='urgent'?'urgent':'notice')}el.classList.toggle('urgent',n.level==='urgent');el.setAttribute('aria-live',n.level==='urgent'?'assertive':'polite');if(el.dataset.noticeId!==String(n.id)){el.dataset.noticeId=String(n.id);el.innerHTML=monoIcon('bell')+'<div class="auto-notice-copy"><span class="notice-level">'+(n.level==='urgent'?'แจ้งเตือนสำคัญ':'แจ้งเตือน')+'</span><strong>'+esc(n.title)+'</strong><span>'+esc(n.body)+'</span></div><button onclick="noticeDismiss(true)">'+(n.level==='urgent'?'รับทราบ':'อ่านแล้ว')+'</button>'+(n.level==='urgent'?'':'<button onclick="noticeDismiss(false)">ปิด</button>')+''}
 if(n.level!=='urgent'&&!noticeTimer)noticeTimer=setTimeout(()=>noticeDismiss(false),6000)}
-function noticeHistoryPage(){return panel('ประวัติการแจ้งเตือน','<div class="notice-unread-summary">'+esc('ยังไม่ได้อ่าน')+' : <strong>'+unreadNoticeCount()+'</strong></div>'+(noticeHistory.length?'<div class="tablewrap"><table><thead><tr>'+['เวลา','ประเภท','ข้อความ','สถานะ'].map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+noticeHistory.map(n=>'<tr class="'+(n.read?'notice-read-row':'notice-unread-row')+'"><td>'+esc(n.at)+'</td><td>'+esc(n.level==='urgent'?'สำคัญ':'ทั่วไป')+'</td><td>'+esc(n.title+' · '+n.body)+'</td><td>'+(n.read?esc('อ่านแล้ว'):'<button onclick="markNoticeRead('+n.id+')">'+esc('อ่านแล้ว')+'</button>')+'</td></tr>').join('')+'</tbody></table></div>':note('ยังไม่มีการแจ้งเตือน'))+act('ทำเครื่องหมายว่าอ่านทั้งหมด','markNoticesRead()'))}
+function noticeHistoryPage(){
+ const rows=noticeHistory;
+ const action=n=>n.read?'<span>อ่านแล้ว</span>':'<button type="button" onclick="markNoticeRead('+n.id+')">อ่านแล้ว</button>';
+ const level=n=>n.level==='urgent'?'สำคัญ':'ทั่วไป';
+ const time=n=>'<time class="dx456-notice-time">'+esc(n.at)+'</time>';
+ const mobile=()=>'<ul class="dx456-notice-list">'+rows.map(n=>'<li class="card dx456-notice-card"><div class="dx456-notice-meta">'+time(n)+'<span>'+level(n)+'</span></div><strong>'+esc(n.title)+'</strong><p>'+esc(n.body)+'</p><footer>'+action(n)+'</footer></li>').join('')+'</ul>';
+ const table=()=>'<div class="tablewrap"><table class="dx456-notice-table"><thead><tr>'+['เวลา','ประเภท','ข้อความ','สถานะ'].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(n=>'<tr class="'+(n.read?'notice-read-row':'notice-unread-row')+'"><td>'+time(n)+'</td><td>'+level(n)+'</td><td><strong>'+esc(n.title)+'</strong><span> · </span><span>'+esc(n.body)+'</span></td><td>'+action(n)+'</td></tr>').join('')+'</tbody></table></div>';
+ return panel('ประวัติการแจ้งเตือน','<div class="notice-unread-summary">ยังไม่ได้อ่าน <strong>'+unreadNoticeCount()+'</strong></div>'+(rows.length?(mode==='mobile'?mobile():table()):note('ยังไม่มีการแจ้งเตือน'))+act('ทำเครื่องหมายว่าอ่านทั้งหมด','markNoticesRead()'));
+}
 function markNoticeRead(id){const n=noticeHistory.find(x=>x.id===id);if(!n)return;n.read=true;noticeQueue=noticeQueue.filter(x=>x.id!==id);if(noticeCurrent?.id===id){noticeCurrent=null;clearTimeout(noticeTimer);noticeTimer=null}trimReadNotices();persistNoticeHistory();render()}
 function markNoticesRead(){noticeHistory.forEach(n=>n.read=true);noticeQueue=[];noticeCurrent=null;clearTimeout(noticeTimer);noticeTimer=null;trimReadNotices();persistNoticeHistory();render()}
 function dx440ToggleNotices(input){
@@ -10089,7 +10584,7 @@ function beginRoutePopup(){if(routeReturn)return;const f=$('demoFrame'),body=f.q
  routeSnapshot.style.cssText+=';position:absolute;left:'+body.offsetLeft+'px;top:'+body.offsetTop+'px;width:'+body.offsetWidth+'px;height:'+body.offsetHeight+'px;overflow:hidden;pointer-events:none;';f.insertBefore(routeSnapshot,body);
  routeShade=document.createElement('div');routeShade.className='route-shade';routeShade.setAttribute('aria-hidden','true');routeShade.onclick=()=>closeRoutePopup();f.insertBefore(routeShade,body);
 }
-function syncRoutePopup(){const body=$('demoFrame').querySelector(':scope > .body:not(.route-snapshot)'),bar=$('routePopupBar');bar.hidden=!routeReturn;if(routeReturn){$('routePopupTitle').textContent=isInsuranceDirectoryPage()?'ดู Call Center ทุกบริษัท':isEmergencyDirectoryPage()?'ช่วยเหลือฉุกเฉิน':page==='Expense'&&sub==='บันทึกค่าใช้จ่าย'?sub:page+' · '+sub;body.setAttribute('role','dialog');body.setAttribute('aria-modal','true');body.setAttribute('aria-labelledby','routePopupTitle');body.setAttribute('tabindex','-1')}else{body.removeAttribute('role');body.removeAttribute('aria-modal');body.removeAttribute('aria-labelledby');body.removeAttribute('tabindex')}syncPopupInert()}
+function syncRoutePopup(){const body=$('demoFrame').querySelector(':scope > .body:not(.route-snapshot)'),bar=$('routePopupBar');bar.hidden=!routeReturn;if(routeReturn){$('routePopupTitle').setAttribute('aria-current','page');$('routePopupTitle').textContent=isInsuranceDirectoryPage()?'ดู Call Center ทุกบริษัท':isEmergencyDirectoryPage()?'ช่วยเหลือฉุกเฉิน':page==='Expense'&&sub==='บันทึกค่าใช้จ่าย'?sub:page+' · '+sub;body.setAttribute('role','dialog');body.setAttribute('aria-modal','true');body.setAttribute('aria-labelledby','routePopupTitle');body.setAttribute('tabindex','-1')}else{body.removeAttribute('role');body.removeAttribute('aria-modal');body.removeAttribute('aria-labelledby');body.removeAttribute('tabindex')}syncPopupInert()}
 function closeRoutePopup(repaint=true){if(!routeReturn)return;closeAllUiPopups();const prev=routeReturn;routeReturn=null;routeSnapshot?.remove();routeShade?.remove();routeSnapshot=null;routeShade=null;page=prev.page;sub=prev.sub;$('shell').classList.remove('route-popup','expense-entry-popup');if(repaint){render();$('content').scrollTop=prev.scroll;if(prev.focus?.isConnected)prev.focus.focus({preventScroll:true});else $('nav').querySelector('.on')?.focus({preventScroll:true})}else syncRoutePopup()}
 function showUiPopup(el){if(!el||uiPopupStack.some(x=>x.el===el))return;const f=$('demoFrame');if(!f)return;const anchor=document.createComment('popup-anchor'),focus=document.activeElement;el.before(anchor);const layer=document.createElement('div');layer.className='ui-popup-layer';layer.style.zIndex=String(160+uiPopupStack.length*2);layer.addEventListener('click',e=>{if(e.target===layer)hideUiPopup(el)});layer.append(el);f.append(layer);el.classList.add('ui-popup-inner');el.classList.remove('hide');if(el.tagName==='DIALOG')el.setAttribute('open','');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('tabindex','-1');uiPopupStack.push({el,layer,anchor,focus});syncPopupInert();localizeUi(el);fitAdaptiveNumberInputs(el);fitCardText();popupFocus(el)}
 function hideUiPopup(el,restoreFocus=true){if(!el)return;if(el.id==='vehicleInfoDialog'){viFitObserver?.disconnect();viFitTarget=null;cancelAnimationFrame(viFitFrame)}closeWarrantyPhotoResources(el);const idx=uiPopupStack.findIndex(x=>x.el===el);if(idx<0){if(el.tagName==='DIALOG')el.removeAttribute('open');else el.classList.add('hide');return}const entry=uiPopupStack[idx];uiPopupStack.splice(idx,1);el.classList.remove('ui-popup-inner');if(el.tagName==='DIALOG')el.removeAttribute('open');else el.classList.add('hide');if(entry.anchor.isConnected)entry.anchor.replaceWith(el);else el.remove();entry.layer.remove();syncPopupInert();if(restoreFocus){const next=uiPopupStack.at(-1);if(next)popupFocus(next.el);else if(entry.focus?.isConnected)entry.focus.focus({preventScroll:true})}}
@@ -10236,7 +10731,7 @@ function dx427RoutineMarkup(){
  return '<div class="dx427-routine" data-dx362-preserve><section class="dx427-routine-group"><strong>การตั้งค่า GPS</strong>'+dz276Check('routine','เปิด Smart Routine')+dz276Select('routineMode','โหมด GPS',[['simulation','Simulation'],['live','Live GPS']])+dz276Check('learn','อนุญาตเรียนรู้ GPS จริง')+'<p id="dx362Status">'+esc(dx362Message)+' · ประวัติ GPS '+dx362State.visits.length+' ครั้ง</p>'+ (dxGacForVehicle()?'<small>ตำแหน่งรายงานจากรถ · <span data-gac-value="location">'+esc(dxGacLocation())+'</span></small>':'')+'<details><summary>รายละเอียด GPS</summary><small>Live GPS ทำงานเมื่อหน้าเว็บเปิดอยู่เท่านั้น เรียนรู้จุดที่หยุดอย่างน้อย 3 นาที เก็บย้อนหลัง 90 วันในเครื่อง ไม่ส่งข้อมูลตำแหน่งออกจากเครื่องจนกดยืนยันเปิด Google Maps ข้อมูลตั้งต้นไม่ถูกนำมาเรียนรู้</small></details></section><strong>สถานที่ประจำ</strong><div class="dx427-routine-pair">'+place('home','บ้าน','dz276Home')+place('office','ออฟฟิศ','dz276Office')+'</div>'+dxOdoControls()+'<div class="actions">'+btn('ล้างประวัติการเรียนรู้','dz276ClearRoutine()')+'</div></div>';
 }
 function dz276Settings(wrap=panel){return wrap('Smart Daily Briefing',form([dz276Check('brief','เปิด Smart Daily Briefing'),dz276Select('frequency','แสดงอัตโนมัติ',[['daily','ครั้งแรกของวัน'],['always','ทุกครั้งที่สตาร์ท'],['manual','เรียกดูเอง']]),dz276Select('duration','ปิดอัตโนมัติ',[['10','10 วินาที'],['20','20 วินาที'],['30','30 วินาที'],['0','ไม่ปิดอัตโนมัติ']]),dz276Check('voice','อ่านสรุปด้วยเสียง'),dz276Check('dynamic','เปลี่ยนภาพพื้นหลังตามเวลา')])+dz308SkinSettings()+'<div data-dx362-preserve>Google Calendar: '+esc(dx363Connected()?'เชื่อมจริงแล้ว':'ยังไม่เชื่อมจริง')+' · ตั้งค่าที่ Account & Cloud</div>'+actions([[dz276.calendar?'ยกเลิกสิทธิ์ปฏิทิน':'อนุญาตปฏิทิน (จำลอง)',"dz276Permission('calendar')"],['ดูตัวอย่าง Popup','dz276Briefing(false,true)']]))+wrap('Smart Routine',dx427RoutineMarkup())+wrap('Smart Launcher',note('หน้าจอหลัก: '+(dz276.launcher?'Dash X (จำลอง)':'Launcher เดิม (จำลอง)'))+form([dz276Check('launcher','ตั้ง Dash X เป็น Launcher (จำลอง)'),dz276Select('resume','Auto Resume',[['home','หน้า Home'],['last','แอปล่าสุด']])])+actions([['จัดการแอปโปรด',"dz282ManageFavorites()"],['กลับสู่ Launcher เดิม',"dz276Toggle('launcher',false)"]])+note('ต้องใช้ Android APK และสิทธิ์ระบบจริงเพื่อเปลี่ยน Default Home'))}
-function dz276Permission(k){if(k!=='calendar')return;if(dz276.calendar||confirm('จำลองอนุญาตให้ Dash X อ่านนัดหมายปฏิทินเท่านั้น? ไม่มีการเข้าถึงบัญชีจริง'))dz276Toggle(k,!dz276.calendar)}
+function dz276Permission(k){if(k!=='calendar')return;if(dz276.calendar||confirm(localeLookup('จำลองอนุญาตให้ Dash X อ่านนัดหมายปฏิทินเท่านั้น? ไม่มีการเข้าถึงบัญชีจริง')))dz276Toggle(k,!dz276.calendar)}
 function dz276Places(auto=false){dz276.home=$('dz276Home')?.value.trim()||'';dz276.office=$('dz276Office')?.value.trim()||'';dz276Save();if(!auto)render()}
 function dz276ClearRoutine(){if(!confirm(localeLookup('ล้างประวัติ GPS ที่เรียนรู้ โดยเก็บบ้านและออฟฟิศ?')))return;dx362State.visits=[];dx362Dwell=null;dx362Save();dx362Status('ล้างประวัติแล้ว')}
 function dz276Period(){if(dz276Phase!=='auto')return dz276Phase;const h=new Date().getHours();return h>=5&&h<10?'morning':h>=10&&h<17?'day':h>=17&&h<19?'evening':'night'}
@@ -10349,7 +10844,7 @@ function dx362Start(){if(!dx362Eligible()||dx362Watch!==null)return;if(!window.i
 function dx362Capture(k){if(!dx376Learning()){dx362Status('เปิด Smart Routine และอนุญาตเรียนรู้ก่อน');return}if(!dx362Fix||Date.now()-dx362Fix.time>30000){dx362Status('รอตำแหน่ง GPS ที่แม่นยำก่อนบันทึก');return}for(const [key,id] of [['home','dz276Home'],['office','dz276Office']])if($(id))dz276[key]=$(id).value.trim();dx362State.points[k]={lat:dx362Fix.lat,lon:dx362Fix.lon};if(!dz276[k])dz276[k]=k==='home'?'บ้าน':'ออฟฟิศ';dz276Save();dx362Save();dx362Status('บันทึกพิกัด'+(k==='home'?'บ้าน':'ออฟฟิศ')+'แล้ว');render()}
 function dx362Forget(k){if(!confirm(localeLookup('ยืนยันลบพิกัดที่บันทึกไว้?')))return;delete dx362State.points[k];dx362Save();render()}
 function dx362Suggest(){const now=new Date(),hour=now.getHours(),clusters=[];for(const v of dx362State.visits){const d=new Date(v.time),delta=Math.abs(d.getHours()-hour);if(d.getDay()!==now.getDay()||Math.min(delta,24-delta)>2||v.time>Date.now()||v.time<Date.now()-dx362TTL)continue;if(dx362Fix&&dx362Distance(v,dx362Fix)<150)continue;let c=clusters.find(a=>dx362Distance(a,v)<150);if(!c){c={lat:v.lat,lon:v.lon,days:new Set()};clusters.push(c)}c.days.add(d.toDateString())}clusters.sort((a,b)=>b.days.size-a.days.size);const c=clusters[0];if(!c||c.days.size<2)return null;const k=['home','office'].find(k=>dx362State.points[k]&&dx362Distance(c,dx362State.points[k])<150);return {title:'สถานที่ที่ไปประจำ',place:k?(dz276[k]|| (k==='home'?'บ้าน':'ออฟฟิศ')):'สถานที่ประจำ '+c.lat.toFixed(4)+', '+c.lon.toFixed(4),coords:{lat:c.lat,lon:c.lon},type:k||'learned'}}
-function dx362Navigate(d){const dest=d.coords?d.coords.lat+','+d.coords.lon:d.place;if(!dest)return;if(!confirm('เปิด Google Maps และส่งจุดหมายที่เลือกหรือไม่?'))return;dz276Close();dx380Open('directions',dest)}
+function dx362Navigate(d){const dest=d.coords?d.coords.lat+','+d.coords.lon:d.place;if(!dest)return;if(!confirm(localeLookup('เปิด Google Maps และส่งจุดหมายที่เลือกหรือไม่?')))return;dz276Close();dx380Open('directions',dest)}
 function dx362Controls(){return '<div data-dx362-preserve><p id="dx362Status">'+esc(dx362Message)+' · ประวัติ GPS '+dx362State.visits.length+' ครั้ง</p>'+actions([['ใช้ตำแหน่งปัจจุบันเป็นบ้าน',"dx362Capture('home')"],['ใช้ตำแหน่งปัจจุบันเป็นออฟฟิศ',"dx362Capture('office')"],['ลบพิกัดบ้าน',"dx362Forget('home')"],['ลบพิกัดออฟฟิศ',"dx362Forget('office')"]])+'<p>บ้าน: '+(dx362State.points.home?'บันทึกพิกัดแล้ว':'ยังไม่มีพิกัด')+' · ออฟฟิศ: '+(dx362State.points.office?'บันทึกพิกัดแล้ว':'ยังไม่มีพิกัด')+'</p><p>Live GPS ทำงานเมื่อหน้าเว็บเปิดอยู่เท่านั้น เรียนรู้จุดที่หยุดอย่างน้อย 3 นาที เก็บย้อนหลัง 90 วันในเครื่อง ไม่ส่งข้อมูลตำแหน่งออกจากเครื่องจนกดยืนยันเปิด Google Maps ข้อมูลตั้งต้นไม่ถูกนำมาเรียนรู้</p></div>'}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)dx362Stop();else if(dx362Eligible())dx362Start()});
 window.addEventListener('pagehide',dx362Stop);
@@ -10405,7 +10900,7 @@ function dz285SetChart(v){if(['line','bar'].includes(v)){dz285ChartType=v;render
 function dz280Report(){const history=page==='Home'||sub==='ประวัติการเดินทาง';const rows=dz280Filtered(),a=dz280Sum(rows),matches=dz285Matching(rows),selected=matches.find(t=>t.id===dz285Selected)||matches[0];dz285Selected=selected?.id||'';const opts=(key,items,current)=>'<select aria-label="'+key+'" onchange="dz280Select(\''+key+'\',this.value)">'+items.map(([v,l])=>'<option value="'+v+'" '+(v===current?'selected':'')+'>'+l+'</option>').join('')+'</select>';const kpis=[[navIcons.Trip,'ระยะทางรวม',dz285F(a.distance),'km'],['clock','จำนวนเที่ยว',dz285F(a.count,0),'เที่ยว'],['bolt','พลังงานรวม',dz285F(a.energy),'kWh'],['wallet','ค่าไฟประมาณ',dz285F(a.cost,2),'บาท'],['gauge','อัตราสิ้นเปลือง',a.distance&&Number.isFinite(a.energy)?dz285F(a.energy/a.distance*100):'—','kWh/100km'],['clock','เวลาเดินทางรวม',dz285F(a.seconds/3600),'ชม.']];return '<div class="dz285-page '+(history?'dz289-history-page':'dz289-summary-page')+'">'+(!history?'<div class="dz285-kpis">'+kpis.map(([i,l,v,u])=>'<div class="card dz285-kpi"><div class="dz305-icon">'+monoIcon(i)+'</div><div class="dz305-text"><small>'+esc(l)+'</small><div class="dz290-value"><strong>'+v+'</strong><span>'+u+'</span></div></div></div>').join('')+'</div><section class="card dz285-chart-card"><div class="dz290-filters"><div class="dz285-filter">'+opts('period',[['1','1 เดือน'],['3','3 เดือน'],['6','6 เดือน'],['12','12 เดือน'],['24','24 เดือน'],['all','ทั้งหมด']],dz280Period)+opts('source',[['auto','อัตโนมัติ'],['all','ทุกแหล่งข้อมูล'],['demo','ข้อมูลตั้งต้น'],['local','Simulator'],['gps','GPS จริง']],dz280Source)+'</div></div><div class="dz285-section-head"><div><h3>แนวโน้มการเดินทาง</h3><small>รายเดือน · ค่าใช้จ่ายต่อกม. '+(a.distance&&Number.isFinite(a.cost)?dz285F(a.cost/a.distance,2):'—')+' บาท</small></div><div class="dz285-chart-controls">'+opts('metric',[['distance','ระยะทาง (km)'],['energy','พลังงาน (kWh)'],['cost','ค่าไฟ (บาท)'],['count','จำนวนเที่ยว']],dz280Metric)+'<button aria-pressed="'+(dz285ChartType==='bar')+'" onclick="dz285SetChart(\'bar\')">แท่ง</button><button aria-pressed="'+(dz285ChartType==='line')+'" onclick="dz285SetChart(\'line\')">เส้น</button></div></div>'+dz285Chart(rows)+'</section>':'')+(history?'<div class="dz285-bottom dz288-history"><section class="card dz285-history"><div class="dz290-filters dz291-history-filters"><div class="dz285-filter">'+opts('period',[['1','1 เดือน'],['3','3 เดือน'],['6','6 เดือน'],['12','12 เดือน'],['24','24 เดือน'],['all','ทั้งหมด']],dz280Period)+opts('source',[['auto','อัตโนมัติ'],['all','ทุกแหล่งข้อมูล'],['demo','ข้อมูลตั้งต้น'],['local','Simulator'],['gps','GPS จริง']],dz280Source)+'</div><label class="dz294-trip-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="ค้นหาการเดินทาง" placeholder="ค้นหาสถานที่ / วันที่" value="'+esc(dz285Search)+'" oninput="dz285SearchChange(this.value)"></label></div><div class="dz285-section-head"><div class="dx419-trip-history-title"><h3>ประวัติการเดินทาง</h3><small id="dz285MatchCount">'+dz285Matching(rows).length.toLocaleString('en-US')+' เที่ยว</small></div></div><div class="dz285-history-list" id="dz285HistoryList">'+dz285List(rows)+'</div></section><section class="card dz285-detail" id="dz285Detail">'+dz285Detail(selected)+'</section></div>':'')+''+'</div>'}
 
 function dz277History(){return dz280Report()}
-function dz277Clear(){if(!confirm('ล้างเฉพาะประวัติ Simulator ของรถนี้? ข้อมูลตัวอย่างจะยังคงอยู่'))return;const next=dz277Rows.filter(t=>t.vehicleKey!==chargeVehicleKey());try{dxStorage.setItem(dz277Key,JSON.stringify(next));dz277Rows=next;render()}catch(e){dialog('บันทึกไม่สำเร็จ','พื้นที่จัดเก็บไม่พร้อม')}}
+function dz277Clear(){if(!confirm(localeLookup('ล้างเฉพาะประวัติ Simulator ของรถนี้? ข้อมูลตัวอย่างจะยังคงอยู่')))return;const next=dz277Rows.filter(t=>t.vehicleKey!==chargeVehicleKey());try{dxStorage.setItem(dz277Key,JSON.stringify(next));dz277Rows=next;render()}catch(e){dialog('บันทึกไม่สำเร็จ','พื้นที่จัดเก็บไม่พร้อม')}}
 function dz278OpenTrips(){if(driveState.running){dialog('ประวัติการเดินทาง','กรุณาจอดรถก่อนเปิดประวัติ');return}closeAllUiPopups();if(routeReturn)closeRoutePopup(false);goMain('Trip','ประวัติการเดินทาง')}
 function dz278TripButton(){return '<button type="button" class="mono-top-icon" title="ประวัติการเดินทาง / Trip History" aria-label="ประวัติการเดินทาง" onclick="dz278OpenTrips()">'+monoIcon(navIcons.Trip)+'</button>'}
 function dz277Init(){if(!menu.mobile.Home.includes('การเดินทาง'))menu.mobile.Home.push('การเดินทาง');const el=document.createElement('div');el.id='dz277Popup';el.className='hide dz277-popup';$('demoFrame').append(el)}
@@ -10442,7 +10937,7 @@ function dxOdoSync(){const k=dxOdoKey(),on=dxOdoOn();if(dxOdoApplied&&(dxOdoAppl
 if(on){if(!dxOdoApplied){if(driveState.running)stopDrivingSimulator(false);dxOdoSim=demo.odo;dxOdoApplied=k}demo.odo=Math.floor(dxOdoRecord().odo+1e-8);driveState.exactOdo=dxOdoRecord().odo}}
 function dxOdoFinish(reason,key=dxOdoKey()){dxOdoAnchor=null;dxOdoLastMove=0;const r=dxOdoData[key];if(!r?.active)return;const t=r.active,oldReason=t.reason;r.active=null;r.rows??=[];const added=t.distance>0&&!r.rows.some(x=>x.id===t.id);if(added){t.reason=reason;r.rows.unshift(t)}if(!dxOdoSave()){r.active=t;t.reason=oldReason;if(added)r.rows.shift()}}
 function dxOdoCalibrate(){if(!dx365Live){dialog('GPS ODO','กรุณาเลือก Live Mode ก่อน');return}const el=$('dxOdoBaseline'),v=Number(el?.value);if(!el||!el.value.trim()||!Number.isFinite(v)||v<0||v>10000000||driveState.running){dialog('GPS ODO','กรอกเลขไมล์จริง 0–10,000,000 km และหยุด Simulator ก่อน');return}
-if(!confirm('ตั้งเลขไมล์อ้างอิงจากหน้าปัดรถจริง และอนุญาตบันทึกการเดินทางจาก GPS ในเครื่องนี้?'))return;
+if(!confirm(localeLookup('ตั้งเลขไมล์อ้างอิงจากหน้าปัดรถจริง และอนุญาตบันทึกการเดินทางจาก GPS ในเครื่องนี้?')))return;
 const k=dxOdoKey();dxOdoFinish('ปรับเลขไมล์',k);const prev=dxOdoData[k];dxOdoData[k]={...(prev||{days:{},rows:[],active:null}),odo:v,enabled:true,calibrated:Date.now()};if(!dxOdoSave()){if(prev)dxOdoData[k]=prev;else delete dxOdoData[k];dialog('GPS ODO',dxOdoMessage);return}dxOdoAnchor=null;dxOdoMessage='ตั้งเลขไมล์แล้ว · รอ GPS';dxOdoSync();dx362Start();render()}
 function dxOdoDisable(){const r=dxOdoRecord();if(!r)return;dxOdoFinish('หยุดบันทึก');r.enabled=false;if(!dxOdoSave()){r.enabled=true;return}dxOdoSync();render()}
 function dxOdoPlace(f){for(const k of ['home','office']){const p=dx362State.points[k];if(p&&dx362Distance(p,f)<150)return dz276[k]||(k==='home'?'บ้าน':'ออฟฟิศ')}return f.lat.toFixed(5)+', '+f.lon.toFixed(5)}

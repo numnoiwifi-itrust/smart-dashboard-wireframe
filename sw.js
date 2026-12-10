@@ -1,15 +1,15 @@
-const CACHE='dashx-shell-455',PREFIX='dashx-shell-';
+const CACHE='dashx-shell-456',PREFIX='dashx-shell-';
 const SHELL=new URL('./index.html',self.location).href;
 const VEHICLE_DATA=new URL('./vehicle-cloud/vehicle-data.js?rev=437',self.location).href;
 const TOLL_LOGOS=['easy-pass.svg','m-pass.png','m-flow.svg'].map(name=>new URL('./assets/toll/'+name,self.location).href);
-const SHOWROOM_ART=['crystal-showroom-day.jpg','crystal-showroom-night.jpg','luxury-gold-showroom.jpg']
+const SHOWROOM_ART=['crystal-showroom-day.jpg','crystal-showroom-night.jpg','luxury-gold-showroom.jpg','sport-studio-dark.jpg','sport-studio-light.jpg','sport-performance-dark.svg','sport-performance-light.svg']
  .map(name=>new URL('./assets/themes/'+name,self.location).href);
 const CONTRAST_ASSETS=['adaptive-contrast.css','adaptive-contrast.js'].map(file=>new URL('./'+file,self.location).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const shell=await fetch(SHELL,{cache:'reload'});
  if(!shell.ok)throw Error('shell unavailable');
  const markup=await shell.clone().text();
- if(!markup.includes('DX365_REV=455')||!markup.includes('vehicle-data.js?rev=437'))throw Error('version mismatch');
+ if(!markup.includes('DX365_REV=456')||!markup.includes('vehicle-data.js?rev=437'))throw Error('version mismatch');
  const vehicleData=await fetch(VEHICLE_DATA,{cache:'reload'});
  if(!vehicleData.ok)throw Error('vehicle data module');
  const cache=await caches.open(CACHE);
