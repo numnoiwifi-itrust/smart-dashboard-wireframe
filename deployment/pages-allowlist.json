@@ -40,6 +40,7 @@
   "manifest.webmanifest",
   "pwa-icon-192.png",
   "pwa-icon-512.png",
+  "smart-toll-adapter.js",
   "sw.js",
   "vehicle-cloud/vehicle-data.js",
   "version.json"
