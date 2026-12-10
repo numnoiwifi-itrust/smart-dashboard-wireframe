@@ -66,3 +66,18 @@ dsm.setPermitted(source, on) · dsm.summary(provider)
 ```
 
 `isCurrent` เป็น true เฉพาะข้อมูลจากช่องทาง Live ที่ยังสด (ค่าเริ่มต้น 30 นาที) ซึ่งตอนนี้ยังไม่มีผู้ให้บริการรายใดอนุญาต จึงเป็น false ทั้งหมด
+
+
+## Phase 6 additions
+
+```js
+const toll = await createSmartTollIntegration({ storage, platform: 'pwa'|'hybrid'|'box'|'node', dataMode?, clock?, androidBridge? });
+toll.importFiles(files) · toll.confirmImport(id) · toll.bundle() · toll.balances() · toll.imports() · toll.bridge(type)
+// Companion
+const hub = await new PairingHub({ boxId, syncEngine, storage, secrets }).load();
+await hub.createPairing({ address: '192.168.1.20:47321' })  // -> { deviceId, link, expiresAt }  (QR)
+await hub.approve(deviceId) · hub.revoke(deviceId) · hub.list() · hub.receive(envelope) -> ack · hub.purgeExpired()
+const phone = await new PhoneAgent({ storage, secrets, bridge: { send(address, envelope) } }).load();
+await phone.pair(link) · phone.processNotifications(events) · phone.flush() · phone.status() · phone.packageFilter()
+decodePairingLink(link) · encodePairingLink({offer, deviceId, address, boxPub}) (link v2: Box ECDH public key) · createPairKey() · deriveDeviceSecret(privJwk, peerPub, qrSecret) · isPrivateAddress('192.168.1.2:4000')
+```

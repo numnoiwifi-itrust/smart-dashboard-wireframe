@@ -1,6 +1,8 @@
-# Smart Toll Integration Starter Kit สำหรับทีม 1 (Phase 5)
+# Smart Toll Integration Starter Kit สำหรับทีม 1 (Phase 6)
 
-Engine `0.5.0-phase5` · Integration Contract `3.1` (Phase 5 ไม่เปลี่ยน Contract) · Zero dependency
+Engine `0.6.0-phase6` · Integration Contract `3.2` (เพิ่มจาก 3.1 แบบไม่กระทบของเดิม) · Zero dependency
+
+> **Phase 6 ใหม่:** เริ่มที่ `createSmartTollIntegration()` (facade เดียวสำหรับ PWA / Hybrid / Box) · [DATA-CONTRACT-v3.2.md](DATA-CONTRACT-v3.2.md) · `examples/integration-example.mjs` (Home, Smart Toll, Expenses, Trip, Notification Center) · `examples/HybridBridgeExample.java` · Migration 5→6 ใน [MIGRATION.md](MIGRATION.md) · Companion APK ดู `../docs/phase6/COMPANION-APK.md`
 
 > **Phase 5 ใหม่:** ดู [INSTALL.md](INSTALL.md) (ติดตั้ง), [MIGRATION.md](MIGRATION.md) (ย้ายจาก Phase 4), [API-PHASE5.md](API-PHASE5.md) (API ใหม่ทั้งหมด), `quickstart-phase5.mjs` (ตัวอย่างที่รันได้) และ `share-target-sw.js` (Service Worker สำหรับ Web Share Target)
 

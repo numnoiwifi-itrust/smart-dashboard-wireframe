@@ -43,8 +43,9 @@ export function createPairingOffer({ boxId, now = Date.now(), ttlMs = 10 * 60e3 
 
 /** Phone side. */
 export class CompanionSender {
-  constructor({ offer, deviceId, now = () => Date.now() }) {
-    if (new Date(offer.expiresAt).getTime() < now()) throw new Error('pairing offer expired');
+  /** `paired:true` = this phone already completed pairing earlier (offer expiry only limits FIRST use). */
+  constructor({ offer, deviceId, now = () => Date.now(), paired = false }) {
+    if (!paired && new Date(offer.expiresAt).getTime() < now()) throw new Error('pairing offer expired');
     this.offer = offer;
     this.deviceId = deviceId;
     this.now = now;
@@ -88,8 +89,7 @@ export class CompanionReceiver {
     if (e.v !== COMPANION_VERSION) throw new Error('unsupported companion version');
     const dev = this.devices.get(e.deviceId);
     if (!dev) throw new Error('unknown device (not paired)');
-    if (!(e.seq > dev.lastSeq)) throw new Error('replayed or out-of-order message');
-    if (Math.abs(this.now() - new Date(e.sentAt).getTime()) > MAX_AGE_MS) throw new Error('stale message');
+    // Authenticate FIRST (r4): an unauthenticated sender learns nothing from seq/age errors.
     const header = { v: e.v, deviceId: e.deviceId, seq: e.seq, sentAt: e.sentAt };
     let pt;
     try {
@@ -97,6 +97,8 @@ export class CompanionReceiver {
     } catch {
       throw new Error('authentication failed');
     }
+    if (!(e.seq > dev.lastSeq)) throw new Error('replayed or out-of-order message');
+    if (Math.abs(this.now() - new Date(e.sentAt).getTime()) > MAX_AGE_MS) throw new Error('stale message');
     dev.lastSeq = e.seq;
     const body = JSON.parse(dec.decode(pt));
     if (!Array.isArray(body.records)) throw new Error('bad payload');

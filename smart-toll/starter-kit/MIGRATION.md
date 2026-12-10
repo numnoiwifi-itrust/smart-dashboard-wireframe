@@ -24,3 +24,22 @@
 2. แสดงผลแยกตาม `status`: imported / duplicate-file / needs-confirmation (แสดง preview ให้ยืนยัน) / needs-account / unsupported / error
 3. ยอดเงินใช้ `label` ของ `DataSourceManager` ห้ามแสดงตัวเลขยอดโดยไม่มีเวลา
 4. Smart Expenses / Smart Trip / Notification Center ใช้ Contract 3.1 เดิม (`buildSmartExpenses`, `reconcileTollsWithTrips`, `toPwaNotice`) ข้อมูลจากช่องทางใหม่ไหลเข้าโดยอัตโนมัติเพราะลง Engine เดียวกัน
+
+
+---
+
+# Migration Guide — Phase 5 → Phase 6
+
+**ไม่มี breaking change** Contract `3.1 → 3.2` เพิ่มอย่างเดียว (regression Phase 1–5 ผ่านทั้งหมด)
+
+| เดิม (Phase 5) | ใหม่ (Phase 6) แนะนำ |
+|---|---|
+| สร้าง engine, registry, statements, sync, notifications, DataSourceManager เอง | `const toll = await createSmartTollIntegration({ storage, platform })` |
+| เรียก `buildHomeWidget`, `buildSmartExpenses`, ... ทีละตัว | `toll.bundle()` ได้ทุกโมดูลในครั้งเดียว หรือ `toll.bridge('toll.bundle')` |
+| `CompanionHub` (กุญแจในหน่วยความจำ) | `PairingHub` (กุญแจใน secret store, ผ่านการรีสตาร์ต, อนุมัติบนกล่อง, ใช้ QR ได้ครั้งเดียว) |
+| `CompanionOutbox` ใช้ตรง | `PhoneAgent` (จับคู่จาก deep link, Parse แจ้งเตือนบนมือถือ, คิว, กันซ้ำ) |
+
+เปลี่ยนเล็กน้อย:
+- `CompanionSender` รับ `paired:true` (offer หมดอายุจำกัดแค่การจับคู่ครั้งแรก)
+- `CompanionOutbox` สร้าง sender ใน `load()`; รองรับ `storageKey`; จำ digest ที่ส่งแล้ว 1,000 รายการ
+- `parseBridgeMessage` รับ 3.x ได้ตามเดิม (ตรวจแค่ major)

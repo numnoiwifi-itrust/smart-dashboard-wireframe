@@ -333,7 +333,7 @@ test('[fixture] contract 3.1: buildConnectionStatus + toll.connection bridge mes
   const ctx = await setup();
   await withEasyPassCards(ctx);
   const cs = buildConnectionStatus(ctx.sync);
-  assert.equal(CONTRACT_VERSION, '3.1');
+  assert.match(CONTRACT_VERSION, /^3\.[1-9]/, 'contract 3.x, at least 3.1 (backward compatible)');
   const ep = cs.providers.find((p) => p.provider === 'easypass');
   assert.deepEqual([ep.dataStatus, ep.isRealData, ep.providerVerified, ep.liveChannel], ['imported', true, false, null]);
   assert.equal(ep.connectors.find((c) => c.kind === 'official-api').verdict, 'REQUIRES PROVIDER APPROVAL');

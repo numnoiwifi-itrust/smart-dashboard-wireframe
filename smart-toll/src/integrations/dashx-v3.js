@@ -13,9 +13,9 @@ import { toPwaExpense } from './pwa-compat.js';
 import { provenanceOf, dataStateOf } from '../phase3/sync-orchestrator.js';
 import { redact } from '../sync/errors.js';
 
-export const CONTRACT_VERSION = '3.1'; // 3.1 (Phase 4): + buildConnectionStatus, toll.connection / toll.ingest (backward compatible)
+export const CONTRACT_VERSION = '3.2'; // 3.1 (Phase 4): + buildConnectionStatus, toll.connection / toll.ingest · 3.2 (Phase 6): + toll.bundle, toll.balances, toll.imports (all backward compatible)
 export const BRIDGE_SCHEMA = 'dashx.smarttoll';
-export const BRIDGE_TYPES = Object.freeze(['toll.snapshot', 'toll.home', 'toll.expenses', 'toll.trip-tolls', 'toll.notifications', 'toll.status', 'toll.connection', 'toll.ingest']);
+export const BRIDGE_TYPES = Object.freeze(['toll.snapshot', 'toll.home', 'toll.expenses', 'toll.trip-tolls', 'toll.notifications', 'toll.status', 'toll.connection', 'toll.ingest', 'toll.bundle', 'toll.balances', 'toll.imports']);
 const MAX_BRIDGE_BYTES = 512 * 1024;
 
 /** Full Smart Toll view: dashboard v2 + per-card provenance + data state + channel matrix. */

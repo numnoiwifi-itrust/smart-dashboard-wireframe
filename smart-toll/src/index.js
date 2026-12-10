@@ -57,3 +57,7 @@ export { SmartInbox, fileSystemAccessFolder, hostFolder } from './phase5/smart-i
 export { NotificationAccessManager, DEFAULT_ALLOWLIST, DropReason } from './phase5/notification-access.js';
 export { CompanionOutbox, CompanionHub, LoopbackTransport, HostBridgeTransport, RelayTransport, backoffMs, DEFAULT_BACKOFF } from './phase5/companion-sync.js';
 export { DataSourceManager, SourceKind, SOURCE_TRUST } from './phase5/data-source-manager.js';
+// ---- Phase 6 ----
+export { PairingHub, encodePairingLink, decodePairingLink, isPrivateAddress, PAIR_SCHEME, createPairKey, deriveDeviceSecret } from './phase6/pairing.js';
+export { PhoneAgent } from './phase6/phone-agent.js';
+export { createSmartTollIntegration, PLATFORMS } from './phase6/integration.js';

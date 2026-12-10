@@ -79,53 +79,64 @@ export class RelayTransport {
 // ------------------------------------------------------------------ phone side
 export class CompanionOutbox {
   /** @param {{offer:object, deviceId:string, transport:object, storage?:any, now?:()=>number, maxItems?:number}} o */
-  constructor({ offer, deviceId, transport, storage = null, now = () => Date.now(), maxItems = 500 }) {
-    this.sender = new CompanionSender({ offer, deviceId, now });
+  constructor({ offer, deviceId, transport, storage = null, now = () => Date.now(), maxItems = 500, storageKey = OUTBOX_KEY }) {
+    this.offer = offer;
+    this.deviceId = deviceId;
+    this.sender = null; // created in load(): needs the persisted pairing state
     this.transport = transport;
     this.storage = storage;
+    this.storageKey = storageKey;
     this.now = now;
     this.maxItems = maxItems;
-    this.state = { queue: [], seq: 0, attempt: 0, nextTryAt: 0, lastSentAt: null, lastError: null };
+    this.state = { queue: [], seq: 0, attempt: 0, nextTryAt: 0, lastSentAt: null, lastError: null, pairedAt: null, sentDigests: [] };
   }
   async load() {
     try {
-      const raw = this.storage ? await this.storage.getItem(OUTBOX_KEY) : null;
+      const raw = this.storage ? await this.storage.getItem(this.storageKey) : null;
       if (raw) this.state = { ...this.state, ...JSON.parse(raw) };
     } catch {
       /* start empty */
     }
+    this.sender = new CompanionSender({ offer: this.offer, deviceId: this.deviceId, now: this.now, paired: !!this.state.pairedAt });
     this.sender.seq = this.state.seq; // keeps replay protection valid across app restarts
     return this;
   }
   async #save() {
     this.state.seq = this.sender.seq;
-    if (this.storage) await this.storage.setItem(OUTBOX_KEY, JSON.stringify(this.state));
+    if (this.storage) await this.storage.setItem(this.storageKey, JSON.stringify(this.state));
   }
   /** Queue parsed records (offline-safe). Oldest items are dropped only beyond maxItems. */
   async enqueue(records) {
-    for (const r of records) if (!this.state.queue.some((q) => q.digest && q.digest === r.digest)) this.state.queue.push(r);
+    let skipped = 0;
+    for (const r of records) {
+      const dup = r.digest && (this.state.queue.some((q) => q.digest === r.digest) || this.state.sentDigests.includes(r.digest));
+      if (dup) skipped++;
+      else this.state.queue.push(r);
+    }
     const overflow = this.state.queue.length - this.maxItems;
     if (overflow > 0) this.state.queue.splice(0, overflow);
     await this.#save();
-    return { queued: this.state.queue.length };
+    return { queued: this.state.queue.length, skippedDuplicates: skipped };
   }
   pending() {
     return this.state.queue.length;
   }
   /** Try to deliver the queue. Respects backoff unless force. Safe to call on every app resume / network change. */
   async flush({ force = false, batch = 50 } = {}) {
-    if (!this.state.queue.length) return { sent: 0, pending: 0 };
+    if (!this.state.queue.length && this.state.pairedAt) return { sent: 0, pending: 0 };
     if (!force && this.now() < this.state.nextTryAt) return { sent: 0, pending: this.state.queue.length, waitMs: this.state.nextTryAt - this.now() };
     let sent = 0;
     try {
-      while (this.state.queue.length) {
+      do {
         const chunk = this.state.queue.slice(0, batch);
         const env = await this.sender.seal(chunk);
         const ack = await this.transport.send(env);
-        if (!ack?.ok || ack.seq !== this.sender.seq) throw Object.assign(new Error(ack?.error ?? 'not acknowledged'), { transient: ack?.transient ?? true });
+        if (!ack?.ok || ack.seq !== this.sender.seq) throw Object.assign(new Error(ack?.error ?? 'not acknowledged'), { transient: ack?.transient ?? true, code: ack?.error });
         this.state.queue.splice(0, chunk.length);
+        this.state.pairedAt ??= new Date(this.now()).toISOString(); // first ack = pairing completed
+        this.state.sentDigests = [...this.state.sentDigests, ...chunk.map((c) => c.digest).filter(Boolean)].slice(-1000);
         sent += chunk.length;
-      }
+      } while (this.state.queue.length);
       this.state.attempt = 0;
       this.state.nextTryAt = 0;
       this.state.lastSentAt = new Date(this.now()).toISOString();
@@ -134,6 +145,7 @@ export class CompanionOutbox {
       this.state.attempt += 1;
       this.state.nextTryAt = this.now() + backoffMs(this.state.attempt);
       this.state.lastError = e.code ?? (e.transient === false ? 'rejected' : 'offline');
+      this.state.lastErrorMessage = String(e.message ?? '').slice(0, 120);
     }
     await this.#save();
     return { sent, pending: this.state.queue.length, attempt: this.state.attempt, nextTryAt: this.state.nextTryAt || null, lastError: this.state.lastError };

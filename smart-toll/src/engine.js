@@ -33,7 +33,7 @@ function plazaCompatible(a, b) {
   return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
 }
 
-export const ENGINE_VERSION = '0.5.0-phase5';
+export const ENGINE_VERSION = '0.6.0-phase6';
 export const API_VERSION = '1.0'; // getDashboard() default shape (Phase 1)
 export const API_VERSION_V2 = '2.0'; // getDashboard({ apiVersion: '2.0' })
 
