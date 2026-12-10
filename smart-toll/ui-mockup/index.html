@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th" data-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Dash X · Smart Toll — Interactive UI Mockup (ข้อมูลจำลอง)</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar glass" role="banner">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>Smart Toll</div>
+    <span class="chip mock" title="ทุกตัวเลขในหน้านี้เป็นข้อมูลจำลอง ไม่ได้เชื่อมต่อบัญชีจริง">MOCK · ข้อมูลจำลอง ไม่ใช่ข้อมูลจริง</span>
+    <span class="sim-time" id="simTime"></span>
+    <span class="spacer"></span>
+    <span class="sim-time" id="engineVer"></span>
+    <div class="seg" role="group" aria-label="ธีม" id="themeSeg">
+      <button type="button" data-theme="light" aria-pressed="true">สว่าง</button>
+      <button type="button" data-theme="dark" aria-pressed="false">มืด</button>
+      <button type="button" data-theme="auto" aria-pressed="false">อัตโนมัติ</button>
+    </div>
+    <button type="button" class="iconbtn" id="devBtn" aria-label="Developer Test Panel" title="Developer Test Panel (ทดสอบเท่านั้น)" aria-expanded="false" aria-controls="devPanel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    </button>
+    <button type="button" class="iconbtn" id="bellBtn" aria-label="การแจ้งเตือนที่ยังไม่อ่าน">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span class="badge" id="bellBadge" hidden>0</span>
+    </button>
+    <button type="button" class="iconbtn" id="settingsBtn" aria-label="ตั้งค่าการแจ้งเตือน">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <main class="main">
+    <section class="col left" aria-label="บัญชีทางด่วน Easy Pass, M-Pass และ M-Flow">
+      <article class="pcard glass" data-provider="easypass" id="card-easypass"></article>
+      <article class="pcard glass" data-provider="mpass" id="card-mpass"></article>
+      <article class="pcard glass" data-provider="mflow" id="card-mflow"></article>
+    </section>
+
+    <section class="col right">
+      <section class="panel glass" aria-labelledby="expH" id="expensePanel">
+        <div class="panel-h">
+          <h3 id="expH">ค่าใช้จ่ายค่าผ่านทาง</h3><span class="spacer"></span>
+          <div class="seg" role="group" aria-label="ช่วงเวลา" id="periodSeg">
+            <button type="button" data-period="day" aria-pressed="false">วัน</button>
+            <button type="button" data-period="week" aria-pressed="false">สัปดาห์</button>
+            <button type="button" data-period="month" aria-pressed="true">เดือน</button>
+            <button type="button" data-period="year" aria-pressed="false">ปี</button>
+            <button type="button" data-period="lifetime" aria-pressed="false">สะสม</button>
+          </div>
+        </div>
+        <div class="exp-body" id="expBody"></div>
+      </section>
+      <section class="panel glass" aria-labelledby="notiH" id="notiPanel">
+        <div class="panel-h">
+          <h3 id="notiH">ประวัติการแจ้งเตือน</h3><span class="spacer"></span>
+          <div class="seg" role="group" aria-label="ตัวกรองการแจ้งเตือน" id="notiSeg">
+            <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
+            <button type="button" data-f="unread" aria-pressed="false">ยังไม่อ่าน</button>
+          </div>
+          <button type="button" class="btn ghost" id="readAllBtn">อ่านทั้งหมด</button>
+        </div>
+        <div class="nlist" id="notiList" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="drawerScrim" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" id="drawer"></aside>
+</div>
+<div class="modal-wrap" id="modalWrap" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" id="modal"></div>
+</div>
+<aside class="devpanel" id="devPanel" role="dialog" aria-modal="false" aria-labelledby="devTitle" hidden></aside>
+<div class="toast-host" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

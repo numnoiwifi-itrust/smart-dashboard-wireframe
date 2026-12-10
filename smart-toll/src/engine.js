@@ -25,7 +25,7 @@ import { toPwaExpense } from './integrations/pwa-compat.js';
  *  live: mock data refused. mock: everything is simulated and stored under a separate key. */
 export const DataMode = Object.freeze({ DEV: 'dev', LIVE: 'live', MOCK: 'mock' });
 
-export const ENGINE_VERSION = '0.2.0-phase2';
+export const ENGINE_VERSION = '0.3.0-phase3';
 export const API_VERSION = '1.0'; // getDashboard() default shape (Phase 1)
 export const API_VERSION_V2 = '2.0'; // getDashboard({ apiVersion: '2.0' })
 

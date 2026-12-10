@@ -22,3 +22,12 @@ export { defaultNotificationSettings, fromPwaCategories, toPwaCategories, toPwaN
 export { buildExpenseReport } from './expenses/expense-report.js';
 export { reconcileTollsWithTrips, MatchStatus, MATCH_THRESHOLDS } from './trips/trip-matcher.js';
 export { toPwaExpense } from './integrations/pwa-compat.js';
+// ---- Phase 3 ----
+export { Channel, ChannelState, LIVE_CHANNELS, AuthorizationRegister, checkAuthorization } from './phase3/channels.js';
+export { AuthorizedAccountConnector, AUTHORIZED_ACCOUNT_KIND, assertNoSecrets } from './phase3/authorized-account.js';
+export { EasyPassProvider, MPassProvider, MFlowProvider, createPhase3Providers, DataType, PROVIDER_RESEARCH } from './phase3/providers.js';
+export { SyncOrchestrator, DataState, dataStateOf, provenanceOf } from './phase3/sync-orchestrator.js';
+export {
+  CONTRACT_VERSION, BRIDGE_SCHEMA, BRIDGE_TYPES, PLATFORM_PROFILES, buildSmartTollView, buildSmartExpenses, buildSmartTripTolls,
+  buildNotificationFeed, buildHomeWidget, bridgeMessage, parseBridgeMessage,
+} from './integrations/dashx-v3.js';

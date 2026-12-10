@@ -1,6 +1,12 @@
-# Dash X Universal Toll Engine — Phase 2
+# Dash X Universal Toll Engine — Phase 3
 
-Task: DX-T2-SMART-TOLL-PHASE-2 · Team 2 (Claude) · Branch `feature/smart-toll` · Engine 0.2.0-phase2
+Task: Universal Toll Engine Phase 3 — Live Data Integration R&D · Team 2 (Claude) · Engine 0.3.0-phase3 · Integration Contract v3.0
+
+> **Phase 3:** Provider classes (`EasyPassProvider`, `MPassProvider`, `MFlowProvider`), 5 ช่องทางข้อมูล (official API, authorized account, statement, manual, mock),
+> Account & Session, Sync Orchestrator (แยกอิสระต่อ Provider + circuit breaker + offline cache), Integration Contract v3 และ UI Mockup ใหม่
+> เอกสารทั้งหมดอยู่ใน [`docs/phase3/`](docs/phase3/README.md) — **ข้อมูลจริงยังเชื่อมต่อไม่ได้จนกว่าผู้ให้บริการจะอนุญาต**
+
+Phase 2: DX-T2-SMART-TOLL-PHASE-2 · Branch `feature/smart-toll`
 อ้างอิง: รายงาน Phase 1 Research & Feasibility (DX-T2-SMART-TOLL-001)
 
 โมดูลแยกเดี่ยว (standalone) ไม่มี dependency ภายนอก ใช้ได้ทั้งใน PWA (ES Modules) และ Node ≥ 20
