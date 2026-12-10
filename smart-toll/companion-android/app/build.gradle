@@ -1,0 +1,51 @@
+// Dash X Toll Companion — TEST BUILD ONLY (prototype, separate from the Dash X Hybrid app).
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'th.dashx.smarttoll.companion'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'th.dashx.smarttoll.companion.test'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '0.6.0-phase6-test-r4'
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // The engine is the same zero-dependency ES-module code as smart-toll/src (copied at build time).
+    sourceSets {
+        main {
+            assets.srcDirs += ["$buildDir/generated/engineAssets"]
+        }
+    }
+    lint {
+        abortOnError false
+    }
+}
+
+tasks.register('copyEngine', Copy) {
+    from("$rootDir/../src")
+    into("$buildDir/generated/engineAssets/web/engine")
+}
+preBuild.dependsOn('copyEngine')
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3' // QR rendering for the pairing code on the Box (pure Java)
+}

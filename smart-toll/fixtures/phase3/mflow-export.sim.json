@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-12-10T06:00:00+07:00",
+  "plates": [
+    { "plate": "1กข 1234", "items": [
+        { "billId": "SIM-MF-3001", "passedAt": "2026-12-08T08:00:00+07:00", "plaza": "ธัญบุรี 1", "amount": 25, "status": "unpaid" },
+        { "billId": "SIM-MF-3002", "passedAt": "2026-12-01T08:00:00+07:00", "plaza": "ทับช้าง 2", "amount": 30, "status": "unpaid" },
+        { "billId": "SIM-MF-3003", "passedAt": "2026-11-20T08:00:00+07:00", "plaza": "ทับช้าง 1", "amount": 30, "status": "paid" }
+      ],
+      "payments": [ { "paymentId": "SIM-MF-PAY-9001", "billIds": ["SIM-MF-3003"], "paidAt": "2026-11-21T09:00:00+07:00", "amount": 30, "channel": "MFlowThai" } ] },
+    { "plate": "2ขค 5678", "items": [
+        { "billId": "SIM-MF-3101", "passedAt": "2026-12-09T20:00:00+07:00", "plaza": "ธัญบุรี 2", "amount": 25, "dueDate": "2026-12-16T20:00:00+07:00" }
+      ], "payments": [] }
+  ]
+}

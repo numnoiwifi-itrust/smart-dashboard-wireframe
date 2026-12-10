@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext is needed only for phone -> Box on the local network. Payloads are AES-GCM encrypted
+     end-to-end and the app refuses any non-private (public) address in code (BoxClient / pairing). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

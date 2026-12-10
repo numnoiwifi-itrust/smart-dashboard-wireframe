@@ -1,0 +1,13 @@
+{
+  "_note": "SYNTHETIC. Not real provider messages: no real notification template has been seen yet.",
+  "items": [
+    { "id": "ep-toll", "packageName": "th.co.exat.android.exatportal", "appName": "EXAT Portal", "channel": "app", "title": "Easy Pass", "text": "บัตร xxxx0001 ผ่านด่านสมมติ 1 ค่าผ่านทาง 50.00 บาท ยอดเงินคงเหลือ 1,184.50 บาท วันที่ 01/12/2026 08:00" },
+    { "id": "ep-topup", "packageName": "th.co.exat.android.exatportal", "appName": "EXAT Portal", "channel": "app", "title": "Easy Pass", "text": "เติมเงินบัตร ****0002 จำนวน 500.00 บาท คงเหลือ 800.00 บาท 02/12/2569 09:30" },
+    { "id": "ep-low", "packageName": "th.co.exat.android.exatportal", "appName": "EXAT Portal", "channel": "app", "title": "Easy Pass", "text": "ยอดเงินคงเหลือต่ำ บัตร xxxx0003 คงเหลือ 75.25 บาท 03/12/2026 10:00" },
+    { "id": "mf-outstanding", "appName": "MFlowThai", "channel": "app", "title": "M-Flow", "text": "ทะเบียน 1กข 1234 มียอดค้างชำระ 2 รายการ ยอดค้างชำระ 90.00 บาท กรุณาชำระภายในวันที่ 12/12/2569" },
+    { "id": "mf-single", "appName": "MFlowThai", "channel": "app", "title": "M-Flow", "text": "ทะเบียน 1กข 1234 ผ่านด่านทับช้าง 1 วันที่ 05/12/2026 07:10 ค่าผ่านทาง 45.00 บาท กรุณาชำระภายในวันที่ 12/12/2569" },
+    { "id": "otp", "appName": "EXAT Portal", "channel": "sms", "sender": "EXAT", "text": "รหัส OTP ของท่านคือ 123456 ห้ามบอกผู้อื่น" },
+    { "id": "phish", "channel": "sms", "sender": "MFLOW", "text": "M-Flow แจ้งค้างชำระ 300 บาท ชำระด่วนที่ https://mflow-pay.example.xyz" },
+    { "id": "unrelated", "appName": "LINE", "channel": "app", "title": "Friend", "text": "เย็นนี้กินข้าวที่ไหนดี" }
+  ]
+}

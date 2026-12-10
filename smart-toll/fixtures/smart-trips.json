@@ -1,0 +1,27 @@
+[
+  {
+    "tripId": "trip-001",
+    "startedAt": "2026-12-01T07:30:00+07:00",
+    "endedAt": "2026-12-01T09:00:00+07:00",
+    "plate": "1กข 1234",
+    "tollPlazasPassed": [
+      { "plazaName": "ทับช้าง 1", "passedAt": "2026-12-01T07:50:00+07:00" },
+      { "plazaName": "ด่านดินแดง", "passedAt": "2026-12-01T08:20:00+07:00" }
+    ]
+  },
+  {
+    "tripId": "trip-002",
+    "startedAt": "2026-12-06T17:00:00+07:00",
+    "endedAt": "2026-12-06T18:30:00+07:00",
+    "plate": "1กข 1234",
+    "tollPlazasPassed": [
+      { "plazaName": "ธัญบุรี 2", "passedAt": "2026-12-06T17:20:00+07:00" }
+    ]
+  },
+  {
+    "tripId": "trip-003",
+    "startedAt": "2026-12-06T07:40:00+07:00",
+    "endedAt": "2026-12-06T08:30:00+07:00",
+    "tollPlazasPassed": []
+  }
+]
