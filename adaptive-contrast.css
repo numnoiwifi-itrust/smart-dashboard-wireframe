@@ -1,0 +1,136 @@
+/* Rev.448 — adaptive paint and opaque popup surfaces. Geometry remains with the existing components. */
+#demoFrame {
+ --adaptive-surface: var(--dx325-bg,#edf2f6);
+ --adaptive-popup-surface: #f4f7fa;
+ --adaptive-popup-highlight: linear-gradient(145deg,#ffffff26,transparent 64%);
+ --adaptive-popup-text: #162334;
+}
+#demoFrame[data-appearance="dark"]:not(.dx442-inverted) {
+ --adaptive-surface: var(--dx325-bg,#101b29);
+ --adaptive-popup-surface: #172535;
+ --adaptive-popup-highlight: linear-gradient(145deg,#c1dbff16,transparent 64%);
+ --adaptive-popup-text: #f3f7ff;
+}
+#demoFrame[data-skin="sport"][data-appearance="light"] {--adaptive-popup-surface:#f3eaed}
+#demoFrame[data-skin="sport"][data-appearance="dark"]:not(.dx442-inverted) {--adaptive-popup-surface:#252330}
+#demoFrame[data-skin="liquid glass"] {--adaptive-popup-surface:var(--dx379-solid,#e5f3fc)}
+#demoFrame[data-skin="carbon"]:not([data-appearance="dark"]:not(.dx442-inverted)) {--adaptive-popup-surface:#eff1f4}
+#demoFrame[data-skin="cyber neon"]:not([data-appearance="dark"]:not(.dx442-inverted)) {--adaptive-popup-surface:#f0eafa}
+#demoFrame[data-skin="arctic white"]:not([data-appearance="dark"]:not(.dx442-inverted)) {--adaptive-popup-surface:#f0f7fc}
+#demoFrame[data-skin="luxury gold"] {
+ --adaptive-popup-surface:#211c17;
+ --adaptive-popup-highlight:linear-gradient(145deg,#cf9f5e1d,transparent 58%);
+ --adaptive-popup-text:#fff2da;
+}
+#demoFrame[data-skin="luxury"][data-appearance="light"] {
+ --adaptive-popup-surface:#e6f0f8;
+ --adaptive-popup-highlight:linear-gradient(148deg,#fffaf3ae,transparent 49%,#789ec325);
+}
+#demoFrame[data-skin="luxury"][data-appearance="dark"] {
+ --adaptive-popup-surface:#15273c;
+ --adaptive-popup-highlight:linear-gradient(148deg,#8eb9ef36,transparent 52%,#4271a31e);
+}
+#demoFrame#demoFrame#demoFrame#demoFrame :is(.ui-popup-inner,.ac-status-popup,.auto-notice,dialog[open],[role="dialog"][aria-modal="true"]):not(#autoChargeScreen),
+#demoFrame#demoFrame#demoFrame#demoFrame:is(.route-popup-shell) {
+ background-color:var(--adaptive-popup-surface)!important;
+ background-image:var(--adaptive-popup-highlight)!important;
+ opacity:1!important;
+ color:var(--adaptive-popup-text);
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame .ui-popup-layer>.dialog.ui-popup-inner>div {
+ background-color:transparent;
+}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+ #demoFrame>.ui-popup-layer:not(:has(>#chargeConfirmPopup)),
+ #demoFrame>.route-shade {
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+ }
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-ink] {
+ color:var(--adaptive-ink)!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-opaque-ink] {
+ opacity:1!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-pill]:not(svg *),
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg.line-icon[data-adaptive-pill] {
+ background-color:var(--adaptive-text-background)!important;
+ background-image:none!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg [data-adaptive-svg-label] {
+ fill:var(--adaptive-ink)!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg [data-adaptive-pill] {
+ stroke:var(--adaptive-text-background)!important;
+ stroke-width:3px;
+ stroke-linejoin:round;
+ paint-order:stroke fill;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-placeholder]::placeholder {
+ color:var(--adaptive-placeholder)!important;
+ opacity:1;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-before]::before {
+ color:var(--adaptive-before)!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-after]::after {
+ color:var(--adaptive-after)!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-edge] {
+ border-color:var(--adaptive-border-color)!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-chart-stroke] {
+ stroke:var(--adaptive-chart-line)!important;
+ stroke-opacity:1!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-chart-fill] {
+ fill:var(--adaptive-chart-fill)!important;
+ fill-opacity:1!important;
+}
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-plot] {
+ background-image:var(--adaptive-plot)!important;
+ background-color:var(--adaptive-plot-color)!important;
+}
+
+
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-chart-surface] {
+ background-color:var(--adaptive-chart-surface)!important;
+ background-image:none!important;
+}
+
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-chart-stop] {
+ stop-color:var(--adaptive-chart-stop)!important;
+ stop-opacity:1!important;
+}
+
+/* Keep the Crystal Glass Home readouts and period selector clear of panel fills. */
+#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame .home7 :is(
+ .hero-speed,.hero-speed svg,.vehicle-picker,.vehicle-outline,.mono-soc,.mono-soc svg,
+ .mono-soc>small,.mono-soc>strong,.dx413-period,.dx413-period>button
+),
+#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame .home7 :is(
+ .hero-speed,.vehicle-picker,.mono-soc,.dx413-period>button
+)[data-adaptive-pill] {
+ background-color:transparent!important;
+ background-image:none!important;
+}
+#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) .home7 :is(
+ .vehicle-combined,.dx413-period
+) [data-adaptive-pill]:not(svg *) {
+ background-color:transparent!important;
+ text-shadow:-1px -1px var(--adaptive-text-background),1px -1px var(--adaptive-text-background),
+  -1px 1px var(--adaptive-text-background),1px 1px var(--adaptive-text-background);
+}
+#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) .home7 svg[data-adaptive-chart-halo] {
+ filter:drop-shadow(-1px 0 0 var(--adaptive-chart-surface)) drop-shadow(1px 0 0 var(--adaptive-chart-surface))
+  drop-shadow(0 -1px 0 var(--adaptive-chart-surface)) drop-shadow(0 1px 0 var(--adaptive-chart-surface));
+}
+
+/* A rebuilt charge readout inherits contrast from its value when the unit is formatted. */
+#demoFrame#demoFrame#demoFrame#demoFrame .ac-status-popup .dx-system-unit {
+ color:inherit!important;
+ opacity:1!important;
+}
