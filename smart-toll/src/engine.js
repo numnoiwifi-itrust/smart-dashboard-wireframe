@@ -3,6 +3,7 @@
 
 import {
   DataSource, ErrorCode, OutstandingStatus, Provider, SyncMethod, SyncResult, TxType,
+  SOURCE_RANK, APPROX_TIME_SOURCES, NEAR_MATCH_WINDOW_MS,
   assertEnum, assertNonNegative, assertProvider, fail, fnv1a64, fromSatang, maskCardNumber,
   newId, normAmount, normalizeCardNumber, normalizePlate, normalizePlaza, periodKey, toIso, toSatang,
 } from './model.js';
@@ -25,7 +26,14 @@ import { toPwaExpense } from './integrations/pwa-compat.js';
  *  live: mock data refused. mock: everything is simulated and stored under a separate key. */
 export const DataMode = Object.freeze({ DEV: 'dev', LIVE: 'live', MOCK: 'mock' });
 
-export const ENGINE_VERSION = '0.3.0-phase3';
+/** Phase 4: "ด่านบางนา 3" ~ "บางนา 3 (ทางออก 2)" — providers name the same plaza differently per channel. */
+function plazaCompatible(a, b) {
+  const core = (x) => String(x).normalize('NFC').toLowerCase().replace(/\([^)]*\)/g, '').replace(/^\s*ด่าน(?:ฯ)?/, '').replace(/\s+/g, '');
+  const [x, y] = [core(a), core(b)];
+  return !!x && !!y && (x === y || x.includes(y) || y.includes(x));
+}
+
+export const ENGINE_VERSION = '0.4.0-phase4';
 export const API_VERSION = '1.0'; // getDashboard() default shape (Phase 1)
 export const API_VERSION_V2 = '2.0'; // getDashboard({ apiVersion: '2.0' })
 
@@ -57,7 +65,7 @@ export class TollEngine {
   /** Data-mode guard: mock data never enters a live store, real data never enters a mock store. */
   #guardSource(source) {
     if (this.dataMode === DataMode.LIVE && source === DataSource.MOCK) throw new ProviderError(ProviderErrorCode.MODE_VIOLATION, 'Mock data is not allowed in live mode');
-    if (this.dataMode === DataMode.MOCK && source === DataSource.API) throw new ProviderError(ProviderErrorCode.MODE_VIOLATION, 'Provider (live) data is not allowed in mock mode');
+    if (this.dataMode === DataMode.MOCK && [DataSource.API, DataSource.NOTIFICATION, DataSource.EMAIL].includes(source)) throw new ProviderError(ProviderErrorCode.MODE_VIOLATION, 'Provider (live) data is not allowed in mock mode');
   }
   emit(event, payload) {
     this.#emit(event, payload);
@@ -344,6 +352,7 @@ export class TollEngine {
       const other = cid && this.store.get('transactions', cid);
       if (other && (!other.providerTxId || !tx.providerTxId)) existingId = cid;
     }
+    if (!existingId) existingId = this.#nearMatch(tx);
     if (existingId) {
       const ex = this.store.get('transactions', existingId);
       let changed = false;
@@ -360,9 +369,16 @@ export class TollEngine {
           changed = true;
         }
       }
-      // statement data outranks manual/mock for the same pass
-      if (tx.source === DataSource.STATEMENT && ex.source !== DataSource.STATEMENT) {
-        ex.source = DataSource.STATEMENT;
+      // higher-ranked source (api > statement > email > notification > manual) wins provenance and exact time
+      if ((SOURCE_RANK[tx.source] ?? 0) > (SOURCE_RANK[ex.source] ?? 0)) {
+        ex.occurredAt = tx.occurredAt;
+        if (tx.plazaName) ex.plazaName = tx.plazaName;
+        ex.source = tx.source;
+        // re-key on the precise record so a later re-import hits the exact index
+        if (!ex.providerTxId || ex.providerTxId === tx.providerTxId) ex.dedupKey = tx.dedupKey;
+        ex.contentKey = tx.contentKey;
+        this.index.tx.set(ex.dedupKey, ex.id);
+        this.index.txContent.set(ex.contentKey, ex.id);
         changed = true;
       }
       if (changed) {
@@ -379,6 +395,22 @@ export class TollEngine {
     this.#settleMFlowByCard(rec);
     this.#emit('transaction:added', rec);
     return { status: 'inserted', transaction: rec };
+  }
+
+  /**
+   * Phase 4: same pass reported by an approximate-time source (notification / e-mail / manual) and a
+   * precise one: same provider, card or plate, type and amount, plaza equal or unknown, within 5 minutes.
+   */
+  #nearMatch(tx) {
+    const t = new Date(tx.occurredAt).getTime();
+    for (const ex of this.store.list('transactions', (x) => x.provider === tx.provider && x.type === tx.type && x.amountTHB === tx.amountTHB)) {
+      if (!APPROX_TIME_SOURCES.includes(ex.source) && !APPROX_TIME_SOURCES.includes(tx.source)) continue;
+      if (tx.cardId ? ex.cardId !== tx.cardId : ex.plate !== tx.plate) continue;
+      if (ex.providerTxId && tx.providerTxId && ex.providerTxId !== tx.providerTxId) continue;
+      if (ex.plazaName && tx.plazaName && !plazaCompatible(ex.plazaName, tx.plazaName)) continue;
+      if (Math.abs(new Date(ex.occurredAt).getTime() - t) <= NEAR_MATCH_WINDOW_MS) return ex.id;
+    }
+    return null;
   }
 
   listTransactions({ provider, accountId, cardId, plate, type, from, to, limit } = {}) {

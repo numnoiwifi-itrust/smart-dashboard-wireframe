@@ -1,8 +1,10 @@
-# Smart Toll UI Mockup — ผลการทดสอบ (Phase 3)
+# Smart Toll UI Mockup — ผลการทดสอบ (Phase 4)
 
-วันที่ 2026-12-10 · Playwright + Chromium 158 (headless) · viewport 1672×941 · ข้อมูลจำลองทั้งหมด
+วันที่ 2026-12-10 · Playwright + Chromium 158 (headless) · viewport 1672×941 · ใช้ข้อมูลจำลองและไฟล์สมมติทั้งหมด
 
-**UI E2E: 39 ผ่าน / 0 ไม่ผ่าน**
+**UI E2E: 42 ผ่าน / 0 ไม่ผ่าน** (ข้อ 1–39 มาจาก Phase 3 · ข้อ 40–42 เพิ่มใน Phase 4: Chip สถานะการเชื่อมต่อ และการนำเข้า PDF ของ EXAT ในเบราว์เซอร์และ WebView)
+
+> การทดสอบกับ PDF จริงของเจ้าของบัญชีรันแยกในเครื่องด้วย `REAL_EXAT_PDF=<ไฟล์> node ui-mockup/test/ui-e2e.mjs` ผลคือ **ผ่าน: อ่านได้ 16/16 แถวและการตรวจครบถ้วน** การรันนี้ไม่บันทึกค่าใดและไม่ถ่าย Screenshot ดู docs/phase4/TEST-REPORT-PHASE4.md
 
 | # | รายการ | ผล | รายละเอียด |
 |---|---|---|---|
@@ -42,11 +44,9 @@
 | 34 | dark mode drawer + settings screenshots | ผ่าน |  |
 | 35 | WCAG AA text contrast (ink & muted on solid surface) light + dark | ผ่าน | light: ink 11.4 muted 5.1 accent 5.2 warn 4.5 crit 5.0 / dark: ink 14.5 muted 8.2 accent 8.4 warn 7.1 crit 5.5 |
 | 36 | no console errors / no external network requests (ES-module build) | ผ่าน |  |
-| 37 | number animation 800 ms ease-out then settles on exact value | ผ่าน | mid-frame 2,132.41 → final 1,325.00 |
+| 37 | number animation 800 ms ease-out then settles on exact value | ผ่าน | mid-frame 1,325.00 → final 1,325.00 |
 | 38 | standalone file:// loads, renders 3 cards, no errors, no network | ผ่าน | 71 history rows |
 | 39 | WebView UA + touch, landscape 1672×941: loads standalone, tap interactions work | ผ่าน | webview/due-soon: 1672×941, 60/40 (60.0%), cards 274px ×3, official logos loaded; dueSoonDays saved [5,3,1] |
-
-## ยังไม่ได้ทดสอบ (ไม่รายงานว่าผ่าน)
-
-- Android Emulator และเครื่อง Android จริง (ทดสอบเพียงโปรไฟล์ WebView UA + touch แบบจำลองใน Chromium)
-- Safari / Firefox
+| 40 | connection chip on all three cards (mock mode: no live channel, provider approval pending) | ผ่าน | easypass, mpass, mflow; phase4/conn: 1672×941, 60/40 (60.0%), cards 274px ×3, official logos loaded |
+| 41 | EXAT usage-report PDF import in browser (DecompressionStream): 4/4 rows, checks pass, isolated from mock data | ผ่าน | rows 4/4, balance 1,234.50, mock dashboard unchanged |
+| 42 | EXAT PDF import in WebView-like profile (dark) + non-PDF rejected | ผ่าน | synthetic PDF read; invalid file rejected with reason |

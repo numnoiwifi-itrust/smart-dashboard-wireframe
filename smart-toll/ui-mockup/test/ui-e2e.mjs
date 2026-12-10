@@ -409,6 +409,71 @@ await check('WebView UA + touch, landscape 1672×941: loads standalone, tap inte
   return `${l}; dueSoonDays saved ${JSON.stringify(s)}`;
 });
 
+// ======================= 4) Phase 4: connection status + EXAT PDF import =======================
+console.log('\n[4] Phase 4 — connection status chips + EXAT E-Service PDF import (synthetic PDF)');
+const { buildSyntheticPdf } = await import(pathToFileURL(resolve(root, 'test', 'pdf-fixture.js')).href);
+const synthText = await readFile(resolve(root, 'fixtures', 'phase4', 'exat-usage-report.synthetic.txt'), 'utf8');
+const synthPdf = Buffer.from(buildSyntheticPdf([synthText.split('\n').filter((l) => l.trim()).join('\n')]));
+async function pdfImport(page, buffer, name) {
+  await page.click('#card-easypass [data-open]');
+  await page.click('#drawer [data-tab="import"]');
+  await page.setInputFiles('#exatPdfFile', { name, mimeType: 'application/pdf', buffer });
+  await page.waitForFunction(() => /รายการ|อ่านไฟล์ไม่ได้/.test(document.querySelector('#exatPdfResult')?.innerText ?? ''), null, { timeout: 5000 });
+  return page.locator('#exatPdfResult').innerText();
+}
+await check('connection chip on all three cards (mock mode: no live channel, provider approval pending)', async () => {
+  const { ctx, page } = await openPage(moduleUrl + '?scenario=all&theme=light', { reducedMotion: 'reduce' });
+  const chips = await page.$$eval('[data-conn]', (els) => els.map((e) => [e.dataset.conn, e.innerText, e.title]));
+  const l = await layoutChecks(page, 'phase4/conn');
+  await ctx.close();
+  assert(chips.length === 3, `chips ${chips.length}`);
+  assert(chips.every(([, t, title]) => /API รออนุมัติ/.test(t) && /รออนุมัติผู้ให้บริการ/.test(title)), JSON.stringify(chips));
+  return `${chips.map((c) => c[0]).join(', ')}; ${l}`;
+});
+await check('EXAT usage-report PDF import in browser (DecompressionStream): 4/4 rows, checks pass, isolated from mock data', async () => {
+  const { ctx, page, errors, external } = await openPage(moduleUrl + '?scenario=all&theme=light', { reducedMotion: 'reduce' });
+  await clearToasts(page);
+  const before = await page.evaluate(() => window.SmartTollMockup.engine.listTransactions({ provider: 'easypass' }).length);
+  const t = await pdfImport(page, synthPdf, 'exat-synthetic.pdf');
+  const after = await page.evaluate(() => window.SmartTollMockup.engine.listTransactions({ provider: 'easypass' }).length);
+  await page.screenshot({ path: resolve(shots, 'light-exat-pdf-import-synthetic.png') });
+  await ctx.close();
+  assert(/4 \/ 4/.test(t) && /ครบถ้วน/.test(t) && /1,234\.50/.test(t), t);
+  assert(before === after, 'real-data preview must not touch the mock dashboard');
+  assert(errors.length === 0, errors.join(' | '));
+  assert(external.length === 0, external.join(' | '));
+  return 'rows 4/4, balance 1,234.50, mock dashboard unchanged';
+});
+await check('EXAT PDF import in WebView-like profile (dark) + non-PDF rejected', async () => {
+  const { ctx, page, errors } = await openPage(standaloneUrl + '?scenario=all&theme=dark', {
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; DashX Head Unit Build/UP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.0.0 Safari/537.36',
+    hasTouch: true, isMobile: true, reducedMotion: 'reduce',
+  });
+  await clearToasts(page);
+  const ok = await pdfImport(page, synthPdf, 'exat-synthetic.pdf');
+  await page.screenshot({ path: resolve(shots, 'dark-webview-exat-pdf-import-synthetic.png') });
+  await page.setInputFiles('#exatPdfFile', { name: 'x.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') });
+  await page.waitForFunction(() => /อ่านไฟล์ไม่ได้/.test(document.querySelector('#exatPdfResult')?.innerText ?? ''), null, { timeout: 5000 });
+  const bad = await page.locator('#exatPdfResult').innerText();
+  await ctx.close();
+  assert(/4 \/ 4/.test(ok), ok);
+  assert(/not a PDF/.test(bad), bad);
+  assert(errors.length === 0, errors.join(' | '));
+  return 'synthetic PDF read; invalid file rejected with reason';
+});
+// Optional, LOCAL ONLY: REAL_EXAT_PDF=/path/to/real.pdf — prints a non-identifying summary, no screenshot, not saved.
+if (process.env.REAL_EXAT_PDF) {
+  await check('[LIVE DATA, local only] real EXAT PDF in Chromium', async () => {
+    const { ctx, page } = await openPage(moduleUrl + '?scenario=all&theme=light', { reducedMotion: 'reduce' });
+    await clearToasts(page);
+    const t = await pdfImport(page, await readFile(process.env.REAL_EXAT_PDF), 'real.pdf');
+    await ctx.close();
+    const m = /(\d+) \/ (\d+)/.exec(t);
+    assert(m && m[1] === m[2] && /ครบถ้วน/.test(t), 'real report not fully read');
+    return `rows ${m[1]}/${m[2]}, checks ครบถ้วน (values not printed)`;
+  });
+}
+
 await browser.close();
 server.close();
 const summary = { when: new Date().toISOString(), chromium: browser.version?.() ?? 'n/a', passed: results.filter((r) => r.ok).length, failed, results };

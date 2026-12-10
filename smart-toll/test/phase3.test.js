@@ -54,7 +54,7 @@ async function connectAll(engine, acc) {
 }
 
 // ---------------- provider adapters ----------------
-test('engine version is Phase 3', () => assert.equal(ENGINE_VERSION, '0.3.0-phase3'));
+test('engine version is Phase 4 (Phase 3 features retained)', () => assert.equal(ENGINE_VERSION, '0.4.0-phase4'));
 
 test('Provider classes: data types per provider', () => {
   const p = createPhase3Providers();
@@ -355,7 +355,7 @@ test('Integration contract v3: Smart Toll view, Home widget, Notification feed, 
 test('Bridge messages: round trip, version check, credentials and session handles refused', () => {
   const json = bridgeMessage('toll.home', { a: 1 }, { now: '2026-12-10T00:00:00Z' });
   const m = parseBridgeMessage(json);
-  assert.equal(m.version, '3.0');
+  assert.equal(m.version, CONTRACT_VERSION); // 3.1 since Phase 4 (minor, backward compatible)
   assert.throws(() => parseBridgeMessage(JSON.stringify({ ...m, version: '4.0' })), /Unsupported/);
   assert.throws(() => bridgeMessage('toll.pay', {}), /Unknown/);
   assert.throws(() => bridgeMessage('toll.status', { handle: 'sim-handle-1' }), /credentials/);

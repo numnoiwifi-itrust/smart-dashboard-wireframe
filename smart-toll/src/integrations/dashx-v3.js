@@ -13,9 +13,9 @@ import { toPwaExpense } from './pwa-compat.js';
 import { provenanceOf, dataStateOf } from '../phase3/sync-orchestrator.js';
 import { redact } from '../sync/errors.js';
 
-export const CONTRACT_VERSION = '3.0';
+export const CONTRACT_VERSION = '3.1'; // 3.1 (Phase 4): + buildConnectionStatus, toll.connection / toll.ingest (backward compatible)
 export const BRIDGE_SCHEMA = 'dashx.smarttoll';
-export const BRIDGE_TYPES = Object.freeze(['toll.snapshot', 'toll.home', 'toll.expenses', 'toll.trip-tolls', 'toll.notifications', 'toll.status']);
+export const BRIDGE_TYPES = Object.freeze(['toll.snapshot', 'toll.home', 'toll.expenses', 'toll.trip-tolls', 'toll.notifications', 'toll.status', 'toll.connection', 'toll.ingest']);
 const MAX_BRIDGE_BYTES = 512 * 1024;
 
 /** Full Smart Toll view: dashboard v2 + per-card provenance + data state + channel matrix. */
@@ -106,6 +106,34 @@ export function buildHomeWidget(engine, { now } = {}) {
   });
   const rank = { critical: 0, warning: 1, ok: 2 };
   return { contractVersion: CONTRACT_VERSION, generatedAt: n, monthSpendTHB: d.expenses.month.totalTHB, unreadNotifications: engine.getNotificationHistory({ unreadOnly: true, limit: 500 }).filter((x) => !x.trimmed).length, top: [...rows].sort((a, b) => rank[a.severity] - rank[b.severity])[0] ?? null, providers: rows };
+}
+
+/**
+ * Phase 4: per-provider connection + data status for the UI (chip, tooltip, "how to get real data").
+ * @param {import('../phase4/sync-engine.js').SmartTollSyncEngine} syncEngine
+ */
+export function buildConnectionStatus(syncEngine) {
+  return {
+    contractVersion: CONTRACT_VERSION,
+    generatedAt: syncEngine.engine.clock(),
+    providers: syncEngine.registry.providers().map((p) => {
+      const s = syncEngine.statusOf(p);
+      return {
+        provider: p,
+        dataStatus: s.status,
+        label: s.label,
+        stale: s.stale,
+        lastSyncAt: s.lastSyncAt,
+        ageMinutes: s.ageMinutes,
+        newestSource: s.newestSource,
+        isRealData: s.provenance?.isReal ?? false,
+        providerVerified: s.provenance?.providerVerified ?? false,
+        liveChannel: s.liveChannel,
+        ownerInputs: s.ownerInputs,
+        connectors: syncEngine.registry.describe(p).map((c) => ({ kind: c.kind, enabled: c.enabled, available: c.available, verdict: c.verdict, reason: c.reason ?? null })),
+      };
+    }),
+  };
 }
 
 /** Envelope for the PWA <-> Hybrid Android / smartphone JS bridge. JSON only, size capped, secrets refused. */

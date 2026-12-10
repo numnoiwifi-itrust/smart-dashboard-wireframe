@@ -17,9 +17,16 @@ export const DataSource = Object.freeze({
   MOCK: 'mock',
   TRIP_INFERRED: 'trip-inferred',
   API: 'api', // reserved for future partner APIs; not used in Phase 1
+  NOTIFICATION: 'notification', // Phase 4: parsed from an official app notification / SMS the owner shared
+  EMAIL: 'email', // Phase 4: parsed from a provider e-mail the owner forwarded / imported
 });
+/** Phase 4: when two sources describe the same pass, the higher rank wins (provenance + fields). */
+export const SOURCE_RANK = Object.freeze({ api: 6, statement: 5, email: 4, notification: 3, manual: 2, 'trip-inferred': 1, mock: 0 });
+/** Sources whose timestamps are approximate; same-pass matching tolerates a few minutes for them. */
+export const APPROX_TIME_SOURCES = Object.freeze(['notification', 'email', 'manual']);
+export const NEAR_MATCH_WINDOW_MS = 5 * 60e3;
 export const OutstandingStatus = Object.freeze({ UNPAID: 'unpaid', PAID: 'paid', OVERDUE: 'overdue', UNKNOWN: 'unknown' });
-export const SyncMethod = Object.freeze({ MANUAL: 'manual', STATEMENT: 'statement', MOCK: 'mock', API: 'api' });
+export const SyncMethod = Object.freeze({ MANUAL: 'manual', STATEMENT: 'statement', MOCK: 'mock', API: 'api', NOTIFICATION: 'notification', EMAIL: 'email' });
 export const SyncResult = Object.freeze({ OK: 'ok', PARTIAL: 'partial', ERROR: 'error' });
 
 export class TollError extends Error {

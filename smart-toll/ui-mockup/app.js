@@ -1,7 +1,7 @@
-// Smart Toll Interactive UI Mockup — binds ONLY to the Universal Toll Engine Phase 2 public API
+// Smart Toll Interactive UI Mockup — binds ONLY to the Universal Toll Engine public API (Phase 2–4)
 // (Integration Contract, API-CONTRACT.md v2.0). Engine runs in dataMode 'mock': no network,
 // no real accounts, no payments, no top-ups. Every number on screen is simulated.
-import { TollEngine, MemoryStorage, ENGINE_VERSION, CONTRACT_VERSION, buildHomeWidget } from '../src/index.js';
+import { TollEngine, MemoryStorage, ENGINE_VERSION, CONTRACT_VERSION, buildHomeWidget, createUniversalRegistry, createPhase3Providers, SmartTollSyncEngine, UniversalConnectorKind, feasibilityOf, Verdict } from '../src/index.js';
 import { SCENARIOS, SIM_NOW, DEFAULT_NOTIFICATION_SETTINGS, buildScenario, SAMPLE_STATEMENT_CSV } from './scenarios.js';
 import { logoHtml } from './logos.js';
 
@@ -52,6 +52,10 @@ let simNow = SIM_NOW;
 const clock = () => new Date(simNow).toISOString();
 clock.set = (iso) => { simNow = iso; };
 const engine = new TollEngine({ clock, dataMode: 'mock', storage: new MemoryStorage() });
+// Phase 4: connection status per provider (connector registry + sync engine, same contract as production)
+const registry = createUniversalRegistry({ engine, phase3Providers: createPhase3Providers() });
+const syncEngine = new SmartTollSyncEngine({ engine, registry });
+const DSTATUS = { live: ['ok', 'ข้อมูลล่าสุด'], cached: ['warn', 'ข้อมูลที่บันทึกไว้'], imported: ['info', 'นำเข้าแล้ว'], manual: ['info', 'กรอกเอง'], mock: ['mock', 'จำลอง'], unavailable: ['info', 'ยังไม่มีข้อมูล'] };
 
 const ui = {
   scenario: ls.get('scenario', 'all'),
@@ -153,6 +157,15 @@ const prov = (p) => ui.dash.providers.find((x) => x.provider === p);
 const monthSpend = (p) => ui.dash.expenses.month.byProvider?.[p] ?? 0;
 const outItems = () => ui.dash.outstanding.items.filter((o) => o.provider === 'mflow');
 
+/** Phase 4: data status + live-channel availability chip (tooltip explains the channel). */
+function connChip(p) {
+  const s = syncEngine.statusOf(p);
+  const api = feasibilityOf(p, UniversalConnectorKind.OFFICIAL_API).verdict;
+  const live = s.liveChannel ? 'เชื่อมต่อช่องทางทางการ' : api === Verdict.REQUIRES_PROVIDER_APPROVAL ? 'ช่องทางจริงรออนุมัติผู้ให้บริการ' : 'ยังไม่มีช่องทางจริง';
+  const inputs = s.ownerInputs.length ? `รับข้อมูลได้จาก: ${s.ownerInputs.join(', ')}` : 'mock mode: ปิดการนำเข้าข้อมูลจริง';
+  return `<span class="chip conn ${s.liveChannel ? 'ok' : 'info'}" data-conn="${p}" title="${esc(`${live} · ${inputs} · ซิงก์ล่าสุด ${fdt(s.lastSyncAt)}`)}">${s.liveChannel ? '● ' : '○ '}${esc(s.liveChannel ? 'Live' : 'API รออนุมัติ')}</span>`;
+}
+
 function statusChips(pv) {
   const st = pv.accounts[0]?.status;
   if (!st) return '<span class="chip info">ยังไม่มีบัญชี</span>';
@@ -193,7 +206,7 @@ function renderProviderCard(p) {
     const alert = lowCount ? `<span class="chip warn">ยอดเงินต่ำ ${lowCount} บัตร</span>` : '';
     el.innerHTML = `${logo}
       <div class="pbody">
-        <div class="phead"><h2>${esc(pv.displayName)}</h2>${statusChips(pv)}${alert}${off ? '<span class="chip info">ปิดแจ้งเตือน</span>' : ''}</div>
+        <div class="phead"><h2>${esc(pv.displayName)}</h2>${statusChips(pv)}${connChip(p)}${alert}${off ? '<span class="chip info">ปิดแจ้งเตือน</span>' : ''}</div>
         <div class="kpis">
           <div class="kpi ${lowCount ? 'warn' : ''}"><div class="k">ยอดเงินคงเหลือรวม</div><div class="v num"><span data-anim="${pv.totalBalanceTHB ?? 0}" data-key="${p}-bal">${thb(pv.totalBalanceTHB)}</span><small>บาท</small></div></div>
           <div class="kpi"><div class="k">ค่าผ่านทางเดือนนี้</div><div class="v small num"><span data-anim="${monthSpend(p)}" data-key="${p}-month">${thb(monthSpend(p))}</span><small>บาท</small></div></div>
@@ -217,7 +230,7 @@ function renderProviderCard(p) {
     ].join('');
     el.innerHTML = `${logo}
       <div class="pbody">
-        <div class="phead"><h2>${esc(pv.displayName)}</h2>${statusChips(pv)}${chips}${off ? '<span class="chip info">ปิดแจ้งเตือน</span>' : ''}</div>
+        <div class="phead"><h2>${esc(pv.displayName)}</h2>${statusChips(pv)}${connChip(p)}${chips}${off ? '<span class="chip info">ปิดแจ้งเตือน</span>' : ''}</div>
         <div class="kpis">
           <div class="kpi ${overdue ? 'crit' : items.length ? 'warn' : ''}"><div class="k">ยอดค้างชำระ</div><div class="v num"><span data-anim="${total}" data-key="mf-out">${thb(total)}</span><small>บาท</small></div></div>
           <div class="kpi ${nd ? nd.sev : ''}"><div class="k">ครบกำหนดถัดไป</div><div class="v small">${nd ? esc(nd.text) : '—'}</div></div>
@@ -373,7 +386,40 @@ function tabImport(p) {
       <label class="btn">เลือกไฟล์ CSV<input type="file" accept=".csv,text/csv,text/plain" id="stmtFile" hidden></label>
       ${p === 'easypass' ? '<button type="button" class="btn primary" id="sampleStmtBtn">ใช้ไฟล์ตัวอย่าง (จำลอง 3 รายการ)</button>' : ''}
     </div>
-    <div id="importResult"></div></div>`;
+    <div id="importResult"></div></div>
+    ${p === 'easypass' ? `<div class="box" style="margin-top:12px"><h4>ทดลองนำเข้า PDF จริง: รายงานข้อมูลการใช้บัตร (EXAT E-Service)</h4>
+    <p class="note">อ่าน PDF ในเครื่องนี้ด้วย Engine (ไม่มีการอัปโหลด) และแสดงผลแยกจากข้อมูลจำลองด้านบน · ข้อมูลส่วนบุคคล (ชื่อ เลขประจำตัว ที่อยู่) ถูกตัดทิ้งตั้งแต่ขั้นอ่าน</p>
+    <label class="btn">เลือกไฟล์ PDF<input type="file" accept="application/pdf,.pdf" id="exatPdfFile" hidden></label>
+    <div id="exatPdfResult" style="margin-top:10px"></div></div>` : ''}`;
+}
+
+/** Real-data preview: separate dev-mode engine, never mixed with the mock dashboard. */
+async function previewExatPdf(file) {
+  const out = $('#exatPdfResult');
+  out.innerHTML = '<span class="muted">กำลังอ่าน…</span>';
+  try {
+    const real = new TollEngine({ dataMode: 'dev', storage: new MemoryStorage() });
+    await real.load();
+    const acc = await real.addAccount({ provider: 'easypass', label: 'EXAT (ตัวอย่างนำเข้า)' });
+    const reg = createUniversalRegistry({ engine: real });
+    const r = await reg.get('easypass', UniversalConnectorKind.STATEMENT).importExatUsageReport({ accountId: acc.accountId, pdf: new Uint8Array(await file.arrayBuffer()) });
+    if (!r.ok) { out.innerHTML = `<div class="err">อ่านไฟล์ไม่ได้: ${esc(r.reason)}</div>`; return; }
+    const card = real.listAccounts({ provider: 'easypass' })[0].cards[0];
+    const bal = real.getBalance(card.cardId)?.amountTHB;
+    const txs = real.listTransactions({ provider: 'easypass' });
+    const okAll = Object.values(r.checks).every((v) => v !== false);
+    out.innerHTML = `<div class="kv"><span class="k">สถานะข้อมูล</span><span><span class="chip info">นำเข้าจากไฟล์ PDF ของเจ้าของบัญชี</span></span>
+      <span class="k">บัตร</span><span>${esc(card.label)} · ${esc(card.maskedNumber)}</span>
+      <span class="k">ยอดคงเหลือ</span><span class="num">${thb(bal)} บาท</span>
+      <span class="k">ช่วงวัน</span><span>${esc(fd(r.period.from))} – ${esc(fd(r.period.to))}</span>
+      <span class="k">รายการ</span><span>${r.rows} / ${r.declaredCount ?? '—'} ตามท้ายรายงาน · เพิ่มใหม่ ${r.inserted}</span>
+      <span class="k">ค่าผ่านทางรวม</span><span class="num">${thb(txs.reduce((s, t) => s + t.amountTHB, 0))} บาท</span>
+      <span class="k">ตรวจสอบ</span><span>${okAll ? '<span class="chip ok">ครบถ้วน</span>' : `<span class="chip warn">${esc(r.warnings.join(' · '))}</span>`}</span></div>
+      <table style="margin-top:8px"><tbody>${txs.slice(0, 6).map((t) => `<tr><td>${esc(fdt(t.occurredAt))}</td><td>${esc(t.plazaName)}</td><td class="r num">${thb(t.amountTHB)}</td></tr>`).join('')}</tbody></table>
+      ${txs.length > 6 ? `<div class="muted">+${txs.length - 6} รายการ</div>` : ''}`;
+  } catch (e) {
+    out.innerHTML = `<div class="err">${esc(e.message)}</div>`;
+  }
 }
 async function runImport(p, content, fileName) {
   const acc = prov(p).accounts[0];
@@ -510,6 +556,12 @@ document.addEventListener('click', async (ev) => {
   }
 });
 document.addEventListener('change', async (ev) => {
+  if (ev.target.id === 'exatPdfFile' && ev.target.files?.[0]) {
+    const file = ev.target.files[0];
+    if (file.size > 10 * 1024 * 1024) { $('#exatPdfResult').innerHTML = '<div class="err">ไฟล์ใหญ่เกิน 10 MB</div>'; return; }
+    await previewExatPdf(file);
+    return;
+  }
   if (ev.target.id === 'stmtFile' && ev.target.files?.[0]) {
     const file = ev.target.files[0];
     if (file.size > 2 * 1024 * 1024) { $('#importResult').innerHTML = '<div class="err">ไฟล์ใหญ่เกิน 2 MB</div>'; return; }
@@ -536,4 +588,4 @@ if (params.get('scenario')) ui.scenario = params.get('scenario');
 applyTheme();
 const ready = loadScenario(ui.scenario).then(() => { document.documentElement.dataset.ready = '1'; });
 // Test/automation hook (Playwright, Android WebView evaluateJavascript). Mock engine only.
-window.SmartTollMockup = { ready, engine, loadScenario, toggleDevPanel, setTheme: (t) => { ui.theme = t; applyTheme(); }, openDrawer, openSettings, closeDrawer, closeSettings, getDashboard: () => engine.getDashboard({ apiVersion: '2.0' }) };
+window.SmartTollMockup = { ready, engine, syncEngine, loadScenario, toggleDevPanel, previewExatPdf, setTheme: (t) => { ui.theme = t; applyTheme(); }, openDrawer, openSettings, closeDrawer, closeSettings, getDashboard: () => engine.getDashboard({ apiVersion: '2.0' }) };

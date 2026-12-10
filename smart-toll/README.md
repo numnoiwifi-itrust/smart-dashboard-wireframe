@@ -1,4 +1,6 @@
-# Dash X Universal Toll Engine — Phase 3
+# Dash X Universal Toll Engine — Phase 4
+
+> **Phase 4 (10 ธ.ค. 2569):** Universal Toll Data Connector (8 connectors + fallback), อ่าน PDF "รายงานข้อมูลการใช้บัตร" ของ EXAT E-Service ในเครื่อง (ทดสอบกับข้อมูลจริงแล้ว), Notification/Email parser, Smartphone Companion, Sync Engine (live/cached/imported/manual/mock/unavailable), Contract 3.1 และ [Integration Starter Kit](starter-kit/README.md) · เอกสาร [`docs/phase4/`](docs/phase4/README.md)
 
 Task: Universal Toll Engine Phase 3 — Live Data Integration R&D · Team 2 (Claude) · Engine 0.3.0-phase3 · Integration Contract v3.0
 

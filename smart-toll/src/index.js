@@ -29,5 +29,19 @@ export { EasyPassProvider, MPassProvider, MFlowProvider, createPhase3Providers, 
 export { SyncOrchestrator, DataState, dataStateOf, provenanceOf } from './phase3/sync-orchestrator.js';
 export {
   CONTRACT_VERSION, BRIDGE_SCHEMA, BRIDGE_TYPES, PLATFORM_PROFILES, buildSmartTollView, buildSmartExpenses, buildSmartTripTolls,
-  buildNotificationFeed, buildHomeWidget, bridgeMessage, parseBridgeMessage,
+  buildNotificationFeed, buildHomeWidget, bridgeMessage, parseBridgeMessage, buildConnectionStatus,
 } from './integrations/dashx-v3.js';
+// ---- Phase 4: Universal Toll Data Connector ----
+export { ConnectorKind as UniversalConnectorKind, FALLBACK_ORDER, Verdict, DataStatus, DATA_STATUS_LABEL_TH, FEASIBILITY, MFLOW_PLAZAS_OFFICIAL, REAL_DATA_EVIDENCE, feasibilityOf } from './phase4/status.js';
+export {
+  OfficialAPIConnector, AuthorizedWebConnector, AndroidAppConnector, StatementConnector, NotificationConnector,
+  EmailConnector, ManualConnector, MockConnector4, UniversalConnectorRegistry, createUniversalRegistry, assertReadOnlyBridge,
+} from './phase4/connectors.js';
+export { Ingestor } from './phase4/ingest.js';
+export { SmartTollSyncEngine } from './phase4/sync-engine.js';
+export { createPairingOffer, CompanionSender, CompanionReceiver, COMPANION_VERSION } from './phase4/companion.js';
+export { parseNotification, NoticeKind, KNOWN_SOURCES } from './phase4/parsers/notification-parser.js';
+export { parseProviderEmail, readMail, PROVIDER_MAIL_DOMAINS } from './phase4/parsers/email-parser.js';
+export { parseExatCardList, EXAT_CARD_LIST_PROFILE } from './phase4/parsers/exat-card-list.js';
+export { parseExatUsageReport, EXAT_USAGE_PROFILE, EXAT_TYPE_MAP } from './phase4/parsers/exat-usage-report.js';
+export { extractPdfText } from './phase4/parsers/pdf-text.js';

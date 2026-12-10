@@ -128,7 +128,7 @@ export function dataStateOf(engine, st) {
   if (!st.freshness.syncedAt) return DataState.NO_DATA;
   if (st.lastError?.transient && st.consecutiveFailures > 0) return DataState.OFFLINE_CACHE;
   if (st.freshness.level === 'stale') return DataState.STALE;
-  if (['statement', 'manual'].includes(st.freshness.method)) return DataState.USER_PROVIDED;
+  if (['statement', 'manual', 'notification', 'email'].includes(st.freshness.method)) return DataState.USER_PROVIDED;
   return DataState.LIVE;
 }
 
@@ -140,6 +140,8 @@ export function provenanceOf(record) {
     [DataSource.STATEMENT]: { label: 'นำเข้าจาก Statement ทางการ', isReal: true, providerVerified: false },
     [DataSource.MANUAL]: { label: 'ผู้ใช้กรอกเอง', isReal: true, providerVerified: false },
     [DataSource.MOCK]: { label: 'ข้อมูลจำลอง — ไม่ใช่ข้อมูลจริง', isReal: false, providerVerified: false },
+    [DataSource.NOTIFICATION]: { label: 'จากการแจ้งเตือนของแอป/SMS ทางการ — รอยืนยันกับ Statement', isReal: true, providerVerified: false },
+    [DataSource.EMAIL]: { label: 'จากอีเมลของผู้ให้บริการ — รอยืนยันกับ Statement', isReal: true, providerVerified: false },
     [DataSource.TRIP_INFERRED]: { label: 'คาดการณ์จาก Smart Trip — รอตรวจสอบ', isReal: false, providerVerified: false },
   };
   return { source: src ?? 'unknown', ...(map[src] ?? { label: 'ไม่ทราบที่มา', isReal: false, providerVerified: false }) };
