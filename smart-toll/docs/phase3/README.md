@@ -16,6 +16,7 @@
 | 10 | Security & Privacy Report | [SECURITY-PRIVACY-PHASE3.md](SECURITY-PRIVACY-PHASE3.md) |
 | 11 | Known Issues & Limitations | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) |
 | 12 | รายการไฟล์ที่เพิ่ม/แก้ไข | [CHANGED-FILES.md](CHANGED-FILES.md) |
+| + | Integration Handover สำหรับทีม 1 | [INTEGRATION-HANDOVER-TEAM1.md](INTEGRATION-HANDOVER-TEAM1.md) |
 
 ## Final Status (สรุป)
 
