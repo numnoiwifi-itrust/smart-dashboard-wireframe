@@ -5325,6 +5325,52 @@ body.car-fullscreen-lock{overflow:hidden}
 .dx439-toll .actions{flex-wrap:wrap}
 </style>
 <style id="dx389-home-tpms">
+
+/* Thin crystal surfaces use the saved Luxury identifier. No layout values are changed. */
+.shell #demoFrame[data-skin="luxury"][data-appearance="light"]{
+ --crystal-ink:#102237;--crystal-muted:#30485f;--crystal-edge:#fbfdffd2;--crystal-base:#e1ecf7;
+ --crystal-surface:linear-gradient(148deg,#fcfeff94,#edf6ff52 47%,#cbdff355);
+ --crystal-shadow:inset 0 1px 0 #ffffffae,0 2px 5px #29445c15;
+ --crystal-fallback:#e4edf7;--crystal-selected:#2975b631;--crystal-field:#f6fbff70;
+ --crystal-scene:radial-gradient(ellipse at 17% 8%,#f8fcff 0%,transparent 52%),linear-gradient(128deg,transparent 33%,#ffffffa6 38%,#e6f4ff26 42%,transparent 57%),linear-gradient(151deg,#dde9f5,#a9c1db 61%,#e6f0f9);
+ background:var(--crystal-scene)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance="dark"]{
+ filter:none!important;
+ --crystal-ink:#f5f9ff;--crystal-muted:#c4d5e8;--crystal-edge:#c3dbf15c;--crystal-base:#101c2d;
+ --crystal-surface:linear-gradient(148deg,#90b4da34,#243d5b62 45%,#0b162990);
+ --crystal-shadow:inset 0 1px 0 #d7e9ff45,0 2px 5px #03091535;
+ --crystal-fallback:#182b42;--crystal-selected:#438dd344;--crystal-field:#243f5b88;
+ --crystal-scene:radial-gradient(ellipse at 25% 12%,#152941,transparent 50%),linear-gradient(132deg,transparent 33%,#477ab857 40%,#19447430 45%,transparent 57%),linear-gradient(154deg,#060d18,#101f34 63%,#070f1d);
+ background:var(--crystal-scene)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance]>.body .main{background-color:transparent!important}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(#top,#nav,#side,#tabs,.ui-popup-inner,.ac-status-popup,.auto-notice,.route-popup-shell){
+ background:var(--crystal-surface)!important;border-color:var(--crystal-edge)!important;box-shadow:var(--crystal-shadow)!important;color:var(--crystal-ink)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(.card,.wf-panel,.demo-section,.bh-tile,.expense-chart-widget,.dx442-toll-card):not(button){
+ background:var(--crystal-surface)!important;border-color:var(--crystal-edge)!important;box-shadow:inset 0 1px 0 var(--crystal-edge)!important;backdrop-filter:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(#content,#side,#top,#nav,#tabs,.ui-popup-inner) :is(button,input,select,textarea):not(.split-handle):not(.dx440-switch){
+ background:var(--crystal-surface)!important;border-color:var(--crystal-edge)!important;box-shadow:var(--crystal-shadow)!important;color:var(--crystal-ink)!important;backdrop-filter:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(#content,#side,#top,#nav,#tabs,.ui-popup-inner) :is(input,select,textarea):not(.dx440-switch){background:var(--crystal-field)!important}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(#content,#side,#top,#nav,#tabs,.ui-popup-inner) button:is(.on,.chosen,[aria-pressed="true"],[aria-expanded="true"]){
+ background:linear-gradient(142deg,var(--crystal-edge),transparent 38%),var(--crystal-selected)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(#content,#side,#top,#nav,#tabs,.ui-popup-inner) button:not(:disabled):active{translate:0 2px;box-shadow:inset 0 2px 4px #101c3740!important}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(#top,#nav,.ui-popup-inner,.ac-status-popup,.auto-notice){backdrop-filter:blur(6px) saturate(1.08)}
+.shell #demoFrame[data-skin="luxury"][data-appearance] [data-toll-dashboard]{--dx442-toll-panel:var(--crystal-surface);--dx442-edge:var(--crystal-edge);--dx442-text:var(--crystal-ink)}
+.shell #demoFrame[data-skin="luxury"][data-appearance] .dx442-toll-layout .dx442-toll-card{backdrop-filter:none!important}
+@supports not (backdrop-filter:blur(1px)){
+ .shell #demoFrame[data-skin="luxury"][data-appearance] :is(#top,#nav,.ui-popup-inner,.ac-status-popup,.auto-notice){background:var(--crystal-fallback)!important}
+}
+@media(prefers-reduced-motion:reduce){.shell #demoFrame[data-skin="luxury"] button{transition:none!important}}
+
+.shell #demoFrame[data-skin="luxury"][data-appearance]>.body:not(.route-snapshot) .main{background:var(--crystal-scene)!important}
+.shell #demoFrame[data-skin="luxury"][data-appearance]>.body:not(.route-snapshot) .main::before{opacity:0!important}
+.shell #demoFrame[data-skin="luxury"][data-appearance] > :is(#top.top,#nav.nav){background:var(--crystal-surface)!important}
+.shell #demoFrame[data-skin="luxury"][data-appearance="dark"]>#top.top{background:linear-gradient(125deg,#0a1524ce,#142b45c9)!important}
 /* Rev.389 — only Home TPMS: approved top-view car, larger live text, same navigation. */
 #demoFrame .home7 .vehicle-combined>.hero-tpms{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;min-width:0;align-items:center;text-align:center;font-size:calc(11px * var(--dashboard-text-scale,1));font-variant-numeric:tabular-nums}
 #demoFrame .home7 .hero-tpms>.dx389-tpms-car{grid-area:1/2/3/3;width:100%;height:auto;max-height:50px;object-fit:contain;display:block;align-self:center;justify-self:center;filter:none!important}
@@ -7385,7 +7431,7 @@ const dashboardPresets={
  'Minimal':{label:'Standard Minimal',theme:'Dark',color:'Blue',wallpaper:'none',base:'#181818',end:'#181818',accent:'#398fe1',glow:'#181818',pre:'#f3f3f3',edge:'#d0d0d0',card:'#ffffff'},
  'Sport':{label:'Sport',theme:'Dark',color:'Red',wallpaper:'preset-sport',base:'#100b0e',end:'#330d16',accent:'#ff475b',glow:'#7d1028',pre:'#f7e8e9',edge:'#c78c94',card:'#f7edef'},
  'Liquid Glass':{label:'Ice Blue',theme:'Dark',color:'Cyan',wallpaper:'preset-glass',base:'#0a2037',end:'#295782',accent:'#86dfff',glow:'#357aac',pre:'#dcecf7',edge:'#8eb9d6',card:'#e7f3fc'},
- 'Luxury':{label:'Liquid Glass — Crystal Glass',theme:'Dark',color:'Silver',wallpaper:'preset-luxury',base:'#1a2c43',end:'#405b72',accent:'#c5e7ff',glow:'#678fb0',pre:'#e0edf7',edge:'#9bb8cf',card:'#e5f1fa'},
+ 'Luxury':{label:'Crystal Glass',theme:'Dark',color:'Silver',wallpaper:'preset-luxury',base:'#1a2c43',end:'#405b72',accent:'#c5e7ff',glow:'#678fb0',pre:'#e0edf7',edge:'#9bb8cf',card:'#e5f1fa'},
  'Carbon':{label:'Carbon',theme:'Dark',color:'Silver',wallpaper:'preset-carbon',base:'#0d0f12',end:'#262b33',accent:'#c8d2e1',glow:'#454b56',pre:'#e6e8eb',edge:'#a0a6ae',card:'#f0f1f3'},
  'Luxury Gold':{label:'Luxury Gold',theme:'Dark',color:'Monochrome',wallpaper:'luxurygold',base:'#15110c',end:'#59452b',accent:'#e8c68c',glow:'#a17a44'},
  'Cyber Neon':{label:'Cyber Neon',theme:'Dark',color:'Purple',wallpaper:'preset-cyber',base:'#07091c',end:'#261345',accent:'#c965ff',glow:'#1465a8',pre:'#eee8f8',edge:'#ac91cd',card:'#f0eafa'},
