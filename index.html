@@ -5371,6 +5371,160 @@ body.car-fullscreen-lock{overflow:hidden}
 .shell #demoFrame[data-skin="luxury"][data-appearance]>.body:not(.route-snapshot) .main::before{opacity:0!important}
 .shell #demoFrame[data-skin="luxury"][data-appearance] > :is(#top.top,#nav.nav){background:var(--crystal-surface)!important}
 .shell #demoFrame[data-skin="luxury"][data-appearance="dark"]>#top.top{background:linear-gradient(125deg,#0a1524ce,#142b45c9)!important}
+/* Crystal Glass: paint surfaces separately from their controls and data. */
+.shell #demoFrame[data-skin="luxury"][data-appearance]{
+ --crystal-nav-accent:#084f81;
+ --crystal-chart-grid:#8fa9bd;
+ --crystal-chart-track:color-mix(in srgb,var(--crystal-ink) 16%,transparent);
+ --crystal-chart-surface:var(--crystal-surface),var(--crystal-base);
+ --crystal-card-edge:color-mix(in srgb,var(--crystal-edge) 60%,transparent);
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance="dark"]{
+ --crystal-nav-accent:#a8d9ff;
+ --crystal-chart-grid:#4b6380;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ #top :is(#weatherTopButton,#airTopButton,.environment-strip),
+ .home7 :is(.vehicle-combined,.vehicle-picker,.vehicle-outline,.hero-update,.mono-soc),
+ #nav .mono-nav,
+ #tabs,
+ #tabs>button
+){
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ .home7 :is(.vehicle-combined,.vehicle-picker,.hero-update,.mono-soc),
+ #top :is(#weatherTopButton,#airTopButton),
+ #nav
+)::before,
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ .home7 :is(.vehicle-combined,.vehicle-picker,.hero-update,.mono-soc),
+ #top :is(#weatherTopButton,#airTopButton)
+)::after{
+ content:none;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance]>#nav.nav{
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+.shell:not(.admin) #demoFrame[data-skin="luxury"][data-appearance] :is(#nav .mono-nav,#tabs>button){
+ color:var(--crystal-ink)!important;
+}
+.shell:not(.admin) #demoFrame[data-skin="luxury"][data-appearance] :is(#nav .mono-nav,#tabs>button):is(.on,:hover,:active){
+ color:var(--crystal-nav-accent)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #nav .mono-nav :is(.nav-label,.line-icon){
+ color:inherit!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ #nav .mono-nav,#tabs>button,#weatherTopButton,#airTopButton,.home7 .vehicle-picker
+):focus-visible{
+ outline:2px solid var(--crystal-nav-accent)!important;
+ outline-offset:-2px;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #tabs>button.on{
+ text-decoration:underline;
+ text-underline-offset:.35em;
+ text-decoration-thickness:2px;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #nav .mono-nav.on::after{
+ background:currentColor;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] .home7 .vehicle-combined>.mono-soc>strong{
+ color:var(--crystal-ink)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] .home7 .vehicle-combined>.dx439-showroom{
+ background:
+  radial-gradient(ellipse at 23% 28%,var(--dx442-stage-light),transparent 51%),
+  radial-gradient(ellipse at 58% 18%,var(--dx442-stage-fill),transparent 47%),
+  radial-gradient(ellipse at 33% 76%,var(--dx442-stage-floor),transparent 49%)!important;
+ opacity:.64;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #top .brand-logo-image{
+ mix-blend-mode:normal;
+ filter:none;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance="light"] #top .hyptec-symbol .brand-logo-image{
+ filter:brightness(0);
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance="dark"] #top .brand-logo-image{
+ filter:drop-shadow(0 0 1px var(--crystal-ink));
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance="dark"] #top .hyptec-symbol .brand-logo-image{
+ filter:brightness(0) invert(1);
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #top .brand-logo-fallback{
+ color:var(--crystal-ink)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #top .hyptec-symbol .brand-logo-fallback{
+ font-size:clamp(5px,.55cqw,8px);
+}
+/* Keep the panel edge quiet and avoid a second raised surface inside it. */
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(.demo-section,.wf-panel,.card,.bh-tile,.expense-chart-widget):not(button,[onclick],[data-toll-dashboard] *){
+ border-color:var(--crystal-card-edge)!important;
+ box-shadow:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ .demo-section :is(.card,.bh-kpi),.bh-tile .bh-kpi,.ui-popup-inner :is(.card,.demo-section),
+ .charge-compare-left,.ac-metric,.ui-popup-inner .env-detail-card
+):not(button,[onclick],[data-toll-dashboard] *){
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ #chargeCompareCanvas .charge-compare-right,.expense-chart-widget,.dz285-chart-card,
+ .bh-full-chart,.auto-charge-screen,.ac-left,.ac-right
+){
+ background:var(--crystal-surface)!important;
+ border-color:var(--crystal-card-edge)!important;
+ color:var(--crystal-ink)!important;
+ box-shadow:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(.auto-charge-screen,#chargeCompareCanvas .charge-compare-hole){
+ background:var(--crystal-chart-surface)!important;
+ color:var(--crystal-ink)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] #chargeCompareCanvas :is(
+ .charge-compare-donut,.charge-compare-hole,.charge-compare-track span,.charge-compare-line i
+){
+ filter:none!important;
+ box-shadow:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(.charge-compare-track,.expense-column-track,.bh-bar-track,.bh-range,.ev-compare-bar,.demo-bar-track){
+ background:var(--crystal-chart-track)!important;
+ border-color:var(--crystal-card-edge)!important;
+ box-shadow:none!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ .charge-compare-hole>strong,.charge-compare-line>:is(strong,b),
+ .expense-pie-row b,.expense-column-fill span,.ev-compare-bar-head strong,.ac-metric b
+){
+ color:var(--crystal-ink)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ #chargeCompareCanvas .charge-compare-hole small,#chargeCompareCanvas .charge-compare-legend-row>small,
+ .charge-compare-right>small,.charge-compare-line>small,.expense-axis,.expense-column-label,.expense-pie-legend,
+ .bh-chart-note,.bh-range-labels,.bh-gauge-label,.ev-compare-note,.ac-metric span
+){
+ color:var(--crystal-muted)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(
+ .bh-line,.bh-gauge svg,.ac-ring,.ac-chart svg,.dz285-chart svg,.dz280-chart svg,.dx370-route-chart
+) text{
+ fill:var(--crystal-ink)!important;
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] :is(.bh-line,.ac-chart svg) line{
+ stroke:var(--crystal-chart-grid);
+}
+.shell #demoFrame[data-skin="luxury"][data-appearance] .dx370-route-chart>rect{
+ fill:var(--crystal-base);
+}
+
 /* Rev.389 — only Home TPMS: approved top-view car, larger live text, same navigation. */
 #demoFrame .home7 .vehicle-combined>.hero-tpms{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:3px;min-width:0;align-items:center;text-align:center;font-size:calc(11px * var(--dashboard-text-scale,1));font-variant-numeric:tabular-nums}
 #demoFrame .home7 .hero-tpms>.dx389-tpms-car{grid-area:1/2/3/3;width:100%;height:auto;max-height:50px;object-fit:contain;display:block;align-self:center;justify-self:center;filter:none!important}
@@ -5685,7 +5839,7 @@ html .shell #demoFrame#demoFrame [data-dx427-note],html .shell #demoFrame#demoFr
 <small>ลากมุมขวาล่างเพื่อปรับขนาด · ขนาดที่แสดงไม่รวมขอบจอ · หน่วยซม. เป็นค่าประมาณก่อนปรับเทียบ · CSS px ไม่ใช่ความละเอียดฮาร์ดแวร์</small>
 <div class="demo-size-row" id="purchaseRegionControls"><strong>Purchase Region Simulator</strong><label>ประเทศของ Google Play Account<select id="purchaseRegionSelect" onchange="setPurchaseRegion(this.value)"><option value="TH">Thailand (THB)</option><option value="US">United States (USD)</option><option value="GB">United Kingdom (GBP)</option><option value="DE">Germany (EUR)</option><option value="JP">Japan (JPY)</option><option value="MY">Malaysia (MYR)</option><option value="SG">Singapore (SGD)</option></select></label><div id="purchaseRegionPreview"></div><small>ไทยและ USD ใช้ราคาที่อนุมัติแล้ว · ประเทศอื่นเป็นราคาจำลอง · ไม่เปลี่ยนสิทธิ์เดิมหรือประเทศบัญชีจริง</small></div><div class="demo-size-row" id="driveSimulator"><strong>จำลองการขับรถ</strong><label>เลขไมล์เริ่มต้น (km)<input id="driveStartOdo" type="number" min="0" max="10000000" step="0.1" value="85000"></label><div class="drive-sim-buttons"><button id="driveApplyOdo" onclick="setDrivingStartOdo()">ตั้งเลขไมล์</button><button id="driveResetOdo" onclick="resetDrivingOdo()">Reset เป็น 0</button></div><label>ความเร็ว (km/h)<input id="driveSpeed" type="number" min="1" max="200" step="1" value="60"></label><label>พลังงาน (kWh/100 km)<input id="driveConsumption" type="number" min="1" max="100" step="0.1" value="15"></label><label>อัตราเร่งเวลา<select id="driveTimeScale"><option value="1">1× เวลาจริง</option><option value="60" selected>60×</option><option value="600">600×</option></select></label><div class="drive-sim-buttons"><button id="dz276Ignition" aria-pressed="false" onclick="dz276IgnitionToggle()">สตาร์ทรถ · ON</button><small id="dz276IgnitionStatus">Ignition OFF · จำลอง</small></div><label>ช่วงเวลาพื้นหลัง (จำลอง)<select onchange="dz276Phase=this.value"><option value="auto">อัตโนมัติ</option><option value="morning">เช้า</option><option value="day">กลางวัน</option><option value="evening">เย็น</option><option value="night">กลางคืน</option></select></label><label>ต้นทางจำลอง<input id="dz277Origin" value="บ้าน"></label><label>จุดหมายจำลอง<input id="dz277Destination" value="สำนักงาน"></label><button onclick="dz277Arrival()">จำลองถึงจุดหมาย · GPS ≤100 m</button><button onclick="stopDrivingSimulator();dz277Finish()">จอดสิ้นสุดการเดินทาง</button><small id="dz277Status">Trip Simulator</small><div class="drive-sim-buttons"><button id="driveStart" onclick="startDrivingSimulator()">เริ่มวิ่ง</button><button id="driveStop" onclick="stopDrivingSimulator()" disabled>หยุด</button></div><div class="drive-sim-readout"><span>ODO</span><strong id="driveOdoReadout">85,000 km</strong><span>SOC</span><strong id="driveSocReadout">78%</strong><span>ระยะทางรอบนี้</span><strong id="driveDistanceReadout">0 km</strong><span>พลังงานรอบนี้</span><strong id="driveEnergyReadout">0 kWh</strong></div><small id="driveStatus" role="status">หยุดอยู่</small><small>ข้อมูลตั้งต้นเท่านั้น · 60× = 1 วินาทีเท่ากับ 1 นาที · แบตเตอรี่จำลอง 80 kWh · Reset เฉพาะเลขไมล์ ไม่คืนพลังงาน</small></div></section></aside><aside class="demo-drawer demo-simulation-drawer" id="demoRightDrawer" aria-label="เครื่องมือจำลองการชาร์จและแจ้งเตือน" hidden><div class="demo-drawer-head"><strong id="demoRightTitle">Charge Controls</strong><button onclick="toggleDemoRightDrawer(false)" aria-label="ซ่อนเครื่องมือ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button></div><section class="demo-size-controls"><div class="demo-size-row" id="chargeSimulator"><strong>จำลองสถานะการชาร์จ</strong><label>ประเภท<select id="acDemoType"><option>DC</option><option>Home AC</option><option>Public AC</option></select></label><label>เป้าหมาย (%)<input id="acDemoTarget" type="number" min="1" max="100" step="1" value="100"></label><label>อัตราเร่งเวลาจำลอง<select id="acDemoScale"><option value="1" selected>1× เวลาจริง</option><option value="60">60× ทดสอบเร็ว</option></select></label><button id="acDemoStart" onclick="startAutoCharge()">เริ่มชาร์จ</button><button id="acDemoPlug" onclick="simulateChargePlug()">เสียบหัวชาร์จ (จำลอง)</button><button id="acDemoStop" onclick="stopAutoChargeSimulator()" disabled>หยุดชาร์จ</button><button id="acDemoEnd" onclick="disconnectAutoCharge()" disabled>ถอดหัวชาร์จ</button><span id="acDemoStatus" aria-live="polite"></span><small>1× นับวินาทีตามเวลาจริง · 60× สำหรับทดสอบเร็ว</small></div><div class="demo-size-row" id="noticeSimulator"><strong>ทดสอบแจ้งเตือนอัตโนมัติ</strong><label for="noticeScenario">เหตุการณ์</label><select id="noticeScenario"><option value="tire">แรงดันลมยางต่ำ</option><option value="battery">แบตเตอรี่ 12V ผิดปกติ</option><option value="soc">แบตเตอรี่หลักเหลือน้อย</option><option value="service">ใกล้ถึงรอบเช็กระยะ</option><option value="rotation">ใกล้ถึงรอบสลับยาง</option><option value="replacement">ถึงรอบตรวจ / เปลี่ยนยาง</option><option value="renewal">ใกล้ครบกำหนดต่ออายุ</option></select><button onclick="simulateNotice()">ส่งสัญญาณแจ้งเตือน</button><span id="noticeTestStatus" aria-live="polite"></span></div></section></aside><div class="demo-stage" id="demoStage"><div class="demo-frame-wrap" id="demoFrameWrap"><div class="car-display-bezel" id="demoBezel"><i class="phone-physical-button phone-volume" aria-hidden="true"></i><i class="phone-physical-button phone-power" aria-hidden="true"></i><i class="phone-physical-button phone-action" aria-hidden="true"></i><i class="phone-physical-button phone-camera-control" aria-hidden="true"></i><button class="air-exit-full" onclick="toggleAirFullscreen()" aria-label="Exit Full Screen">Exit Full Screen</button><div id="phoneViewport" class="phone-viewport"><div class="frame" id="demoFrame"><button type="button" class="mono-top-icon car-fullscreen-overlay-exit" onclick="toggleCarFullscreen()" aria-label="Exit Full Screen" title="Exit Full Screen">⤢</button><div class="phone-status" aria-hidden="true"><span>11:01</span><span class="phone-system-icons"><svg viewBox="0 0 16 12"><path d="M1 10V7m4 3V5m4 5V3m4 7V1"/></svg><svg viewBox="0 0 16 12"><path d="M1 4q7-6 14 0M4 7q4-4 8 0m-5 3h2"/></svg><svg viewBox="0 0 18 12"><rect x="1" y="2" width="14" height="8" rx="2"/><path d="M16 4v4"/><rect x="3" y="4" width="10" height="4" rx="1" fill="currentColor" stroke="none"/></svg></span></div><div class="top" id="top"></div><div class="body"><nav class="side" id="side"></nav><div id="settingsSidebarHandle" class="settings-sidebar-handle" role="separator" tabindex="0" aria-label="ปรับความกว้างเมนูตั้งค่า" aria-orientation="vertical" aria-controls="side" aria-valuemin="120" aria-valuemax="350" aria-valuenow="180"></div><main class="main"><div id="routePopupBar" class="route-popup-bar" hidden><strong id="routePopupTitle"></strong><button onclick="closeRoutePopup()" aria-label="ปิดหน้าต่างรายละเอียด">×</button></div><h2 id="heading">Home</h2><div class="tabs" id="tabs"></div><div id="content"></div><div class="screen-pager hide" id="screenPager"><button onclick="screenPage(-1)" id="screenPrev" aria-label="หน้าก่อนหน้า">‹</button><span id="screenPageLabel" aria-live="polite"></span><button onclick="screenPage(1)" id="screenNext" aria-label="หน้าถัดไป">›</button></div></main></div><nav class="nav" id="nav"></nav><div class="phone-gesture" aria-hidden="true"></div><section class="auto-charge-screen" id="autoChargeScreen" aria-label="สถานะการชาร์จ" onclick="if(event.target===this)minimizeAutoChargePopup()" hidden></section><section class="auto-notice" id="autoNotice" role="status" aria-live="polite" hidden></section></div></div><div id="vehicleOemBar" data-preview-only="true" aria-hidden="true" title="OEM vehicle control bar — preview only; exclude from APK and skins"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h5l6-5v18l-6-5H4z"/><path d="M19 11q5 5 0 10M22 7q9 9 0 18M25 3q13 13 0 26"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h15v24H7zM8 4l10 4v16L8 28M14 14v4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23h16l4-14c.8-2.7.1-5-2-5.5-1.8-.4-3.2 1-3.4 2.8l-1.4 11.5H6.5A2.6 2.6 0 0 0 4 20.4zM4 23v3h18l3-9"/></svg><svg class="oem-recirculation" viewBox="0 0 48 32" aria-hidden="true"><path d="M2 17.5 5 14l8-1.5L20 8h13l7 4.6 5 1.3 1 5.4-3 2.6h-6l-3-2H14l-3 2H5l-3-2z"/><path d="M34 15H21q-5 0-5-3.5M17 9l-3 3 3 3"/><path d="M23 8v4.5h10"/></svg><svg class="oem-defrost" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8q14-5 28 0l-5.4 16H7.4z"/><path d="M10 29v-6q-3-4 0-8v-3m-2.4 2.7L10 12l2.4 2.7M16 29v-7q-3-4 0-8v-3m-2.4 2.7L16 11l2.4 2.7M22 29v-6q-3-4 0-8v-3m-2.4 2.7L22 12l2.4 2.7"/></svg><span class="oem-temp"><svg class="oem-cool" viewBox="0 0 32 32" aria-hidden="true"><path d="m20 7-9 9 9 9"/></svg><b>24.0<span class="oem-degree">°C</span></b><svg class="oem-warm" viewBox="0 0 32 32" aria-hidden="true"><path d="m12 7 9 9-9 9"/></svg></span><span class="oem-fan"><span><svg class="oem-fan-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="2.2"/><path d="M15 13.8c-5.2-2.4-6.2-7.7-2.9-9.1 3.3-1.5 5.2 2.1 3.9 6.8l-.3 2.2M18 15c2.4-5.2 7.7-6.2 9.1-2.9 1.5 3.3-2.1 5.2-6.8 3.9l-2.2-.3M17 18.2c5.2 2.4 6.2 7.7 2.9 9.1-3.3 1.5-5.2-2.1-3.9-6.8l.3-2.2M14 17c-2.4 5.2-7.7 6.2-9.1 2.9-1.5-3.3 2.1-5.2 6.8-3.9l2.2.3"/></svg>4</span><small>A/C</small></span><span class="oem-temp"><svg class="oem-cool" viewBox="0 0 32 32" aria-hidden="true"><path d="m20 7-9 9 9 9"/></svg><b>24.0<span class="oem-degree">°C</span></b><svg class="oem-warm" viewBox="0 0 32 32" aria-hidden="true"><path d="m12 7 9 9-9 9"/></svg></span><svg class="oem-parking" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h20v16H3zM23 12l6-4v16l-6-4M9 21V11h4a3 3 0 0 1 0 6H9"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h20v15H6zM10 14V9a6 6 0 0 1 12 0v5M16 19v5"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7 2 3v9h-4v-4H7v4H3v-9zM5 13h22M7 18h5m8 0h5M11 21h10"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx=".4"/><rect x="18" y="5" width="9" height="9" rx=".4"/><rect x="5" y="18" width="9" height="9" rx=".4"/><rect x="18" y="18" width="9" height="9" rx=".4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 4l11 11v13h-8v-9h-6v9H5z"/></svg></div></div><button class="demo-resize-corner" id="demoResizeCorner" aria-label="ลากเพื่อย่อหรือขยายกรอบหน้าจอ" title="ลากเพื่อปรับขนาด"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 19L19 5M11 19L19 11M17 19L19 17" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="phone-model-caption" id="phoneModelCaption"></div></div></div></div><div class="foot">Dash X PWA · GAC Cloud แบบอ่านอย่างเดียว · การชำระเงินและแจ้งเตือนเป็นการจำลอง • GPS ใช้เฉพาะค้นหาสถานีชาร์จเมื่อได้รับอนุญาต • ประวัติเปลี่ยนแบต 12V เก็บในเบราว์เซอร์นี้ แยกตามยี่ห้อ/รุ่นรถ • ข้อมูลอื่นรวมถึงประวัติชาร์จเก็บระหว่างเปิดหน้าเว็บ • การชาร์จอัตโนมัติใช้สัญญาณและอัตราเร่งเวลาจำลอง</div></div><div class="dialog hide" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle"><div><h3 id="dialogtitle"></h3><p id="dialogtext"></p><button onclick="closeDialog()">ปิด</button></div></div><div class="dialog hide" id="aiStatusPopup" role="dialog" aria-modal="true" aria-labelledby="aiStatusTitle"><div><h3 id="aiStatusTitle"></h3><p id="aiStatusText" aria-live="polite"></p><small>สถานะจำลองเท่านั้น</small><div class="ai-status-popup-actions"><button type="button" onclick="openAiStatusSettings()">ตั้งค่า AI Assistant</button><button type="button" onclick="closeAiStatusPopup()">ปิด</button></div></div></div><div class="dialog hide" id="todayPopup" role="dialog" aria-modal="true" aria-labelledby="todayPopupTitle"><div class="today-popup-card"><div class="popup-heading"><h3 id="todayPopupTitle">TODAY · ระยะทางวันนี้</h3><button type="button" onclick="closeTodayPopup()" aria-label="ปิด">×</button></div><div class="today-popup-kpis"><div><small>TODAY</small><strong data-drive-metric="today">—</strong></div><div><small>ENERGY USED</small><strong data-drive-metric="energy">—</strong></div><div><small>EFFICIENCY · kWh/100 km</small><strong data-drive-metric="efficiency">—</strong></div><div><small>COST/KM · บาท/km</small><strong data-drive-metric="cost">—</strong></div></div><small id="todayResetInfo"></small><div id="todayResetActions"><button type="button" onclick="dz278OpenTrips()">ประวัติการเดินทาง</button><button type="button" id="todayResetButton" onclick="requestTodayReset()">Reset TODAY</button></div><div id="todayResetConfirm" hidden><p>เริ่มนับระยะทางและพลังงานรอบใหม่หรือไม่? เก็บยอดก่อน Reset ไว้ในประวัติของวัน ไม่เปลี่ยน ODO หรือ SOC</p><div class="today-popup-buttons"><button type="button" onclick="cancelTodayReset()">ยกเลิก</button><button type="button" onclick="confirmTodayReset()">ยืนยัน Reset</button></div></div></div></div><div class="dialog hide" id="phoneCallPopup" role="dialog" aria-modal="true" aria-labelledby="phoneCallTitle"><div><div class="popup-heading"><h3 id="phoneCallTitle">ยืนยันการโทรออก</h3><button type="button" onclick="hideUiPopup($('phoneCallPopup'))" aria-label="ปิด">×</button></div><strong id="phoneCallCompany"></strong><small id="phoneCallLabel"></small><div id="phoneCallNumber" class="phone-call-number"></div><p>เปิดแอปโทรศัพท์เพื่อโทรออก อุปกรณ์และ SIM ต้องรองรับการโทรด้วยเสียง</p><div class="actions phone-call-actions"><button type="button" onclick="hideUiPopup($('phoneCallPopup'))">ยกเลิก</button><button type="button" class="on" id="phoneCallConfirm" onclick="confirmPhoneCall()">โทรออก</button></div></div></div><div class="dialog hide" id="chargeConfirmPopup" role="dialog" aria-modal="true" aria-labelledby="chargeConfirmTitle"><div><div class="popup-heading"><h3 id="chargeConfirmTitle">ชาร์จเสร็จ · ยืนยันค่าใช้จ่าย</h3><button type="button" onclick="hideUiPopup($('chargeConfirmPopup'))" aria-label="ยืนยันภายหลัง">×</button></div><div id="chargeConfirmFields"></div></div></div><div class="dialog hide" id="warrantyEditor" role="dialog" aria-modal="true" aria-labelledby="warrantyEditorTitle"><div><div class="popup-heading"><h3 id="warrantyEditorTitle">เพิ่มรายการรับประกัน</h3><button type="button" onclick="hideUiPopup($('warrantyEditor'))" aria-label="ปิด">×</button></div><div id="warrantyEditorFields"></div><div class="actions"><button type="button" onclick="hideUiPopup($('warrantyEditor'))">ยกเลิก</button><button type="button" class="on" id="warrantySaveButton" onclick="saveWarrantyRecord()">บันทึก</button></div></div></div><div class="dialog hide" id="warrantyEvidenceDialog" role="dialog" aria-modal="true" aria-labelledby="warrantyEvidenceTitle"><div><div class="popup-heading"><h3 id="warrantyEvidenceTitle">รูปหลักฐานการรับประกัน</h3><button type="button" onclick="hideUiPopup($('warrantyEvidenceDialog'))" aria-label="ปิด">×</button></div><div id="warrantyEvidenceFields"></div><div class="actions"><button type="button" onclick="hideUiPopup($('warrantyEvidenceDialog'))">ยกเลิก</button><button type="button" id="warrantyEvidenceSave" class="on" onclick="saveAutoWarrantyEvidence()">บันทึก</button></div></div></div><div class="dialog hide" id="warrantyPhotoPreview" role="dialog" aria-modal="true" aria-labelledby="warrantyPhotoTitle"><div><div class="popup-heading"><h3 id="warrantyPhotoTitle"></h3><button type="button" onclick="hideUiPopup($('warrantyPhotoPreview'))" aria-label="ปิด">×</button></div><img id="warrantyPhotoImage" alt="รูปหลักฐานการรับประกัน"><div id="warrantyPhotoNav" class="warranty-photo-nav" hidden><button type="button" id="warrantyPhotoPrev" onclick="stepWarrantyCardGallery(-1)" aria-label="รูปก่อนหน้า">‹</button><span id="warrantyPhotoPosition"></span><button type="button" id="warrantyPhotoNext" onclick="stepWarrantyCardGallery(1)" aria-label="รูปถัดไป">›</button></div></div></div><div class="dialog hide" id="vehicleInfoDialog" role="dialog" aria-modal="true" aria-labelledby="vehicleInfoTitle"><div class="vi-wrap"><div class="vi-head"><div><h3 id="vehicleInfoTitle">ข้อมูลรถยนต์</h3><small id="vehicleInfoModel"></small></div><button type="button" onclick="hideUiPopup($('vehicleInfoDialog'))" aria-label="ปิด">×</button></div><div id="vehicleInfoBody"></div><div class="vi-foot" id="vehicleInfoFoot"></div></div></div><div class="dialog hide" id="vehicleDialog" role="dialog" aria-modal="true" aria-labelledby="vehicleDialogTitle"><div><h3 id="vehicleDialogTitle">เลือกยี่ห้อ / รุ่นรถ</h3><div id="vehicleDialogFields"></div><div class="actions"><button onclick="saveVehicle('popup')">ใช้รถที่เลือก</button><button onclick="closeVehicleDialog()">ยกเลิก</button></div></div></div><div class="dialog hide" id="mediaDialog" role="dialog" aria-modal="true" aria-labelledby="mediaDialogTitle"><div><h3 id="mediaDialogTitle">เลือกแอป Media</h3><div id="mediaDialogApps"></div><div class="actions" id="mediaDialogActions"></div></div></div><dialog id="weatherDialog" class="weather-dialog" aria-labelledby="weatherTitle"><div class="weather-head"><strong id="weatherTitle">สภาพอากาศและ PM2.5</strong><button onclick="closeWeather()">ปิด</button></div><div id="weatherDetails"></div></dialog><div class="dialog hide" id="selectPopup" role="dialog" aria-modal="true" aria-labelledby="selectPopupTitle"><div><div class="popup-heading"><h3 id="selectPopupTitle">เลือกข้อมูล</h3><button onclick="hideUiPopup($('selectPopup'))" aria-label="ปิด">×</button></div><div class="popup-choices" id="selectPopupChoices"></div></div></div><div class="dialog hide" id="datePopup" role="dialog" aria-modal="true" aria-labelledby="datePopupTitle"><div><div class="popup-heading"><h3 id="datePopupTitle">เลือกวันที่</h3><button onclick="hideUiPopup($('datePopup'))" aria-label="ปิด">×</button></div><div id="datePopupBody"></div></div></div><div id="accountAuthPopup" class="hide" aria-labelledby="accountAuthTitle"><div class="account-auth-top"><button type="button" class="account-auth-close" aria-label="ปิด" onclick="appAccountCancel()">×</button><h2 id="accountAuthTitle"></h2></div><div id="accountAuthBody"></div></div><script>
 /* Rev.365: explicit data workspaces; preserve legacy GPS and user settings. */
-const DX365_REV=444,dx365ModeKey='dash-x-data-mode-v1';
+const DX365_REV=445,dx365ModeKey='dash-x-data-mode-v1';
 document.title='Dash X — Monochrome Real UI Rev.'+DX365_REV;
 document.getElementById('dxCurrentRevision').textContent='DASH X / Monochrome Real UI Rev.'+DX365_REV;
 function dx365InitialMode(){try{const saved=localStorage.getItem(dx365ModeKey);if(saved==='demo'||saved==='live')return saved;const gps=JSON.parse(localStorage.getItem('dash-x-gps-odo-v1')||'{}'),routine=JSON.parse(localStorage.getItem('dash-z-276-preferences')||'{}');return Object.values(gps).some(x=>x?.enabled)||routine.routineMode==='live'&&routine.learn?'live':'demo'}catch(e){return 'demo'}}
