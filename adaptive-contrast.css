@@ -1,4 +1,4 @@
-/* Rev.448 — adaptive paint and opaque popup surfaces. Geometry remains with the existing components. */
+/* Adaptive foreground paint. Only popup containers receive an opaque surface. */
 #demoFrame {
  --adaptive-surface: var(--dx325-bg,#edf2f6);
  --adaptive-popup-surface: #f4f7fa;
@@ -55,17 +55,15 @@
 #demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-opaque-ink] {
  opacity:1!important;
 }
-#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-pill]:not(svg *),
-#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg.line-icon[data-adaptive-pill] {
- background-color:var(--adaptive-text-background)!important;
- background-image:none!important;
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-text-halo] {
+ text-shadow:0 0 1px var(--adaptive-ink-halo),0 1px 1px var(--adaptive-ink-halo);
 }
 #demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg [data-adaptive-svg-label] {
  fill:var(--adaptive-ink)!important;
 }
-#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg [data-adaptive-pill] {
- stroke:var(--adaptive-text-background)!important;
- stroke-width:3px;
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) svg [data-adaptive-svg-halo] {
+ stroke:var(--adaptive-ink-halo)!important;
+ stroke-width:1.4px;
  stroke-linejoin:round;
  paint-order:stroke fill;
 }
@@ -90,15 +88,11 @@
  fill:var(--adaptive-chart-fill)!important;
  fill-opacity:1!important;
 }
-#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-plot] {
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-plot-gradient] {
  background-image:var(--adaptive-plot)!important;
- background-color:var(--adaptive-plot-color)!important;
 }
-
-
-#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-chart-surface] {
- background-color:var(--adaptive-chart-surface)!important;
- background-image:none!important;
+#demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-plot-solid] {
+ background-color:var(--adaptive-plot-color)!important;
 }
 
 #demoFrame#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) [data-adaptive-chart-stop] {
@@ -110,23 +104,9 @@
 #demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame .home7 :is(
  .hero-speed,.hero-speed svg,.vehicle-picker,.vehicle-outline,.mono-soc,.mono-soc svg,
  .mono-soc>small,.mono-soc>strong,.dx413-period,.dx413-period>button
-),
-#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame .home7 :is(
- .hero-speed,.vehicle-picker,.mono-soc,.dx413-period>button
-)[data-adaptive-pill] {
+) {
  background-color:transparent!important;
  background-image:none!important;
-}
-#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) .home7 :is(
- .vehicle-combined,.dx413-period
-) [data-adaptive-pill]:not(svg *) {
- background-color:transparent!important;
- text-shadow:-1px -1px var(--adaptive-text-background),1px -1px var(--adaptive-text-background),
-  -1px 1px var(--adaptive-text-background),1px 1px var(--adaptive-text-background);
-}
-#demoFrame[data-skin="luxury"]#demoFrame#demoFrame#demoFrame:not([data-adaptive-measuring]) .home7 svg[data-adaptive-chart-halo] {
- filter:drop-shadow(-1px 0 0 var(--adaptive-chart-surface)) drop-shadow(1px 0 0 var(--adaptive-chart-surface))
-  drop-shadow(0 -1px 0 var(--adaptive-chart-surface)) drop-shadow(0 1px 0 var(--adaptive-chart-surface));
 }
 
 /* A rebuilt charge readout inherits contrast from its value when the unit is formatted. */

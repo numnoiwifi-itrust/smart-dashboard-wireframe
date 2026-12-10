@@ -4,24 +4,21 @@
  const frame = document.getElementById('demoFrame');
  if (!frame) return;
 
- const ink = [18, 28, 43, 1];
  const paper = [250, 252, 255, 1];
  const clear = [0, 0, 0, 0];
  const colorPattern = /(?:rgba?|color)\([^)]*\)|#[\da-f]{3,8}\b|\btransparent\b/gi;
  const rgbCache = new Map();
  const imageCache = new Map();
  const kinds = {
-  ink: '--adaptive-ink', pill: '--adaptive-text-background', placeholder: '--adaptive-placeholder',
+  ink: '--adaptive-ink', placeholder: '--adaptive-placeholder',
   before: '--adaptive-before', after: '--adaptive-after', edge: '--adaptive-border-color',
   'chart-stroke': '--adaptive-chart-line', 'chart-fill': '--adaptive-chart-fill', 'chart-stop': '--adaptive-chart-stop'
  };
  const chartSvg = '.dz285-chart,.bh-line,.bh-gauge svg,.ac-chart svg,.ac-ring,.mono-soc svg,.hero-speed svg,.dx370-route-chart,.dz280-chart';
- const crystalReadouts = '.home7 .vehicle-combined :is(.hero-speed,.vehicle-picker,.mono-soc)';
- const chartShell = '.charge-compare-graph,.expense-chart-widget,.dx442-toll-bars,.bh-bar-list,.ev-compare-bar,.service-progress-track';
- const chartPaint = '.expense-column-fill,.expense-pie,.dx419-tco-pie,.charge-compare-donut,.charge-compare-track>i,.bh-bar-track>span,.dx442-toll-bar>i,.dx442-toll-bar,.ev-compare-bar>i,.service-progress-fill,.service-progress-line,progress';
+ const chartPaint = '.expense-column-fill,.expense-pie,.dx419-tco-pie,.charge-compare-donut,.charge-compare-track>span,.bh-bar-track>span,.dx442-toll-bar>i,.dx442-toll-bar,.ev-compare-bar>i,.service-progress-fill,.service-progress-line,progress';
  const controls = 'button,input,textarea,select,[role="switch"],[role="button"],a[href],summary';
  const pseudoHosts = 'button,a,label,summary,li,[data-state],[data-tooltip],[role="tooltip"]';
- const graphic = '.line-icon,' + chartSvg + ',svg text,svg tspan,' + chartPaint + ',' + chartShell;
+ const graphic = '.line-icon,' + chartSvg + ',svg text,svg tspan,' + chartPaint;
  const excluded = '.route-snapshot,.split-handle,[hidden],[disabled],[aria-disabled="true"],[data-adaptive-ignore],.vehicle-outline,.brand-logo,.brand-logo-image,[data-media-brand]';
  const seen = new WeakMap();
  const pending = new Set();
@@ -145,13 +142,10 @@
   }
   return options.sort((a,b)=>a.offset-b.offset || b.ratio-a.ratio)[0]||null;
  }
- function fallbackColor(samples) {
-  const average=samples.reduce((sum,p)=>sum+luma(p),0)/samples.length;
-  return average<.28?ink:paper;
- }
- function surfaceFallback(preferred, base, inverted, minimum) {
-  const background=fallbackColor(base.samples);
-  return {...fit(preferred,[background],inverted,minimum),background};
+ function inkHalo(rgb, inverted) {
+  const black=[0,0,0,1],white=[255,255,255,1];
+  const foreground=presented(rgb,inverted);
+  return ratio(foreground,presented(black,inverted)) >= ratio(foreground,presented(white,inverted)) ? black : white;
  }
  function plotBackdrop(plot) {
   const first=plot?.querySelector(':scope > rect:first-of-type[fill]');
@@ -159,7 +153,6 @@
  }
  function plan(rootNodes) {
   const styles=new WeakMap(),bases=new WeakMap(),measuredColors=new Map();
-  const chartSurfaces=new Map();
   const calculate=(preferred,surface,minimum)=>{
    const key=JSON.stringify([preferred,surface.samples,surface.inverted,minimum]);
    if(!measuredColors.has(key))measuredColors.set(key,fit(preferred,surface.samples,surface.inverted,minimum));
@@ -180,13 +173,6 @@
    const next=layered(s,parent);
    next.inverted=parent.inverted!==/invert\(\s*(?:1|100%)\s*\)/.test(s.filter);
    if (node.matches('.home7 .vehicle-combined') && frame.dataset.skin==='luxury') next.unknown=true;
-   if ((node.matches(chartSvg)||node.matches(chartShell)) &&
-       (next.unknown||!calculate(null,next,4.5))) {
-    const backing=fallbackColor(next.samples);
-    chartSurfaces.set(node,backing);
-    next.samples=[backing];
-    next.unknown=false;
-   }
    if (node.ownerSVGElement && !node.matches('svg')) {
     const plot=node.closest(chartSvg);
     const plotBack=plotBackdrop(plot);
@@ -200,18 +186,33 @@
   };
   const measurements=new Map();
   const withAlpha=(rgb,alpha)=>rgb&&rgb.slice(0,3).concat(rgb[3]*alpha);
-  function mark(node,type,preferred,surface,minimum,allowBacking=false,opacity=1){
+  function mark(node,type,preferred,surface,minimum,opacity=1){
    const original=withAlpha(preferred,opacity);
-   let quality=surface.unknown?null:calculate(original,surface,minimum);
-   if(!quality&&allowBacking)quality=surfaceFallback(preferred,surface,surface.inverted,minimum);
-   const result={type,minimum,background:quality?.background?[quality.background]:surface.samples,inverted:surface.inverted,original:original??null,paint:quality?.rgb??original,ratio:quality?.ratio??null,change:!!quality?.changed||!!quality?.background,backing:quality?.background??null,offset:quality?.offset,endpoint:quality?.endpoint};
+   // An estimate can guide the ink, but it cannot prove contrast against an image.
+   let assessment=surface;
+   if(surface.unknown && type==='chart-stroke' && node.closest('.hero-speed')){
+    // Budget for a brighter or darker portion of the artwork behind the arc.
+    const samples=surface.samples.map(background=>{
+     const dark=luma(presented(background,surface.inverted))<.18;
+     const reserve=dark!==surface.inverted?255:0;
+     return compose([reserve,reserve,reserve,.24],background);
+    });
+    assessment={...surface,samples:[...surface.samples,...samples]};
+   }
+   const quality=surface.unknown&&type==='edge'?null:calculate(original,assessment,minimum);
+   const foreground=quality?.rgb??original;
+   const halo=foreground && (type==='ink'||type==='svg-label') && (surface.unknown||!quality)
+    ? inkHalo(foreground,surface.inverted) : null;
+   const result={type,minimum,background:surface.samples,inverted:surface.inverted,
+    original,paint:foreground,ratio:surface.unknown?null:quality?.ratio??null,
+    change:!!quality?.changed,halo,offset:quality?.offset,endpoint:quality?.endpoint};
    if(!measurements.has(node))measurements.set(node,[]);
    measurements.get(node).push(result);
   }
   const candidates=new Set(),gradientEnvironment=new WeakMap();
   function measureSvgPaint(node, value, kind, conf, opacity) {
    const solid=color(value);
-   if(solid?.[3]>0){mark(node,kind,solid,conf,3,false,opacity);return;}
+   if(solid?.[3]>0){mark(node,kind,solid,conf,3,opacity);return;}
    const link=value.match(/^url\(["']?(?:[^#)"']*)#([^)"']+)/);
    if(!link)return;
    const gradient=node.ownerSVGElement?.querySelector('#'+CSS.escape(link[1]));
@@ -221,7 +222,7 @@
     if(gradientEnvironment.has(stop))continue;
     gradientEnvironment.set(stop,conf);
     candidates.add(stop);
-    mark(stop,'chart-stop',color(s.stopColor),conf,3,false,Number(s.stopOpacity)*opacity);
+    mark(stop,'chart-stop',color(s.stopColor),conf,3,Number(s.stopOpacity)*opacity);
    }
   }
   for(const root of rootNodes){
@@ -251,24 +252,24 @@
    if(hasText||icon){
     const minimum=icon?3:4.5;
     const preferred=color(svgText?s.fill:s.color)||color(s.color);
-    mark(node,svgText?'svg-label':icon?'icon':'ink',preferred,conf,minimum,true,Number(s.opacity));
+    mark(node,svgText?'svg-label':icon?'icon':'ink',preferred,conf,minimum,Number(s.opacity));
    }
    if(node.matches('input[placeholder],textarea[placeholder]')){
     const placeholder=getComputedStyle(node,'::placeholder');
-    mark(node,'placeholder',color(placeholder.color),conf,4.5,true,Number(placeholder.opacity));
+    mark(node,'placeholder',color(placeholder.color),conf,4.5,Number(placeholder.opacity));
    }
    if(node.matches(pseudoHosts)){
     for(const side of ['before','after']){
      const pseudo=getComputedStyle(node,'::'+side);
      if(!/^["'].*\S.*["']$/.test(pseudo.content))continue;
-     mark(node,side,color(pseudo.color),layered(pseudo,conf),4.5,false,Number(pseudo.opacity));
+     mark(node,side,color(pseudo.color),layered(pseudo,conf),4.5,Number(pseudo.opacity));
     }
    }
    const edge=isControl?color(s.borderTopColor):null;
    if(edge?.[3]>0 && s.borderTopStyle!=='none' && parseFloat(s.borderTopWidth)>=1 &&
       !node.matches('.mono-nav,.vehicle-picker,.mono-soc,#weatherTopButton,#airTopButton')){
     const outer=base(node.parentElement);
-    mark(node,'edge',edge,outer.unknown?{...outer,unknown:false}:outer,3);
+    mark(node,'edge',edge,outer,3);
    }
    const chart=node.closest(chartSvg);
    if(chart && node.matches('svg :is(path,line,polyline,polygon,circle,rect,ellipse)')){
@@ -279,38 +280,42 @@
    }
    if(node.matches(chartPaint)){
     const outer=base(node.parentElement),border=base(node);
-    const source=node.closest(chartShell);
-    const backdrop=source&&chartSurfaces.get(source);
-    const plotSurface=backdrop&&outer.unknown?{...outer,samples:[backdrop],unknown:false}:outer;
     const image=s.backgroundImage;
     const layers=imageLayers(image);
-    const stops=layers.length===1?layers[0]:null;
-    const palette=stops?.length?stops:color(s.backgroundColor)?.[3]?[color(s.backgroundColor)]:[];
-    if(!palette.length)continue;
-    const colors=palette.map(rgb=>calculate(rgb,{...plotSurface,inverted:border.inverted},3));
+    const solid=color(s.backgroundColor);
+    // Recolor only the existing paint of a data mark. Leave artwork and tracks alone.
+    const palette=image==='none'?(solid?.[3]>0?[solid]:[]):layers.length===1?layers[0]:null;
+    if(!palette?.length)continue;
+    const colors=palette.map(rgb=>calculate(rgb,{...outer,inverted:border.inverted},3));
     if(!measurements.has(node))measurements.set(node,[]);
-    measurements.get(node).push({type:'plot',minimum:3,background:plotSurface.samples,inverted:border.inverted,original:palette,paint:colors.map((entry,i)=>entry?.rgb||palette[i]),ratio:plotSurface.unknown||colors.some(c=>!c)?null:Math.min(...colors.map(c=>c.ratio)),change:colors.some(entry=>entry?.changed),image,colors});
+    measurements.get(node).push({type:'plot',minimum:3,background:outer.samples,inverted:border.inverted,original:palette,paint:colors.map((entry,i)=>entry?.rgb||palette[i]),ratio:outer.unknown||colors.some(c=>!c)?null:Math.min(...colors.map(c=>c.ratio)),change:colors.some(entry=>entry?.changed),image,colors});
    }
   }
-  return {candidates,measurements,chartSurfaces};
+  return {candidates,measurements};
  }
- function update(node, results, chartSurface){
+ function update(node, results){
   const attrs=new Map();
   const properties=new Map();
-  if(chartSurface){
-   const transparentGauge=frame.dataset.skin==='luxury' && node.closest(crystalReadouts);
-   attrs.set(transparentGauge?'chart-halo':'chart-surface','');
-   properties.set('--adaptive-chart-surface',paint(chartSurface));
-  }
   for(const result of results){
-   const {type,paint:rgb,backing,change}=result;
+   const {type,paint:rgb,halo,change}=result;
+   if(halo){
+    attrs.set(type==='svg-label'?'svg-halo':'text-halo','');
+    properties.set('--adaptive-ink-halo',paint(halo));
+   }
    if(!change)continue;
    if(type==='plot'){
-    let index=0;
-    const image=result.image?.replace(colorPattern,match=>result.colors[index]&&result.colors[index].changed?paint(result.colors[index++].rgb):(index++,match));
-    attrs.set('plot','');
-    properties.set('--adaptive-plot',image||'none');
-    properties.set('--adaptive-plot-color',image==='none'?paint(rgb[0]):'transparent');
+    if(result.image==='none'){
+     attrs.set('plot-solid','');
+     properties.set('--adaptive-plot-color',paint(rgb[0]));
+    }else{
+     let index=0;
+     const image=result.image.replace(colorPattern,source=>{
+      const stop=result.colors[index++];
+      return stop?.changed?paint(stop.rgb):source;
+     });
+     attrs.set('plot-gradient','');
+     properties.set('--adaptive-plot',image);
+    }
     continue;
    }
    const name=type==='svg-label'||type==='icon'?'ink':type;
@@ -321,10 +326,6 @@
     properties.set(kinds[name],'color-mix(in srgb,var(--dx419-soc) '+(100-weight)+'%,'+paint(result.endpoint)+')');
    }
    if(['ink','svg-label','icon'].includes(type)&&result.original?.[3]<1)attrs.set('opaque-ink','');
-   if(backing){
-    attrs.set('pill','');
-    properties.set(kinds.pill,paint(backing));
-   }
   }
   const previous=seen.get(node);
   for(const key of previous?.attrs||[])if(!attrs.has(key))node.removeAttribute('data-adaptive-'+key);
@@ -341,9 +342,9 @@
   pending.clear();
   frame.setAttribute('data-adaptive-measuring','');
   try {
-   const {candidates,measurements,chartSurfaces}=plan(roots);
+   const {candidates,measurements}=plan(roots);
    frame.removeAttribute('data-adaptive-measuring');
-   for(const node of new Set([...candidates,...chartSurfaces.keys()]))if(measurements.has(node)||chartSurfaces.has(node)||seen.has(node))update(node,measurements.get(node)||[],chartSurfaces.get(node));
+   for(const node of candidates)if(measurements.has(node)||seen.has(node))update(node,measurements.get(node)||[]);
    timings.lastElements=candidates.size;
   } finally {
    frame.removeAttribute('data-adaptive-measuring');
@@ -420,7 +421,7 @@
    element:node.localName,className:node.getAttribute('class')||'',type:result.type,minimum:result.minimum,
    backgrounds:result.background.map(rgb=>paint(presented(rgb,result.inverted))),
    foreground:result.paint?(result.type==='plot'?result.paint: [result.paint]).map(rgb=>paint(presented(rgb,result.inverted))):[],
-   ratio:result.ratio,backing:!!result.backing,status:result.ratio==null?'unverified':result.ratio>=result.minimum?'pass':'fail'
+   ratio:result.ratio,halo:!!result.halo,status:result.ratio==null?'unverified':result.ratio>=result.minimum?'pass':'fail'
   })))
  });
  refresh();
