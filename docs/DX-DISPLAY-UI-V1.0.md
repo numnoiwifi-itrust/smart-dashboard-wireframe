@@ -166,3 +166,9 @@ Luxury Gold คง Dark-only lock จาก Rev.339 และมาตรฐา�
 - [Rev.345 source commit](https://github.com/numnoiwifi-itrust/smart-dashboard-wireframe/commit/31e73da730b138a5594d9238d6db8525ac847fff)
 
 This Markdown is the repository reference version. The previously issued printable Thai PDF DX-DISPLAY-UI-V1.0.pdf predates the Rev.346 Unified Navigation amendment; this repository reference includes the current amendment.
+
+## ลำดับ Settings และ Adaptive Numeric Input
+
+- ใช้ลำดับเมนู Settings จากฟังก์ชันกลางเดียวกันสำหรับจอรถ Smartphone และ Tablet เฉพาะเมนูที่อุปกรณ์รองรับ รายการใหม่ต้องอยู่ก่อน About เสมอ ป้ายแสดงผลใช้ภาษาปัจจุบัน และคง Route เดิม
+- ใช้ `adaptive-number-field` สำหรับช่องตัวเลขขนาดกะทัดรัดที่ต้องขยายตามค่าจริง วัดจากฟอนต์ของช่องกรอก ใช้ Noto Sans Thai ตามมาตรฐาน รองรับเครื่องหมายลบและทศนิยมตามกฎเดิม วางหน่วยด้านขวา และจำกัดความกว้างตามพื้นที่ของการ์ด
+- คงช่องกรอกแบบเต็มความกว้างที่มีพื้นที่เพียงพอ รวมถึงความสูงของช่องกรอก กฎ Min/Max/Step, Validation และ Auto Save ของแต่ละหน้า

@@ -4,6 +4,9 @@
  --adaptive-popup-surface: #f4f7fa;
  --adaptive-popup-highlight: linear-gradient(145deg,#ffffff26,transparent 64%);
  --adaptive-popup-text: #162334;
+ --popup-border:var(--line,#8b98a4);
+ --popup-scroll-thumb:var(--appearance-accent,#738496);
+ --popup-overlay:#0006;
 }
 #demoFrame[data-appearance="dark"]:not(.dx442-inverted) {
  --adaptive-surface: var(--dx325-bg,#101b29);
@@ -17,10 +20,20 @@
 #demoFrame[data-skin="carbon"]:not([data-appearance="dark"]:not(.dx442-inverted)) {--adaptive-popup-surface:#eff1f4}
 #demoFrame[data-skin="cyber neon"]:not([data-appearance="dark"]:not(.dx442-inverted)) {--adaptive-popup-surface:#f0eafa}
 #demoFrame[data-skin="arctic white"]:not([data-appearance="dark"]:not(.dx442-inverted)) {--adaptive-popup-surface:#f0f7fc}
-#demoFrame[data-skin="luxury gold"] {
- --adaptive-popup-surface:#211c17;
- --adaptive-popup-highlight:linear-gradient(145deg,#cf9f5e1d,transparent 58%);
- --adaptive-popup-text:#fff2da;
+#demoFrame[data-skin="luxury gold"][data-appearance="dark"] {
+ --popup-gold-surface:#100d08;
+ --popup-gold-highlight:radial-gradient(ellipse at 72% 0%,#89623346,transparent 54%),linear-gradient(148deg,#282013,#100d08 45%,#171107);
+ --popup-gold-text:#fff3dc;
+ --popup-gold-art:var(--lg-top-art,linear-gradient(110deg,#2e2313,#100d08 64%));
+ --popup-gold-header-base:linear-gradient(105deg,#342714,#171109 40%,#100d08);
+ --popup-gold-panel:linear-gradient(145deg,#241b10,#0e0c08 70%);
+ --popup-gold-control:linear-gradient(150deg,#332611,#15100a 70%);
+ --adaptive-popup-surface:var(--popup-gold-surface);
+ --adaptive-popup-highlight:var(--popup-gold-highlight);
+ --adaptive-popup-text:var(--popup-gold-text);
+ --popup-border:#b9975b;
+ --popup-scroll-thumb:#dfb96e;
+ --popup-overlay:#08060370;
 }
 #demoFrame[data-skin="luxury"][data-appearance="light"] {
  --adaptive-popup-surface:#e6f0f8;
@@ -41,6 +54,51 @@
 }
 #demoFrame#demoFrame#demoFrame#demoFrame .ui-popup-layer>.dialog.ui-popup-inner>div {
  background-color:transparent;
+}
+/* Shared popup paint. Keep component sizing and the charging layout in their own rules. */
+#demoFrame :is(.ui-popup-inner,.body[aria-modal="true"],.ac-status-popup,.auto-notice){
+ scrollbar-color:var(--popup-scroll-thumb) var(--adaptive-popup-surface);
+}
+#demoFrame :is(.ui-popup-inner,.body[aria-modal="true"]) :is(.popup-heading,.route-popup-bar){
+ border-color:var(--popup-border);
+}
+#demoFrame>.ui-popup-layer:not(:has(>#chargeConfirmPopup)),#demoFrame>.route-shade{
+ background-color:var(--popup-overlay);
+}
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ :is(.ui-popup-inner:not(#chargeConfirmPopup),.body[aria-modal="true"],.auto-notice){
+ border-color:var(--popup-border)!important;
+ color:var(--adaptive-popup-text);
+ color-scheme:dark;
+}
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ :is(.ui-popup-inner:not(#chargeConfirmPopup),.body[aria-modal="true"]) :is(.popup-heading,.route-popup-bar,.account-auth-top,.weather-head){
+ background:var(--popup-gold-art) center / 100% 100% no-repeat,var(--popup-gold-header-base)!important;
+ border-color:var(--popup-border)!important;
+ box-shadow:inset 0 -1px 0 #d9b26a80;
+}
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ .body[aria-modal="true"]>:is(.main,.side),
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ .body[aria-modal="true"]>.main>:is(#content,.tabs){
+ background:transparent!important;
+}
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ :is(.ui-popup-inner:not(#chargeConfirmPopup),.body[aria-modal="true"]) :is(.demo-section,.tablewrap,.notice){
+ background:var(--popup-gold-panel)!important;
+ border-color:var(--popup-border)!important;
+}
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ :is(.ui-popup-inner:not(#chargeConfirmPopup),.body[aria-modal="true"],.auto-notice)
+ :is(button,input:not([type="checkbox"],[type="range"]),select,textarea):not(.account-auth-link){
+ background:var(--popup-gold-control)!important;
+ border-color:var(--popup-border)!important;
+ color:var(--adaptive-popup-text);
+}
+#demoFrame[data-skin="luxury gold"]#demoFrame#demoFrame#demoFrame
+ :is(.ui-popup-inner:not(#chargeConfirmPopup),.body[aria-modal="true"]) button:is(.on,.chosen,[aria-pressed="true"]):enabled{
+ background:linear-gradient(122deg,#edab33,#fff1ae 38%,#e5a52e 75%,#f7d97c)!important;
+ color:#261709;
 }
 @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
  #demoFrame>.ui-popup-layer:not(:has(>#chargeConfirmPopup)),
